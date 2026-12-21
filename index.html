@@ -556,6 +556,94 @@ html[data-theme="dark"] .vdots .vn.cur{color:#0b1220}
 .vask .vopt.right{background:#dcfce7;color:#14532d;border-color:#16a34a}
 .vask .vopt.wrong{background:#ffebeb;color:#9f2020;border-color:#e5484d}
 .vask .vnext{grid-column:1/-1;justify-self:center;padding-inline:24px}
+/* ===== 手把手做一题 ===== */
+#guideBox:empty{display:none}
+.guidecard button,.guidecard summary{min-height:44px;max-width:100%;overflow-wrap:anywhere}
+.guidecard .gmain,.guidecard .gstep{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.guidecard .gmain{padding:4px 16px 16px;overflow-wrap:anywhere}
+/* 题目框 */
+.guidecard .gstory{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px 12px;font-size:15.5px;line-height:2}
+.guidecard .gstory::before{content:'📖 题目';display:block;font-size:13px;font-weight:700;color:var(--mc,var(--cyan));line-height:1.6}
+.guidecard .gfig{max-width:520px;margin:6px auto 0}
+.guidecard .gfig .qsvg{width:100%;height:auto}
+/* 小黑板：做对一步写一行 */
+.guidecard .gboard{background:#24503f;color:#f4f1de;border:6px solid #9a6a3c;border-radius:12px;padding:10px 14px 12px;box-shadow:inset 0 0 18px rgba(0,0,0,.28);font-family:"KaiTi","STKaiti","Kaiti SC","楷体",serif;font-size:16.5px;line-height:1.9}
+.guidecard .gboard>b{display:block;color:#ffe08a;font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:13.5px}
+.guidecard .gboard>b::before{content:'🖍 '}
+.guidecard ol{margin:0;padding-left:1.6em}
+.guidecard .gboard ol:empty::before{content:'做对一步，这里就写上一行。';display:block;margin-left:-1.6em;color:rgba(244,241,222,.78);font-size:14px}
+.guidecard .gboard li{padding:2px 6px;border-radius:6px;transition:background .6s}
+.guidecard .gboard li::marker{color:#ffe08a}
+.guidecard .gboard li.new{background:rgba(255,224,138,.22);animation:gchalk .5s ease-out}
+@keyframes gchalk{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+/* 当前这一步 */
+.guidecard .gstep{background:var(--panel);border:2px solid var(--mc,var(--cyan));border-radius:14px;padding:12px 14px 14px}
+.guidecard .gstep>.row:first-child b{color:var(--text)}
+.guidecard .gpick .btn.on{color:var(--text);border-width:2px}
+.guidecard .gtip{display:none;margin:0;font-size:13.5px;color:var(--muted)}
+.guidecard .gsay{font-size:16px;line-height:1.9}
+.guidecard .gtpl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:18px;line-height:2.2}
+.guidecard .gtpl .fr{font-size:1em}
+.guidecard .gin{width:3.2em;height:44px;margin:3px 0;text-align:center;font:inherit;font-size:18px;font-weight:700;background:var(--panel);color:var(--text);border:2px solid var(--cyan);border-radius:10px}
+.guidecard .fr .gin{height:40px;margin:2px 0}
+.guidecard .gin:focus{outline:3px solid rgba(var(--k8),.35);outline-offset:1px}
+.guidecard .gin.bad{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 12%,var(--panel))}
+/* 反馈紧跟在作答处下面，提示在它下面，按钮最后 */
+.guidecard .gtpl,.guidecard .gchoices{order:1}
+.guidecard .gfb{order:2}
+.guidecard .ghints{order:3}
+.guidecard .gactions{order:4}
+.guidecard .gchoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;counter-reset:gopt}
+.guidecard .gchoice{display:flex;align-items:center;gap:8px;text-align:left;font-size:15.5px;padding:9px 12px;border-radius:12px;border-width:2px;line-height:1.7}
+.guidecard .gopt-text{flex:1;min-width:0;white-space:normal}
+.guidecard .gchoice::before{counter-increment:gopt;content:counter(gopt,upper-alpha);flex:none;width:1.7em;line-height:1.7em;text-align:center;border-radius:50%;background:rgba(var(--k8),.15);font-weight:700}
+.guidecard .gchoice:disabled{opacity:1;cursor:default}
+.guidecard .gchoice.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--panel));color:var(--muted)}
+.guidecard .gchoice.bad::after{content:'✗';margin-left:auto;color:var(--red);font-weight:700}
+.guidecard .gchoice.ok::after{content:'✓';margin-left:auto;color:var(--green);font-weight:700}
+.guidecard .gchoice.ok,.guidecard .gin.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 14%,var(--panel))}
+.guidecard .gfb:empty{display:none}
+.guidecard .gfb{padding:8px 12px;border-radius:10px;line-height:1.9;background:#fff1e6;color:#8a3b12;border:1px solid #f6c7a4}
+.guidecard .gfb.good{background:#e7f8ed;color:#14532d;border-color:#a7e3bb;font-weight:700}
+.guidecard .gfb.reveal{background:#e9f2ff;color:#1e3a5f;border-color:#b6d1f5}
+.guidecard .gfb p{margin:0}
+.guidecard .gfb .gsaid{color:#8a3b12}
+.guidecard .ghints:empty{display:none}
+.guidecard .ghints{list-style:none;padding:0;display:grid;gap:6px}
+.guidecard .ghints li{padding:6px 10px;border-radius:8px;background:#fff8db;color:#5b4300;border-left:4px solid #f0b400;line-height:1.9}
+.guidecard .ghints li::before{content:'💡 '}
+.guidecard .ghints li:last-child{background:#ffefad}
+.guidecard .gdots{display:flex;flex-wrap:wrap;gap:5px}
+.guidecard .gdots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--muted)}
+.guidecard .gdots .cur{border-color:var(--mc,var(--cyan));background:rgba(var(--k8),.15)}
+.guidecard .gdots .ok{background:var(--green);border-color:var(--green)}
+/* 完成 */
+.guidecard .gcelebrate{position:relative;font-size:46px;text-align:center;line-height:1.2}
+.guidecard .gcelebrate span{position:absolute;left:50%;top:10px;font-size:18px;pointer-events:none}
+.guidecard .gstep>strong{text-align:center;font-size:20px;color:var(--mc,var(--cyan));outline:none}
+.guidecard .ganswer{padding:10px 14px;border-radius:12px;background:#e7f8ed;color:#14532d;border:2px solid #7fd39b;font-size:17px;font-weight:700;line-height:2;text-align:center}
+.guidecard .grecap{list-style:none;padding:0;display:grid;gap:4px}
+.guidecard .grecap li::before{content:'⭐ '}
+.guidecard .gstep>.row:last-child{justify-content:center}
+html[data-theme="dark"] .guidecard .gfb{background:#3b2414;color:#ffd2b0;border-color:#6b3b1c}
+html[data-theme="dark"] .guidecard .gfb.good{background:#123522;color:#b8f2cc;border-color:#25613d}
+html[data-theme="dark"] .guidecard .gfb.reveal{background:#14263f;color:#cfe2ff;border-color:#2b4b77}
+html[data-theme="dark"] .guidecard .gfb .gsaid{color:#ffd2b0}
+html[data-theme="dark"] .guidecard .ghints li{background:#3a3110;color:#ffe9a8}
+html[data-theme="dark"] .guidecard .ghints li:last-child{background:#4a3e12}
+html[data-theme="dark"] .guidecard .ganswer{background:#123522;color:#b8f2cc;border-color:#25613d}
+@media (max-width:720px){
+  .guidecard .gmain{padding:2px 10px 12px;gap:10px}
+  .guidecard .gstory{padding:8px 10px 10px;font-size:15px}
+  .guidecard .gboard{padding:8px 10px 10px;font-size:15.5px;border-width:5px}
+  .guidecard .gstep{padding:10px}
+  .guidecard .gchoices{grid-template-columns:1fr}
+  .guidecard .gtip{display:block}
+  .guidecard .gfig .qsvg .t{font-size:20px}
+  .guidecard .gpick{display:grid;grid-template-columns:1fr 1fr}
+  .guidecard .gpick .btn{font-size:13px;padding:6px 8px}
+}
+
 /* ====== 手机端精简：少一点装饰、一次只看一件事 ====== */
 .qpager{position:sticky;bottom:0;display:flex;align-items:center;gap:8px;padding:8px 10px;margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 -4px 14px rgba(0,0,0,.08);z-index:6}
 .qpager[hidden]{display:none}
@@ -667,6 +755,7 @@ body.qone #qList .q:not(.qcur){display:none}
     <div class="lesson-body" id="lessonBody"></div>
   </details>
   <div id="videoBox"></div>
+  <div id="guideBox"></div>
   <p class="foldhint">👇 点卡片标题就展开，用完再点收起</p>
   <div class="lab">
     <div class="stack" id="labStack"></div>
@@ -1773,11 +1862,12 @@ function selectModule(id) {
   $('#bGoQ').textContent = `去做「${SHORT[id]}」闯关题 →`;
   renderMap();   // 实验卡数量校正后再统一刷新，地图和清单保持一致
   if (window.renderVideo) renderVideo(id);
+  renderGuide(id);
   paintCards(id);
 }
 /* 给本模块页里的每张卡片分配不同的色相：相邻两张差 53°，一眼能分开 */
 function paintCards(id) {
-  const base = HUE[id] || 210, list = [$('#modHead'), $('#lesson'), ...$$('#videoBox .videocard'), ...$$('#labStack > .card, #labStack > details'), $('#principle'), $('#v-lab .gotoq')].filter(Boolean);
+  const base = HUE[id] || 210, list = [$('#modHead'), $('#lesson'), ...$$('#videoBox .videocard'), ...$$('#guideBox .guidecard'), ...$$('#labStack > .card, #labStack > details'), $('#principle'), $('#v-lab .gotoq')].filter(Boolean);
   [...new Set(list.filter(Boolean))].forEach((el, i) => { el.classList.add('pc'); el.style.setProperty('--ch', (base + i * 53) % 360); });
 }
 const NARROW = matchMedia('(max-width:1060px)');
@@ -2660,6 +2750,319 @@ window.BGM = (() => {
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(0); });
   return { start, stop, duck, get isOn() { return on; }, unavailable: !AudioCtx };
 })();
+
+/* ================= 手把手做一题：模块 4（分数）的题目、每步提示和配图 =================
+   数据格式见 .ai-team/GUIDE_SPEC.md。文字里的 [3/12] 显示成上下排的分数；
+   tpl 里的 [?a/12] 是分子要填的空，单独的 ?a 是行内的空。                       */
+(() => {
+const G = (window.GUIDES = window.GUIDES || {});
+
+/* ---------- 题 1 配图：一根彩带 ---------- */
+const X0 = 30, RW = 420, RY = 56, RH = 38, px = f => X0 + RW * f;
+function ribbon(k, ok) {
+  const done = s => k > s || (k === s && ok);           // 第 s 步已经做出来了吗
+  let g = rc(X0, RY, RW, RH, 'f0', 8);
+  const twelve = done(2);
+  if (k >= 1 || done(0)) {                                 // 看清问题后，标出两天用掉的部分
+    if (twelve) {
+      for (let j = 0; j < 12; j++) {
+        const c = j < 3 ? 'f2' : j < 7 ? 'f1' : done(5) ? 'f4' : 'f0';
+        g += rc(px(j / 12) + 1, RY + 1, RW / 12 - 2, RH - 2, c, 3);
+        if (done(4) && j < 7) g += tx(px((j + .5) / 12), RY + RH / 2 + 5, j + 1, 't sm b');
+      }
+    } else {
+      g += rc(px(0), RY, RW / 4, RH, 'f2', 8) + rc(px(1 / 4), RY, RW / 3, RH, 'f1', 0);
+    }
+    g += tx(px(1 / 8), RY - 12, '第一天 1/4', 't sm b') + tx(px(1 / 4 + 1 / 6), RY + RH + 22, '第二天 1/3', 't sm b');
+  }
+  if (k === 2 && !ok) {                                    // 两种切法对不齐：块不一样大
+    for (const f of [1 / 4, 2 / 4, 3 / 4]) g += ln(px(f), RY - 4, px(f), RY + RH + 4, 'ln', 'stroke-dasharray="4 3"');
+    g += tx(px(.82), RY - 12, '每块大小不同', 't sm');
+  }
+  if (done(5)) g += tx(px(19 / 24), RY + RH + 22, '还剩 5/12', 't sm b');
+  if (!(k >= 1 || done(0))) g += tx(X0 + RW / 2, RY + RH + 24, '一整根彩带 = 1', 't sm');
+  return sv(480, 130, g, '彩带示意图');
+}
+
+/* ---------- 题 2 配图：一本 120 页的书 ---------- */
+const BY = 52, BH = 38, part = RW / 5;
+function book(k, ok) {
+  const done = s => k > s || (k === s && ok);
+  let g = '';
+  for (let j = 0; j < 5; j++) {
+    const c = done(1) && j < 2 ? 'f2' : done(4) && j >= 2 ? 'f4' : 'f0';
+    g += rc(X0 + part * j + 1, BY, part - 2, BH, c, 4);
+    if (done(2)) g += tx(X0 + part * (j + .5), BY + BH / 2 + 5, '24 页', 't sm');
+  }
+  g += tx(X0 + RW / 2, BY - 14, done(0) ? '全书 120 页 ＝ 单位「1」' : '全书 120 页', 't sm b');
+  if (done(1)) g += tx(X0 + part, BY + BH + 24, done(3) ? '第一天 2/5 ＝ 48 页' : '第一天看 2/5', 't sm b');
+  if (done(4)) g += tx(X0 + part * 3.5, BY + BH + 24, done(5) ? '还剩 3/5 ＝ 72 页' : '还剩 72 页', 't sm b');
+  return sv(480, 130, g, '书的页数示意图');
+}
+
+G.m4 = [
+  {
+    id: 'ribbon', title: '彩带用了多少？', fig: ribbon,
+    story: '婷菲做手工，第一天用了一根彩带的 [1/4]，第二天用了这根彩带的 [1/3]。两天<b>一共</b>用了这根彩带的几分之几？<b>还剩</b>几分之几？',
+    steps: [
+      { kind: 'choice', say: '先看清楚：这道题<b>问的是什么</b>？',
+        opts: ['这根彩带有多长', '两天<b>一共</b>用了几分之几，和<b>还剩</b>几分之几', '第二天比第一天<b>多用</b>了多少'], ans: 1,
+        wrongBy: { 0: '题目里没有说彩带有多长，也不用求长度哦。再看看带「？」的句子。', 2: '「多用了多少」题目里没有问。看看带「？」的句子是怎么说的？' },
+        hints: ['找题目里带「？」的句子，那就是要回答的问题。', '带「？」的句子有两个：「一共用了……？」和「还剩……？」'],
+        why: '题目最后两句带「？」：一共用了几分之几？还剩几分之几？我们就回答这两个。',
+        board: '要求：① 一共用了几分之几　② 还剩几分之几' },
+      { kind: 'choice', say: '先求<b>一共</b>用了多少。该怎么列式？',
+        opts: ['[1/3] − [1/4]', '[1/4] × [1/3]', '[1/4] ＋ [1/3]'], ans: 2,
+        wrongBy: { 0: '减法是算「第二天比第一天多用了多少」，这里要的是两天合起来哦。', 1: '乘法是算「几分之几的几分之几」，这里是把两天用的合起来。' },
+        hints: ['「一共」就是把两天用的<b>合起来</b>。', '合起来用什么法？就像 2 块糖和 3 块糖合起来。'],
+        why: '一共 ＝ 第一天 ＋ 第二天，所以列式 [1/4] ＋ [1/3]。',
+        board: '一共用了：[1/4] ＋ [1/3]' },
+      { kind: 'fill', say: '分母一个是 4，一个是 3，块不一样大，不能直接加。先找公分母，用 4 和 3 的<b>最小公倍数</b>最省事：',
+        tpl: '4 和 3 的最小公倍数是 ?a', ans: { a: 12 },
+        wrongFn: v => v.a <= 0 ? '要把彩带平均切成几小块，这个数得比 0 大哦。'
+          : v.a === 7 ? '4 ＋ 3 ＝ 7 可不行哦，公分母要既能被 4 整除，又能被 3 整除。'
+          : v.a > 12 && v.a % 12 === 0 ? `${v.a} 也是公分母，不过我们找<b>最小</b>的那个，算起来最省事。`
+          : v.a % 4 === 0 ? `${v.a} 能被 4 整除，可是不能被 3 整除，再往后找找。`
+          : v.a % 3 === 0 ? `${v.a} 能被 3 整除，可是不能被 4 整除，再往后找找。` : null,
+        hints: ['就像披萨店那样：要先切成<b>一样大</b>的小块，才能数在一起。', '找一个数，它既是 4 的倍数，又是 3 的倍数。4 的倍数有：4、8、12、16……', '4 的倍数里，第一个也是 3 的倍数的，就是它（它 ÷ 3 ＝ 4）。'],
+        why: '4、8、<b>12</b>……12 ÷ 3 ＝ 4，所以 4 和 3 的最小公倍数是 12，就用它当公分母。',
+        board: '分母不同先通分：用最小公倍数 12 当公分母' },
+      { kind: 'fill', say: '把两个分数都变成分母是 12 的分数：',
+        tpl: '[1/4] ＝ [?a/12]　　[1/3] ＝ [?b/12]', ans: { a: 3, b: 4 },
+        wrongFn: v => v.a === 1 || v.b === 1 ? '分母变大了，分子还是 1 的话，这块就变小啦。分子也要乘同样的数。'
+          : v.a === 4 && v.b === 3 ? '两个数填反了：4 要乘 3 才是 12，所以 [1/4] 的分子也乘 3。' : null,
+        hints: ['分母变了，分子也要跟着变，分数的大小才不变。', '先想：4 乘几得 12？3 乘几得 12？分母乘了几，分子也要乘几。'],
+        why: '把原来的 [1/4] 平均切成 3 小块，把原来的 [1/3] 平均切成 4 小块，每小块都是整根的 [1/12]：[1/4] ＝ [3/12]，[1/3] ＝ [4/12]。',
+        board: '＝ [3/12] ＋ [4/12]' },
+      { kind: 'fill', say: '现在分母一样了，可以加啦：',
+        tpl: '[3/12] ＋ [4/12] ＝ [?a/12]', ans: { a: 7 },
+        wrongFn: v => v.a === 12 ? '分母 12 不用动，空里填的是<b>分子</b>：3 ＋ 4。' : v.a === 24 ? '分母一样时，分母不相加哦，只加分子。' : null,
+        hints: ['分母一样，就是 3 个 [1/12] 加 4 个 [1/12]。', '分母 12 不变，只把分子加起来：3 ＋ 4 ＝ ？'],
+        why: '3 个 [1/12] 加 4 个 [1/12]，一共 7 个 [1/12]，就是 [7/12]。',
+        board: '＝ [7/12]' },
+      { kind: 'fill', say: '最后求<b>还剩</b>几分之几。整根彩带就是「1」：',
+        tpl: '1 − [7/12] ＝ [?a/12]', ans: { a: 5 },
+        wrongFn: v => v.a === 6 ? '「1」不是 1 小块哦：整根彩带有 12 小块，1 ＝ [12/12]。' : null,
+        hints: ['整根彩带被切成 12 小块，「1」就是 [12/12]。', '[12/12] − [7/12]：12 − 7 ＝ ？'],
+        why: '1 ＝ [12/12]，[12/12] − [7/12] ＝ [5/12]。',
+        board: '还剩：1 − [7/12] ＝ [12/12] − [7/12] ＝ [5/12]' }
+    ],
+    answer: '答：两天一共用了这根彩带的 [7/12]，还剩 [5/12]。',
+    recap: ['先看清楚问的是什么', '分母不同，先通分成一样大的小块', '整个的「1」可以写成 [12/12]']
+  },
+  {
+    id: 'book', title: '这本书看了多少页？', fig: book,
+    story: '一本故事书有 120 页。婷菲第一天看了全书的 [2/5]。第一天看了多少页？还剩多少页？',
+    steps: [
+      { kind: 'choice', say: '先找<b>单位「1」</b>：[2/5] 是谁的 [2/5]？',
+        opts: ['全书的页数（120 页）', '第一天看的页数', '还剩的页数'], ans: 0,
+        wrongBy: { 1: '第一天看的页数正是我们要求的，它是全书的一部分，不是单位「1」。', 2: '还剩的页数也还不知道呢。再读读「全书的 [2/5]」。' },
+        hints: ['看「全书<b>的</b> [2/5]」这几个字。', '看到「谁的几分之几」，就把这里的「谁」看作单位「1」。'],
+        why: '「全书的 [2/5]」：把全书 120 页看成单位「1」。',
+        board: '单位「1」：全书 120 页' },
+      { kind: 'choice', say: '求<b>第一天看了多少页</b>，怎么列式？',
+        opts: ['120 ÷ [2/5]', '120 × [2/5]', '120 − [2/5]'], ans: 1,
+        wrongBy: { 0: '要是知道了第一天看的页数，反过来求全书有多少页，才要除以 [2/5]。现在全书 120 页已经知道啦。', 2: '120 是页数，[2/5] 是「几分之几」，两个不能这样直接减哦。' },
+        hints: ['已经知道全书有 120 页，我们要求的是它的<b>一部分</b>。', '想想：求 120 的一半，可以写成 120 × [1/2]。现在要求的是 120 的 [2/5]，该怎么写？'],
+        why: '求 120 的 [2/5] 是多少，用乘法：120 × [2/5]。',
+        board: '第一天：120 × [2/5]' },
+      { kind: 'fill', say: '120 × [2/5] 怎么算？先把全书<b>平均分成 5 份</b>，算一份有多少页：',
+        tpl: '120 ÷ 5 ＝ ?a（页）', ans: { a: 24 },
+        wrongFn: v => v.a === 48 ? '这是两份的页数啦，我们先算<b>一份</b>。' : v.a === 600 ? '这里是平均分，用除法，不是乘法。' : null,
+        hints: ['[2/5] 的意思是：平均分成 5 份，取其中 2 份。', '120 ÷ 5：先想 100 ÷ 5 ＝ 20，再想 20 ÷ 5 ＝ 4，合起来是？'],
+        why: '120 ÷ 5 ＝ 24，每一份是 24 页。',
+        board: '一份：120 ÷ 5 ＝ 24（页）' },
+      { kind: 'fill', say: '[2/5] 要取其中 <b>2 份</b>：',
+        tpl: '24 × 2 ＝ ?a（页）', ans: { a: 48 },
+        hints: ['一份是 24 页，要 2 份。', '24 ＋ 24 ＝ ？'],
+        why: '24 × 2 ＝ 48，第一天看了 48 页。',
+        board: '两份：24 × 2 ＝ 48（页）' },
+      { kind: 'fill', say: '再算<b>还剩</b>多少页：',
+        tpl: '120 − 48 ＝ ?a（页）', ans: { a: 72 },
+        hints: ['全书 120 页，已经看了 48 页。', '120 − 40 ＝ 80，80 − 8 ＝ ？'],
+        why: '120 − 48 ＝ 72，还剩 72 页。',
+        board: '还剩：120 − 48 ＝ 72（页）' },
+      { kind: 'fill', say: '换个方法<b>检验</b>一下：还剩的是全书的几分之几？',
+        tpl: '1 − [2/5] ＝ [?a/5]', ans: { a: 3 },
+        wrongFn: v => v.a === 2 ? '[2/5] 是看掉的部分，我们要的是剩下的。' : null,
+        hints: ['全书平均分成 5 份，看了 2 份。', '5 − 2 ＝ ？'],
+        why: '还剩全书的 [3/5]：120 × [3/5] ＝ 72（页），和上面算的一样，对啦！',
+        board: '检验：1 − [2/5] ＝ [3/5]，120 × [3/5] ＝ 72（页）✓' }
+    ],
+    answer: '答：第一天看了 48 页，还剩 72 页。',
+    recap: ['先找单位「1」：「谁的几分之几」，「谁」就是单位「1」', '求一个数的几分之几是多少，用乘法', '换一种方法再算一遍，就能检查对不对']
+  }
+];
+})();
+
+/* 手把手做一题：每次渲染建立独立的进度，折叠不重建。 */
+function renderGuide(id) {
+  const box = $('#guideBox'), problems = window.GUIDES?.[id];
+  if (!problems?.length) { box.replaceChildren(); return; }
+
+  // 题库提供可信 HTML。先排分数，再只在填空模板中替换空位。
+  function format(html, template = false) {
+    const parts = template ? /\[(-?\d+|\?\w+)\/(-?\d+|\?\w+)\]/g : /\[(-?\d+)\/(-?\d+)\]/g;
+    const body = html.replace(parts, (_, a, b) => fr(a, b));
+    if (!template) return body;
+    let num = 0;
+    return body.replace(/\?(\w+)/g, (_, key) =>
+      `<input class="gin" name="${key}" aria-label="第 ${++num} 个空" inputmode="numeric" autocomplete="off">`);
+  }
+  const focus = el => el.focus({ preventScroll: true });
+  box.innerHTML = `<details class="card guidecard">
+    <summary class="lesson-h"><span class="lesson-ico">✍️</span><span class="lesson-tt"><b>手把手做一题</b><small>一步一步来，每步都有小提示。卡住了点 💡，答错不扣分。</small></span></summary>
+    <div class="gmain">
+      <p class="gtip">一步一步来，卡住了点 💡 拿提示，答错不扣分。</p>
+      ${problems.length > 1 ? `<div class="row gpick">${problems.map((p, i) => `<button class="btn">第 ${i + 1} 题：${p.title}</button>`).join('')}</div>` : ''}
+      <div class="gstory"></div>
+      <div class="gboard"><b>我的解题过程</b><ol></ol></div>
+      <div class="gstep"></div>
+    </div></details>`;
+  const card = $('.guidecard', box), picks = $$('.gpick button', card);
+  const story = $('.gstory', card), board = $('.gboard ol', card), area = $('.gstep', card);
+  picks.forEach((btn, i) => btn.onclick = () => { if (!btn.classList.contains('on')) start(i); });
+
+  function start(index) {
+    const problem = problems[index], { steps } = problem, n = steps.length;
+    picks.forEach((btn, i) => {
+      btn.classList.toggle('on', i === index);
+      btn.setAttribute('aria-pressed', i === index);
+    });
+    story.innerHTML = format(problem.story) + (problem.fig ? '<div class="gfig"></div>' : '');
+    board.replaceChildren();
+    function draw(k, solved) {
+      if (problem.fig) $('.gfig', story).innerHTML = problem.fig(k, solved);
+    }
+
+    function finish() {
+      draw(n, true);
+      area.innerHTML = `<div class="gcelebrate" aria-hidden="true">🎉</div>
+        <strong tabindex="-1">${NAME}自己把这道题做出来啦！</strong>
+        <div class="ganswer">${format(problem.answer)}</div>
+        <b>这题用到的招数</b><ol class="grecap">${problem.recap.map(t => `<li>${format(t)}</li>`).join('')}</ol>
+        <div class="row"><button class="btn gretry">再做一遍</button>
+        ${index + 1 < problems.length ? '<button class="btn primary gmore">做下一题 →</button>' : ''}</div>`;
+      $('.gretry', area).onclick = () => start(index);
+      if (index + 1 < problems.length) $('.gmore', area).onclick = () => start(index + 1);
+      focus($('strong', area));
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const party = $('.gcelebrate', area);
+        for (let i = 0; i < 12; i++) {
+          const petal = document.createElement('span');
+          petal.textContent = '🌸';
+          party.append(petal);
+          petal.animate([{ transform: 'translate(-50%,0)' },
+            { transform: `translate(${(i - 5.5) * 20}px,-45px) rotate(180deg)`, offset: .4 },
+            { transform: `translate(${(i - 5.5) * 22}px,50px) rotate(360deg)`, opacity: 0 }],
+          { duration: 900 + i * 40, fill: 'forwards' }).onfinish = () => petal.remove();
+        }
+      }
+    }
+
+    function showStep(k) {
+      const s = steps[k], fill = s.kind === 'fill';
+      let mistakes = 0, shown = 0;
+      draw(k, false);
+      area.innerHTML = `<div class="row"><b>第 ${k + 1} 步 / 共 ${n} 步</b>
+        <span class="gdots" aria-hidden="true">${steps.map((_, i) => `<i class="${i < k ? 'ok' : i === k ? 'cur' : ''}"></i>`).join('')}</span></div>
+        <div class="gsay">${format(s.say)}</div>
+        ${fill ? `<div class="gtpl">${format(s.tpl, true)}</div>` :
+          `<div class="row gchoices">${s.opts.map(o => `<button class="btn gchoice"><span class="gopt-text">${format(o)}</span></button>`).join('')}</div>`}
+        <div class="row gactions">${fill ? '<button class="btn primary gcheck">✓ 我填好了</button>' : ''}
+          <button class="btn ghint">💡 给我一点提示</button></div>
+        <ol class="ghints" aria-live="polite"></ol><div class="gfb" role="status" aria-live="polite"></div>`;
+      const opts = $$('.gchoice', area), inputs = $$('.gin', area);
+      const fb = $('.gfb', area), hint = $('.ghint', area);
+      function giveHint() {
+        if (shown >= s.hints.length) return;
+        $('.ghints', area).insertAdjacentHTML('beforeend', `<li>${format(s.hints[shown++])}</li>`);
+        if (shown === s.hints.length) {
+          hint.disabled = true;
+          hint.textContent = '提示都拿到啦';
+        }
+      }
+      function solve(revealed, said) {
+        opts.forEach((btn, i) => {
+          btn.disabled = true;
+          btn.classList.toggle('ok', i === s.ans);
+        });
+        inputs.forEach(el => {
+          el.value = s.ans[el.name];
+          el.classList.remove('bad');
+          el.classList.add('ok');
+          el.removeAttribute('aria-invalid');
+          el.readOnly = true;
+        });
+        const praise = ['对啦！这一步做得好！', '算对了，又前进了一步！', `${NAME}，你做对啦！`];
+        // 亮答案时先保留针对这次错误的那句话，孩子才知道自己错在哪
+        fb.innerHTML = revealed ? `${said ? `<p class="gsaid">${format(said)}</p>` : ''}<p class="gwhy"><b>这一步是这样的：</b>${format(s.why)}</p>`
+          : praise[Math.floor(Math.random() * praise.length)];
+        fb.classList.toggle('reveal', !!revealed); fb.classList.toggle('good', !revealed);
+        $('.gdots .cur', area).className = 'ok';
+        board.insertAdjacentHTML('beforeend', `<li class="new">${format(s.board)}</li>`);
+        const line = board.lastElementChild;
+        setTimeout(() => line.classList.remove('new'), 1500);
+        draw(k, true);
+        $('.gactions', area).innerHTML = `<button class="btn primary gnext">${revealed ? '懂了，' : ''}下一步 ▶</button>`;
+        const next = $('.gnext', area);
+        next.onclick = () => k + 1 === n ? finish() : showStep(k + 1);
+        focus(next);
+      }
+      function wrong(message) {
+        // 最后一条提示刚给出时仍有一次自己试的机会。
+        const reveal = ++mistakes >= 3 || shown === s.hints.length;
+        giveHint();
+        if (reveal) return solve(true, message);
+        fb.classList.remove('good', 'reveal');
+        fb.innerHTML = format(message || (mistakes % 2 ? '差一点点，再看看提示吧 👇' : '没关系，我们再试一次。'));
+      }
+      function check() {
+        const vals = {};
+        for (const el of inputs) {
+          const raw = el.value.trim().replace(/[０-９]/g, d => String.fromCharCode(d.charCodeAt(0) - 0xfee0));
+          if (!raw) {
+            fb.classList.remove('good', 'reveal');
+            fb.textContent = '先把空填上再点哦';
+            focus(el);
+            return;
+          }
+          vals[el.name] = /^-?\d+$/.test(raw) ? Number(raw) : NaN;
+        }
+        for (const el of inputs) {
+          const ok = vals[el.name] === s.ans[el.name];
+          el.classList.toggle('ok', ok);
+          el.classList.toggle('bad', !ok);
+          el.setAttribute('aria-invalid', !ok);
+          el.readOnly = ok;
+        }
+        const retry = inputs.find(el => !el.readOnly);
+        if (!retry) return solve(false);
+        focus(retry);
+        wrong(s.wrongFn?.(vals));
+      }
+      hint.onclick = giveHint;
+      opts.forEach((btn, i) => btn.onclick = () => {
+        if (i === s.ans) return solve(false);
+        btn.classList.add('bad');
+        btn.disabled = true;
+        wrong(s.wrongBy?.[i]);
+      });
+      if (fill) {
+        $('.gcheck', area).onclick = check;
+        inputs.forEach(el => el.onkeydown = e => {
+          if (e.key === 'Enter' && !e.isComposing && !e.repeat && !el.readOnly) {
+            e.preventDefault();
+            check();
+          }
+        });
+      }
+      if (card.open) focus(inputs[0] || opts[0]);
+    }
+    showStep(0);
+  }
+  start(0);
+}
 
 /* =========================================================
    动画短片：整数运算「运算小队的奶茶店」

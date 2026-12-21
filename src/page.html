@@ -554,6 +554,94 @@ html[data-theme="dark"] .vdots .vn.cur{color:#0b1220}
 .vask .vopt.right{background:#dcfce7;color:#14532d;border-color:#16a34a}
 .vask .vopt.wrong{background:#ffebeb;color:#9f2020;border-color:#e5484d}
 .vask .vnext{grid-column:1/-1;justify-self:center;padding-inline:24px}
+/* ===== 手把手做一题 ===== */
+#guideBox:empty{display:none}
+.guidecard button,.guidecard summary{min-height:44px;max-width:100%;overflow-wrap:anywhere}
+.guidecard .gmain,.guidecard .gstep{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.guidecard .gmain{padding:4px 16px 16px;overflow-wrap:anywhere}
+/* 题目框 */
+.guidecard .gstory{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px 12px;font-size:15.5px;line-height:2}
+.guidecard .gstory::before{content:'📖 题目';display:block;font-size:13px;font-weight:700;color:var(--mc,var(--cyan));line-height:1.6}
+.guidecard .gfig{max-width:520px;margin:6px auto 0}
+.guidecard .gfig .qsvg{width:100%;height:auto}
+/* 小黑板：做对一步写一行 */
+.guidecard .gboard{background:#24503f;color:#f4f1de;border:6px solid #9a6a3c;border-radius:12px;padding:10px 14px 12px;box-shadow:inset 0 0 18px rgba(0,0,0,.28);font-family:"KaiTi","STKaiti","Kaiti SC","楷体",serif;font-size:16.5px;line-height:1.9}
+.guidecard .gboard>b{display:block;color:#ffe08a;font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:13.5px}
+.guidecard .gboard>b::before{content:'🖍 '}
+.guidecard ol{margin:0;padding-left:1.6em}
+.guidecard .gboard ol:empty::before{content:'做对一步，这里就写上一行。';display:block;margin-left:-1.6em;color:rgba(244,241,222,.78);font-size:14px}
+.guidecard .gboard li{padding:2px 6px;border-radius:6px;transition:background .6s}
+.guidecard .gboard li::marker{color:#ffe08a}
+.guidecard .gboard li.new{background:rgba(255,224,138,.22);animation:gchalk .5s ease-out}
+@keyframes gchalk{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+/* 当前这一步 */
+.guidecard .gstep{background:var(--panel);border:2px solid var(--mc,var(--cyan));border-radius:14px;padding:12px 14px 14px}
+.guidecard .gstep>.row:first-child b{color:var(--text)}
+.guidecard .gpick .btn.on{color:var(--text);border-width:2px}
+.guidecard .gtip{display:none;margin:0;font-size:13.5px;color:var(--muted)}
+.guidecard .gsay{font-size:16px;line-height:1.9}
+.guidecard .gtpl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:18px;line-height:2.2}
+.guidecard .gtpl .fr{font-size:1em}
+.guidecard .gin{width:3.2em;height:44px;margin:3px 0;text-align:center;font:inherit;font-size:18px;font-weight:700;background:var(--panel);color:var(--text);border:2px solid var(--cyan);border-radius:10px}
+.guidecard .fr .gin{height:40px;margin:2px 0}
+.guidecard .gin:focus{outline:3px solid rgba(var(--k8),.35);outline-offset:1px}
+.guidecard .gin.bad{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 12%,var(--panel))}
+/* 反馈紧跟在作答处下面，提示在它下面，按钮最后 */
+.guidecard .gtpl,.guidecard .gchoices{order:1}
+.guidecard .gfb{order:2}
+.guidecard .ghints{order:3}
+.guidecard .gactions{order:4}
+.guidecard .gchoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;counter-reset:gopt}
+.guidecard .gchoice{display:flex;align-items:center;gap:8px;text-align:left;font-size:15.5px;padding:9px 12px;border-radius:12px;border-width:2px;line-height:1.7}
+.guidecard .gopt-text{flex:1;min-width:0;white-space:normal}
+.guidecard .gchoice::before{counter-increment:gopt;content:counter(gopt,upper-alpha);flex:none;width:1.7em;line-height:1.7em;text-align:center;border-radius:50%;background:rgba(var(--k8),.15);font-weight:700}
+.guidecard .gchoice:disabled{opacity:1;cursor:default}
+.guidecard .gchoice.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--panel));color:var(--muted)}
+.guidecard .gchoice.bad::after{content:'✗';margin-left:auto;color:var(--red);font-weight:700}
+.guidecard .gchoice.ok::after{content:'✓';margin-left:auto;color:var(--green);font-weight:700}
+.guidecard .gchoice.ok,.guidecard .gin.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 14%,var(--panel))}
+.guidecard .gfb:empty{display:none}
+.guidecard .gfb{padding:8px 12px;border-radius:10px;line-height:1.9;background:#fff1e6;color:#8a3b12;border:1px solid #f6c7a4}
+.guidecard .gfb.good{background:#e7f8ed;color:#14532d;border-color:#a7e3bb;font-weight:700}
+.guidecard .gfb.reveal{background:#e9f2ff;color:#1e3a5f;border-color:#b6d1f5}
+.guidecard .gfb p{margin:0}
+.guidecard .gfb .gsaid{color:#8a3b12}
+.guidecard .ghints:empty{display:none}
+.guidecard .ghints{list-style:none;padding:0;display:grid;gap:6px}
+.guidecard .ghints li{padding:6px 10px;border-radius:8px;background:#fff8db;color:#5b4300;border-left:4px solid #f0b400;line-height:1.9}
+.guidecard .ghints li::before{content:'💡 '}
+.guidecard .ghints li:last-child{background:#ffefad}
+.guidecard .gdots{display:flex;flex-wrap:wrap;gap:5px}
+.guidecard .gdots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--muted)}
+.guidecard .gdots .cur{border-color:var(--mc,var(--cyan));background:rgba(var(--k8),.15)}
+.guidecard .gdots .ok{background:var(--green);border-color:var(--green)}
+/* 完成 */
+.guidecard .gcelebrate{position:relative;font-size:46px;text-align:center;line-height:1.2}
+.guidecard .gcelebrate span{position:absolute;left:50%;top:10px;font-size:18px;pointer-events:none}
+.guidecard .gstep>strong{text-align:center;font-size:20px;color:var(--mc,var(--cyan));outline:none}
+.guidecard .ganswer{padding:10px 14px;border-radius:12px;background:#e7f8ed;color:#14532d;border:2px solid #7fd39b;font-size:17px;font-weight:700;line-height:2;text-align:center}
+.guidecard .grecap{list-style:none;padding:0;display:grid;gap:4px}
+.guidecard .grecap li::before{content:'⭐ '}
+.guidecard .gstep>.row:last-child{justify-content:center}
+html[data-theme="dark"] .guidecard .gfb{background:#3b2414;color:#ffd2b0;border-color:#6b3b1c}
+html[data-theme="dark"] .guidecard .gfb.good{background:#123522;color:#b8f2cc;border-color:#25613d}
+html[data-theme="dark"] .guidecard .gfb.reveal{background:#14263f;color:#cfe2ff;border-color:#2b4b77}
+html[data-theme="dark"] .guidecard .gfb .gsaid{color:#ffd2b0}
+html[data-theme="dark"] .guidecard .ghints li{background:#3a3110;color:#ffe9a8}
+html[data-theme="dark"] .guidecard .ghints li:last-child{background:#4a3e12}
+html[data-theme="dark"] .guidecard .ganswer{background:#123522;color:#b8f2cc;border-color:#25613d}
+@media (max-width:720px){
+  .guidecard .gmain{padding:2px 10px 12px;gap:10px}
+  .guidecard .gstory{padding:8px 10px 10px;font-size:15px}
+  .guidecard .gboard{padding:8px 10px 10px;font-size:15.5px;border-width:5px}
+  .guidecard .gstep{padding:10px}
+  .guidecard .gchoices{grid-template-columns:1fr}
+  .guidecard .gtip{display:block}
+  .guidecard .gfig .qsvg .t{font-size:20px}
+  .guidecard .gpick{display:grid;grid-template-columns:1fr 1fr}
+  .guidecard .gpick .btn{font-size:13px;padding:6px 8px}
+}
+
 /* ====== 手机端精简：少一点装饰、一次只看一件事 ====== */
 .qpager{position:sticky;bottom:0;display:flex;align-items:center;gap:8px;padding:8px 10px;margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 -4px 14px rgba(0,0,0,.08);z-index:6}
 .qpager[hidden]{display:none}
@@ -665,6 +753,7 @@ body.qone #qList .q:not(.qcur){display:none}
     <div class="lesson-body" id="lessonBody"></div>
   </details>
   <div id="videoBox"></div>
+  <div id="guideBox"></div>
   <p class="foldhint">👇 点卡片标题就展开，用完再点收起</p>
   <div class="lab">
     <div class="stack" id="labStack"></div>

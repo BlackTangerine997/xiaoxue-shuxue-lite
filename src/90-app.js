@@ -119,11 +119,12 @@ function selectModule(id) {
   $('#bGoQ').textContent = `去做「${SHORT[id]}」闯关题 →`;
   renderMap();   // 实验卡数量校正后再统一刷新，地图和清单保持一致
   if (window.renderVideo) renderVideo(id);
+  renderGuide(id);
   paintCards(id);
 }
 /* 给本模块页里的每张卡片分配不同的色相：相邻两张差 53°，一眼能分开 */
 function paintCards(id) {
-  const base = HUE[id] || 210, list = [$('#modHead'), $('#lesson'), ...$$('#videoBox .videocard'), ...$$('#labStack > .card, #labStack > details'), $('#principle'), $('#v-lab .gotoq')].filter(Boolean);
+  const base = HUE[id] || 210, list = [$('#modHead'), $('#lesson'), ...$$('#videoBox .videocard'), ...$$('#guideBox .guidecard'), ...$$('#labStack > .card, #labStack > details'), $('#principle'), $('#v-lab .gotoq')].filter(Boolean);
   [...new Set(list.filter(Boolean))].forEach((el, i) => { el.classList.add('pc'); el.style.setProperty('--ch', (base + i * 53) % 360); });
 }
 const NARROW = matchMedia('(max-width:1060px)');
