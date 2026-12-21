@@ -137,6 +137,8 @@ input[type=range]{display:block;width:100%;accent-color:rgb(var(--k8));margin:0;
 .kv b{text-align:right;font-weight:600}
 .law{border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:8px 0;background:rgba(var(--k16),.015)}
 .law .t{font-size:12.5px;color:var(--muted)}
+.law .eg{margin-top:6px;padding:4px 9px;border-radius:8px;background:rgba(var(--k10),.12);font-size:13.5px;line-height:1.8;color:var(--text)}
+.law .eg::before{content:"例　";font-weight:700;color:var(--gold)}
 .law .f{font-size:14.5px;font-weight:600;margin-top:2px;line-height:1.75}
 .law .f em{font-style:normal;color:var(--cyan)}
 .warn{margin-top:10px;font-size:12.8px;color:rgb(var(--k37));background:rgba(var(--k10),.07);border:1px solid rgba(var(--k10),.2);border-radius:10px;padding:8px 10px}
@@ -461,12 +463,13 @@ footer a{display:inline-flex;align-items:center;color:var(--muted)}
   .qbody .fig{width:calc(100% + 12px)}
 }
 /* ====== 减压：每次只学一小步 ====== */
-.today{padding:16px 20px;background:linear-gradient(135deg,rgba(var(--k8),.10),rgba(var(--k10),.10));border:1px solid var(--line2)}
-.today .t-h{font-size:18px;font-weight:700;line-height:1.5}
+/* 首页“今天一小步”：只占一行，不抢地方 */
+.today{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 14px;background:linear-gradient(135deg,rgba(var(--k8),.08),rgba(var(--k10),.08));border:1px solid var(--line2)}
+.today .t-h{font-size:15px;font-weight:700;line-height:1.5}
 .today .t-h b{color:var(--cyan)}
 .today .t-s{margin:4px 0 10px;color:var(--muted);font-size:14px}
 .today .t-opts{display:flex;flex-wrap:wrap;gap:8px}
-.today .t-opts .btn{min-height:42px}
+.today .t-opts .btn{min-height:36px;padding:5px 12px;font-size:14px}
 .today .t-star{margin-top:10px;font-size:13px;color:var(--muted)}
 .mod .rec{grid-column:2;justify-self:start;font-size:11.5px;font-weight:700;color:var(--mc);background:var(--mb);border-radius:999px;padding:1px 8px}
 .gentle{margin:4px 0 8px;font-size:13.5px;color:var(--muted)}
@@ -608,11 +611,11 @@ body.qone #qList .q:not(.qcur){display:none}
   .mod .mst>span:last-child{flex-basis:100%}
   .exambox .ex-dots{max-width:318px}
   .mod .mst{font-size:12px}
-  .today{padding:12px}
-  .today .t-h{font-size:16px}
+  .today{padding:8px 10px}
+  .today .t-h{font-size:14px}
   .today .t-s{font-size:13px;margin:2px 0 8px}
   .today .t-opts{gap:6px}
-  .today .t-opts .btn{min-height:38px;font-size:13.5px;padding:6px 12px}
+  .today .t-opts .btn{min-height:34px;font-size:13px;padding:4px 10px}
   .today .t-star{display:none}
   .modhead{margin-bottom:10px}
   .qtop .stats{display:none}
@@ -670,7 +673,7 @@ body.qone #qList .q:not(.qcur){display:none}
     <aside class="side">
       <div id="labSide" hidden></div>
       <details class="card pad" id="principle" open>
-        <summary class="card-h"><h3>📌 本模块公式卡</h3></summary>
+        <summary class="card-h"><h3>📌 公式卡</h3></summary>
         <div id="rules"></div>
       </details>
     </aside>
@@ -963,11 +966,11 @@ MODS.push({
   units: ['四上 1 大数的认识', '四上 4 三位数乘两位数', '四上 6 除数是两位数的除法', '四下 1 四则运算', '四下 3 运算定律'],
   why: '<b>和初一的关系：</b>初一第一章“有理数的运算”，就是在这些规则上加了正负号。运算顺序、交换律、结合律、分配律原样照用。',
   fx: 'balance', praise: ['左右相等，算对了！', '运算顺序清清楚楚', '巧用定律，又快又准', '凑整高手，满分！', '一步一步，稳稳当当'],
-  rules: `<div class="law"><div class="t">运算顺序</div><div class="f">有括号先算<em>括号里</em> → 再算<em>乘除</em> → 最后算<em>加减</em>；同一级从左往右</div></div>
-    <div class="law"><div class="t">加法</div><div class="f">交换律 a + b = b + a<br>结合律 (a + b) + c = a + (b + c)</div></div>
-    <div class="law"><div class="t">乘法</div><div class="f">交换律 a × b = b × a<br>结合律 (a × b) × c = a × (b × c)<br>分配律 <em>a × (b + c) = a × b + a × c</em></div></div>
-    <div class="law"><div class="t">减法、除法的性质</div><div class="f">a − b − c = a − (b + c)<br>a ÷ b ÷ c = a ÷ (b × c)</div></div>
-    <div class="law"><div class="t">商不变规律</div><div class="f">被除数和除数同时乘或除以相同的数（0 除外），商不变</div></div>
+  rules: `<div class="law"><div class="t">运算顺序</div><div class="f">有括号先算<em>括号里</em> → 再算<em>乘除</em> → 最后算<em>加减</em>；同一级从左往右</div><div class="eg">48 − (6 + 2) × 5 = 48 − 8 × 5 = 48 − 40 = 8</div></div>
+    <div class="law"><div class="t">加法</div><div class="f">交换律 a + b = b + a<br>结合律 (a + b) + c = a + (b + c)</div><div class="eg">38 + 75 + 62 = (38 + 62) + 75 = 100 + 75 = 175</div></div>
+    <div class="law"><div class="t">乘法</div><div class="f">交换律 a × b = b × a<br>结合律 (a × b) × c = a × (b × c)<br>分配律 <em>a × (b + c) = a × b + a × c</em></div><div class="eg">25 × 7 × 4 = 7 × (25 × 4) = 700；102 × 5 = 100 × 5 + 2 × 5 = 510</div></div>
+    <div class="law"><div class="t">减法、除法的性质</div><div class="f">a − b − c = a − (b + c)<br>a ÷ b ÷ c = a ÷ (b × c)</div><div class="eg">300 − 74 − 26 = 300 − (74 + 26) = 200；800 ÷ 25 ÷ 4 = 800 ÷ (25 × 4) = 8</div></div>
+    <div class="law"><div class="t">商不变规律</div><div class="f">被除数和除数同时乘或除以相同的数（0 除外），商不变</div><div class="eg">600 ÷ 50 = 60 ÷ 5 = 12（被除数和除数都除以 10）</div></div>
     <div class="warn">凑整好朋友：25 × 4 = 100，125 × 8 = 1000，99 + 1 = 100</div>`,
   lesson: [
     { t: '大数的读写', sub: '四位一级，从右往左分',
@@ -1212,12 +1215,12 @@ MODS.push({
   units: ['五下 4 分数的意义和性质', '五下 6 分数的加法和减法', '六上 1 分数乘法', '六上 3 分数除法'],
   why: '<b>和初一的关系：</b>初一的有理数包含正负分数，解方程常常要“去分母”。分数四则运算不熟，初一几乎每一章都会卡住。',
   fx: 'pie', praise: ['拼成一整个，完全正确！', '通分约分，干净利落', '单位“1”找得准', '分数高手，满分！', '倒数用得漂亮'],
-  rules: `<div class="law"><div class="t">分数的意义</div><div class="f">把单位“1”<em>平均分</em>成 b 份，取 a 份 → ${fr('a', 'b')}；a ÷ b = ${fr('a', 'b')}（b ≠ 0）</div></div>
-    <div class="law"><div class="t">分数的基本性质</div><div class="f">分子、分母同时乘或除以相同的数（0 除外），分数大小不变 → 约分、通分</div></div>
-    <div class="law"><div class="t">加减法</div><div class="f">同分母：分母不变，分子相加减；异分母：<em>先通分</em>再算</div></div>
-    <div class="law"><div class="t">乘法</div><div class="f">分子乘分子，分母乘分母，能约分的先约分</div></div>
-    <div class="law"><div class="t">除法</div><div class="f">除以一个数（0 除外）= 乘这个数的<em>倒数</em></div></div>
-    <div class="law"><div class="t">应用题</div><div class="f">求一个数的几分之几是多少 → 乘法<br>已知一个数的几分之几是多少，求这个数 → 除法（或方程）</div></div>
+  rules: `<div class="law"><div class="t">分数的意义</div><div class="f">把单位“1”<em>平均分</em>成 b 份，取 a 份 → ${fr('a', 'b')}；a ÷ b = ${fr('a', 'b')}（b ≠ 0）</div><div class="eg">一块蛋糕平均切成 4 块，吃了 3 块，就是吃了 ${fr(3, 4)}；3 ÷ 4 = ${fr(3, 4)}</div></div>
+    <div class="law"><div class="t">分数的基本性质</div><div class="f">分子、分母同时乘或除以相同的数（0 除外），分数大小不变 → 约分、通分</div><div class="eg">${fr(2, 3)} = ${fr(4, 6)}（分子分母同乘 2）；${fr(6, 8)} = ${fr(3, 4)}（同除以 2）</div></div>
+    <div class="law"><div class="t">加减法</div><div class="f">同分母：分母不变，分子相加减；异分母：<em>先通分</em>再算</div><div class="eg">${fr(2, 9)} + ${fr(4, 9)} = ${fr(6, 9)} = ${fr(2, 3)}；${fr(1, 2)} + ${fr(1, 3)} = ${fr(3, 6)} + ${fr(2, 6)} = ${fr(5, 6)}</div></div>
+    <div class="law"><div class="t">乘法</div><div class="f">分子乘分子，分母乘分母，能约分的先约分</div><div class="eg">${fr(2, 3)} × ${fr(3, 4)} = ${fr(6, 12)} = ${fr(1, 2)}</div></div>
+    <div class="law"><div class="t">除法</div><div class="f">除以一个数（0 除外）= 乘这个数的<em>倒数</em></div><div class="eg">${fr(3, 4)} ÷ ${fr(2, 5)} = ${fr(3, 4)} × ${fr(5, 2)} = ${fr(15, 8)}</div></div>
+    <div class="law"><div class="t">应用题</div><div class="f">求一个数的几分之几是多少 → 乘法<br>已知一个数的几分之几是多少，求这个数 → 除法（或方程）</div><div class="eg">120 页的 ${fr(2, 5)}：120 × ${fr(2, 5)} = 48（页）；一个数的 ${fr(2, 5)} 是 48，这个数是 48 ÷ ${fr(2, 5)} = 120</div></div>
     <div class="warn">常用互化：${fr(1, 2)} = 0.5，${fr(1, 4)} = 0.25，${fr(3, 4)} = 0.75，${fr(1, 5)} = 0.2，${fr(1, 8)} = 0.125</div>`,
   lesson: [
     { t: '分数的意义', sub: '把单位“1”平均分', btn: ['frac', '在分数条上看一看'],
@@ -1371,12 +1374,12 @@ MODS.push({
   units: ['六上 4 比', '六上 6 百分数（一）', '六下 2 百分数（二）', '六下 4 比例'],
   why: '<b>和初一的关系：</b>初一“一元一次方程的应用”里，打折销售、利润率、按比分配、行程问题全都用到这里的知识。',
   fx: 'pie', praise: ['凑满 100%，完全正确！', '份数找得准，分得公平', '比例尺换算一步到位', '百分数高手，满分！', '正比反比，分得清清楚楚'],
-  rules: `<div class="law"><div class="t">比</div><div class="f">a : b = a ÷ b = ${fr('a', 'b')}（b ≠ 0）；前项后项同乘或同除以相同的数（0 除外），比值不变</div></div>
-    <div class="law"><div class="t">按比分配</div><div class="f">总数 ÷ 总份数 × 各自份数；或 总数 × ${fr('a', 'a+b')}</div></div>
-    <div class="law"><div class="t">百分率</div><div class="f">部分 ÷ 整体 × 100%（出勤率、合格率、发芽率）</div></div>
-    <div class="law"><div class="t">折扣 · 成数 · 利息</div><div class="f">几折 = 百分之几十；二成 = 20%<br>利息 = 本金 × 利率 × 存期</div></div>
-    <div class="law"><div class="t">正比例 / 反比例</div><div class="f">${fr('y', 'x')} = k（一定）→ 正比例；x × y = k（一定）→ 反比例</div></div>
-    <div class="law"><div class="t">比例尺</div><div class="f">图上距离 : 实际距离（单位要统一）</div></div>
+  rules: `<div class="law"><div class="t">比</div><div class="f">a : b = a ÷ b = ${fr('a', 'b')}（b ≠ 0）；前项后项同乘或同除以相同的数（0 除外），比值不变</div><div class="eg">6 : 8 = 3 : 4（前项后项同除以 2），比值是 ${fr(3, 4)}</div></div>
+    <div class="law"><div class="t">按比分配</div><div class="f">总数 ÷ 总份数 × 各自份数；或 总数 × ${fr('a', 'a+b')}</div><div class="eg">35 颗糖按 3 : 4 分：35 ÷ 7 × 3 = 15（颗），35 ÷ 7 × 4 = 20（颗）</div></div>
+    <div class="law"><div class="t">百分率</div><div class="f">部分 ÷ 整体 × 100%（出勤率、合格率、发芽率）</div><div class="eg">50 粒种子发芽 45 粒：发芽率 = 45 ÷ 50 × 100% = 90%</div></div>
+    <div class="law"><div class="t">折扣 · 成数 · 利息</div><div class="f">几折 = 百分之几十；二成 = 20%<br>利息 = 本金 × 利率 × 存期</div><div class="eg">200 元打八折：200 × 80% = 160（元）；1000 元存 2 年，年利率 2%：利息 = 1000 × 2% × 2 = 40（元）</div></div>
+    <div class="law"><div class="t">正比例 / 反比例</div><div class="f">${fr('y', 'x')} = k（一定）→ 正比例；x × y = k（一定）→ 反比例</div><div class="eg">笔单价 5 元：总价 ÷ 数量 = 5（一定）→ 正比例；路程 120 km：速度 × 时间 = 120（一定）→ 反比例</div></div>
+    <div class="law"><div class="t">比例尺</div><div class="f">图上距离 : 实际距离（单位要统一）</div><div class="eg">比例尺 1 : 1000，图上 3 cm → 实际 3 × 1000 = 3000 cm = 30 m</div></div>
     <div class="warn">化简比的结果是一个<b>比</b>；求比值的结果是一个<b>数</b>。</div>`,
   lesson: [
     { t: '比的意义', sub: '几份对几份',
@@ -1509,11 +1512,11 @@ MODS.push({
   units: ['五上 5 简易方程', '六下 1 负数'],
   why: '<b>和初一的关系：</b>这是和初一<b>衔接最紧</b>的模块！初一第一章就学负数和数轴，第二、三章学整式和一元一次方程，用的正是这里的“等式的性质”。',
   fx: 'balance', praise: ['天平平衡，x 找到了！', '等式两边，稳稳相等', '方程列得漂亮', '数轴走得准，满分！', '正负分得清清楚楚'],
-  rules: `<div class="law"><div class="t">字母的写法</div><div class="f">a × b 写作 ab，4 × a 写作 4a，a × a 写作 <em>a²</em>（a² ≠ 2a）</div></div>
-    <div class="law"><div class="t">等式的性质 1</div><div class="f">等式两边同时<em>加上或减去</em>同一个数，等式仍然成立</div></div>
-    <div class="law"><div class="t">等式的性质 2</div><div class="f">等式两边同时<em>乘或除以</em>同一个不为 0 的数，等式仍然成立</div></div>
-    <div class="law"><div class="t">解方程四步</div><div class="f">设未知数 → 找等量关系列方程 → 解方程 → 检验并作答</div></div>
-    <div class="law"><div class="t">负数</div><div class="f">表示相反意义的量；<em>0 既不是正数也不是负数</em>；数轴上右边的数总比左边的大</div></div>
+  rules: `<div class="law"><div class="t">字母的写法</div><div class="f">a × b 写作 ab，4 × a 写作 4a，a × a 写作 <em>a²</em>（a² ≠ 2a）</div><div class="eg">a = 3 时，a² = 3 × 3 = 9，2a = 2 × 3 = 6，两个不一样</div></div>
+    <div class="law"><div class="t">等式的性质 1</div><div class="f">等式两边同时<em>加上或减去</em>同一个数，等式仍然成立</div><div class="eg">x + 5 = 12 → 两边同时减 5 → x = 7</div></div>
+    <div class="law"><div class="t">等式的性质 2</div><div class="f">等式两边同时<em>乘或除以</em>同一个不为 0 的数，等式仍然成立</div><div class="eg">3x = 18 → 两边同时除以 3 → x = 6</div></div>
+    <div class="law"><div class="t">解方程四步</div><div class="f">设未知数 → 找等量关系列方程 → 解方程 → 检验并作答</div><div class="eg">买 3 支笔花了 18 元，一支多少元？设一支 x 元；3x = 18；x = 6；检验 3 × 6 = 18 ✓；答：一支 6 元</div></div>
+    <div class="law"><div class="t">负数</div><div class="f">表示相反意义的量；<em>0 既不是正数也不是负数</em>；数轴上右边的数总比左边的大</div><div class="eg">零上 5 ℃ 记作 +5 ℃，零下 3 ℃ 记作 −3 ℃；数轴上 −3 在 2 的左边，所以 −3 &lt; 2</div></div>
     <div class="warn">−5 &lt; −2：负号后面的数越大，这个负数反而越小</div>`,
   lesson: [
     { t: '用字母表示数', sub: 'a 可以是任何数',
@@ -1741,11 +1744,9 @@ function renderToday() {
   const box = $('#today'); if (!box) return;
   const ok = litStars(), all = MODS.every(m => isLit(m.id)), m = nextMod();
   box.innerHTML = all
-    ? `<div class="t-h">🎉 ${NAME}，所有的星星都点亮啦！</div><p class="t-s">想复习哪个，从下面的地图里挑一个就行。</p><div class="t-opts"><button class="btn primary" data-go="game">🎮 玩个小游戏放松一下</button></div>`
-    : `<div class="t-h">🌱 ${NAME}，今天只学<b>一小步</b>就很棒</div>
-       <p class="t-s">不用一次学完，也不用赶进度。想先做哪件事，点一个就好：</p>
-       <div class="t-opts"><button class="btn primary" data-go="learn">▶ 看看「${SHORT[m.id]}」的小实验</button><button class="btn" data-go="quiz">✏️ 做 5 道「${SHORT[m.id]}」小题</button><button class="btn" data-go="game">🎮 先玩个小游戏</button></div>
-       <div class="t-star">${ok ? `⭐ 你已经点亮 ${ok} 颗星啦，继续一个一个来～` : '每个模块的星星有多有少（越难越多）：看完讲解、玩过实验、做对全部题目，才会点亮 ⭐'}</div>`;
+    ? `<div class="t-h">🎉 ${NAME}，星星全点亮啦！</div><div class="t-opts"><button class="btn" data-go="game">🎮 玩个小游戏</button></div>`
+    : `<div class="t-h">🌱 ${NAME}，今天<b>一小步</b>：</div>
+       <div class="t-opts"><button class="btn primary" data-go="learn">▶ 看看「${SHORT[m.id]}」的小实验</button><button class="btn" data-go="quiz">✏️ 做 5 道「${SHORT[m.id]}」小题</button><button class="btn" data-go="game">🎮 先玩个小游戏</button></div>`;
   $$('#today [data-go]').forEach(b => b.onclick = () => {
     const g = b.dataset.go;
     if (g === 'game') return setView('game');

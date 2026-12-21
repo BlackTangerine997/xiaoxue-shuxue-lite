@@ -15,11 +15,11 @@ MODS.push({
   units: ['五上 5 简易方程', '六下 1 负数'],
   why: '<b>和初一的关系：</b>这是和初一<b>衔接最紧</b>的模块！初一第一章就学负数和数轴，第二、三章学整式和一元一次方程，用的正是这里的“等式的性质”。',
   fx: 'balance', praise: ['天平平衡，x 找到了！', '等式两边，稳稳相等', '方程列得漂亮', '数轴走得准，满分！', '正负分得清清楚楚'],
-  rules: `<div class="law"><div class="t">字母的写法</div><div class="f">a × b 写作 ab，4 × a 写作 4a，a × a 写作 <em>a²</em>（a² ≠ 2a）</div></div>
-    <div class="law"><div class="t">等式的性质 1</div><div class="f">等式两边同时<em>加上或减去</em>同一个数，等式仍然成立</div></div>
-    <div class="law"><div class="t">等式的性质 2</div><div class="f">等式两边同时<em>乘或除以</em>同一个不为 0 的数，等式仍然成立</div></div>
-    <div class="law"><div class="t">解方程四步</div><div class="f">设未知数 → 找等量关系列方程 → 解方程 → 检验并作答</div></div>
-    <div class="law"><div class="t">负数</div><div class="f">表示相反意义的量；<em>0 既不是正数也不是负数</em>；数轴上右边的数总比左边的大</div></div>
+  rules: `<div class="law"><div class="t">字母的写法</div><div class="f">a × b 写作 ab，4 × a 写作 4a，a × a 写作 <em>a²</em>（a² ≠ 2a）</div><div class="eg">a = 3 时，a² = 3 × 3 = 9，2a = 2 × 3 = 6，两个不一样</div></div>
+    <div class="law"><div class="t">等式的性质 1</div><div class="f">等式两边同时<em>加上或减去</em>同一个数，等式仍然成立</div><div class="eg">x + 5 = 12 → 两边同时减 5 → x = 7</div></div>
+    <div class="law"><div class="t">等式的性质 2</div><div class="f">等式两边同时<em>乘或除以</em>同一个不为 0 的数，等式仍然成立</div><div class="eg">3x = 18 → 两边同时除以 3 → x = 6</div></div>
+    <div class="law"><div class="t">解方程四步</div><div class="f">设未知数 → 找等量关系列方程 → 解方程 → 检验并作答</div><div class="eg">买 3 支笔花了 18 元，一支多少元？设一支 x 元；3x = 18；x = 6；检验 3 × 6 = 18 ✓；答：一支 6 元</div></div>
+    <div class="law"><div class="t">负数</div><div class="f">表示相反意义的量；<em>0 既不是正数也不是负数</em>；数轴上右边的数总比左边的大</div><div class="eg">零上 5 ℃ 记作 +5 ℃，零下 3 ℃ 记作 −3 ℃；数轴上 −3 在 2 的左边，所以 −3 &lt; 2</div></div>
     <div class="warn">−5 &lt; −2：负号后面的数越大，这个负数反而越小</div>`,
   lesson: [
     { t: '用字母表示数', sub: 'a 可以是任何数',

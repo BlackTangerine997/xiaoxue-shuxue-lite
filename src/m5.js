@@ -17,12 +17,12 @@ MODS.push({
   units: ['六上 4 比', '六上 6 百分数（一）', '六下 2 百分数（二）', '六下 4 比例'],
   why: '<b>和初一的关系：</b>初一“一元一次方程的应用”里，打折销售、利润率、按比分配、行程问题全都用到这里的知识。',
   fx: 'pie', praise: ['凑满 100%，完全正确！', '份数找得准，分得公平', '比例尺换算一步到位', '百分数高手，满分！', '正比反比，分得清清楚楚'],
-  rules: `<div class="law"><div class="t">比</div><div class="f">a : b = a ÷ b = ${fr('a', 'b')}（b ≠ 0）；前项后项同乘或同除以相同的数（0 除外），比值不变</div></div>
-    <div class="law"><div class="t">按比分配</div><div class="f">总数 ÷ 总份数 × 各自份数；或 总数 × ${fr('a', 'a+b')}</div></div>
-    <div class="law"><div class="t">百分率</div><div class="f">部分 ÷ 整体 × 100%（出勤率、合格率、发芽率）</div></div>
-    <div class="law"><div class="t">折扣 · 成数 · 利息</div><div class="f">几折 = 百分之几十；二成 = 20%<br>利息 = 本金 × 利率 × 存期</div></div>
-    <div class="law"><div class="t">正比例 / 反比例</div><div class="f">${fr('y', 'x')} = k（一定）→ 正比例；x × y = k（一定）→ 反比例</div></div>
-    <div class="law"><div class="t">比例尺</div><div class="f">图上距离 : 实际距离（单位要统一）</div></div>
+  rules: `<div class="law"><div class="t">比</div><div class="f">a : b = a ÷ b = ${fr('a', 'b')}（b ≠ 0）；前项后项同乘或同除以相同的数（0 除外），比值不变</div><div class="eg">6 : 8 = 3 : 4（前项后项同除以 2），比值是 ${fr(3, 4)}</div></div>
+    <div class="law"><div class="t">按比分配</div><div class="f">总数 ÷ 总份数 × 各自份数；或 总数 × ${fr('a', 'a+b')}</div><div class="eg">35 颗糖按 3 : 4 分：35 ÷ 7 × 3 = 15（颗），35 ÷ 7 × 4 = 20（颗）</div></div>
+    <div class="law"><div class="t">百分率</div><div class="f">部分 ÷ 整体 × 100%（出勤率、合格率、发芽率）</div><div class="eg">50 粒种子发芽 45 粒：发芽率 = 45 ÷ 50 × 100% = 90%</div></div>
+    <div class="law"><div class="t">折扣 · 成数 · 利息</div><div class="f">几折 = 百分之几十；二成 = 20%<br>利息 = 本金 × 利率 × 存期</div><div class="eg">200 元打八折：200 × 80% = 160（元）；1000 元存 2 年，年利率 2%：利息 = 1000 × 2% × 2 = 40（元）</div></div>
+    <div class="law"><div class="t">正比例 / 反比例</div><div class="f">${fr('y', 'x')} = k（一定）→ 正比例；x × y = k（一定）→ 反比例</div><div class="eg">笔单价 5 元：总价 ÷ 数量 = 5（一定）→ 正比例；路程 120 km：速度 × 时间 = 120（一定）→ 反比例</div></div>
+    <div class="law"><div class="t">比例尺</div><div class="f">图上距离 : 实际距离（单位要统一）</div><div class="eg">比例尺 1 : 1000，图上 3 cm → 实际 3 × 1000 = 3000 cm = 30 m</div></div>
     <div class="warn">化简比的结果是一个<b>比</b>；求比值的结果是一个<b>数</b>。</div>`,
   lesson: [
     { t: '比的意义', sub: '几份对几份',

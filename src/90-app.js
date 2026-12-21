@@ -90,11 +90,9 @@ function renderToday() {
   const box = $('#today'); if (!box) return;
   const ok = litStars(), all = MODS.every(m => isLit(m.id)), m = nextMod();
   box.innerHTML = all
-    ? `<div class="t-h">🎉 ${NAME}，所有的星星都点亮啦！</div><p class="t-s">想复习哪个，从下面的地图里挑一个就行。</p><div class="t-opts"><button class="btn primary" data-go="game">🎮 玩个小游戏放松一下</button></div>`
-    : `<div class="t-h">🌱 ${NAME}，今天只学<b>一小步</b>就很棒</div>
-       <p class="t-s">不用一次学完，也不用赶进度。想先做哪件事，点一个就好：</p>
-       <div class="t-opts"><button class="btn primary" data-go="learn">▶ 看看「${SHORT[m.id]}」的小实验</button><button class="btn" data-go="quiz">✏️ 做 5 道「${SHORT[m.id]}」小题</button><button class="btn" data-go="game">🎮 先玩个小游戏</button></div>
-       <div class="t-star">${ok ? `⭐ 你已经点亮 ${ok} 颗星啦，继续一个一个来～` : '每个模块的星星有多有少（越难越多）：看完讲解、玩过实验、做对全部题目，才会点亮 ⭐'}</div>`;
+    ? `<div class="t-h">🎉 ${NAME}，星星全点亮啦！</div><div class="t-opts"><button class="btn" data-go="game">🎮 玩个小游戏</button></div>`
+    : `<div class="t-h">🌱 ${NAME}，今天<b>一小步</b>：</div>
+       <div class="t-opts"><button class="btn primary" data-go="learn">▶ 看看「${SHORT[m.id]}」的小实验</button><button class="btn" data-go="quiz">✏️ 做 5 道「${SHORT[m.id]}」小题</button><button class="btn" data-go="game">🎮 先玩个小游戏</button></div>`;
   $$('#today [data-go]').forEach(b => b.onclick = () => {
     const g = b.dataset.go;
     if (g === 'game') return setView('game');

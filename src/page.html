@@ -135,6 +135,8 @@ input[type=range]{display:block;width:100%;accent-color:rgb(var(--k8));margin:0;
 .kv b{text-align:right;font-weight:600}
 .law{border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:8px 0;background:rgba(var(--k16),.015)}
 .law .t{font-size:12.5px;color:var(--muted)}
+.law .eg{margin-top:6px;padding:4px 9px;border-radius:8px;background:rgba(var(--k10),.12);font-size:13.5px;line-height:1.8;color:var(--text)}
+.law .eg::before{content:"例　";font-weight:700;color:var(--gold)}
 .law .f{font-size:14.5px;font-weight:600;margin-top:2px;line-height:1.75}
 .law .f em{font-style:normal;color:var(--cyan)}
 .warn{margin-top:10px;font-size:12.8px;color:rgb(var(--k37));background:rgba(var(--k10),.07);border:1px solid rgba(var(--k10),.2);border-radius:10px;padding:8px 10px}
@@ -459,12 +461,13 @@ footer a{display:inline-flex;align-items:center;color:var(--muted)}
   .qbody .fig{width:calc(100% + 12px)}
 }
 /* ====== 减压：每次只学一小步 ====== */
-.today{padding:16px 20px;background:linear-gradient(135deg,rgba(var(--k8),.10),rgba(var(--k10),.10));border:1px solid var(--line2)}
-.today .t-h{font-size:18px;font-weight:700;line-height:1.5}
+/* 首页“今天一小步”：只占一行，不抢地方 */
+.today{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 14px;background:linear-gradient(135deg,rgba(var(--k8),.08),rgba(var(--k10),.08));border:1px solid var(--line2)}
+.today .t-h{font-size:15px;font-weight:700;line-height:1.5}
 .today .t-h b{color:var(--cyan)}
 .today .t-s{margin:4px 0 10px;color:var(--muted);font-size:14px}
 .today .t-opts{display:flex;flex-wrap:wrap;gap:8px}
-.today .t-opts .btn{min-height:42px}
+.today .t-opts .btn{min-height:36px;padding:5px 12px;font-size:14px}
 .today .t-star{margin-top:10px;font-size:13px;color:var(--muted)}
 .mod .rec{grid-column:2;justify-self:start;font-size:11.5px;font-weight:700;color:var(--mc);background:var(--mb);border-radius:999px;padding:1px 8px}
 .gentle{margin:4px 0 8px;font-size:13.5px;color:var(--muted)}
@@ -606,11 +609,11 @@ body.qone #qList .q:not(.qcur){display:none}
   .mod .mst>span:last-child{flex-basis:100%}
   .exambox .ex-dots{max-width:318px}
   .mod .mst{font-size:12px}
-  .today{padding:12px}
-  .today .t-h{font-size:16px}
+  .today{padding:8px 10px}
+  .today .t-h{font-size:14px}
   .today .t-s{font-size:13px;margin:2px 0 8px}
   .today .t-opts{gap:6px}
-  .today .t-opts .btn{min-height:38px;font-size:13.5px;padding:6px 12px}
+  .today .t-opts .btn{min-height:34px;font-size:13px;padding:4px 10px}
   .today .t-star{display:none}
   .modhead{margin-bottom:10px}
   .qtop .stats{display:none}
@@ -668,7 +671,7 @@ body.qone #qList .q:not(.qcur){display:none}
     <aside class="side">
       <div id="labSide" hidden></div>
       <details class="card pad" id="principle" open>
-        <summary class="card-h"><h3>📌 本模块公式卡</h3></summary>
+        <summary class="card-h"><h3>📌 公式卡</h3></summary>
         <div id="rules"></div>
       </details>
     </aside>

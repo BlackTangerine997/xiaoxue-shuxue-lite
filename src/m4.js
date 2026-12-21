@@ -15,12 +15,12 @@ MODS.push({
   units: ['五下 4 分数的意义和性质', '五下 6 分数的加法和减法', '六上 1 分数乘法', '六上 3 分数除法'],
   why: '<b>和初一的关系：</b>初一的有理数包含正负分数，解方程常常要“去分母”。分数四则运算不熟，初一几乎每一章都会卡住。',
   fx: 'pie', praise: ['拼成一整个，完全正确！', '通分约分，干净利落', '单位“1”找得准', '分数高手，满分！', '倒数用得漂亮'],
-  rules: `<div class="law"><div class="t">分数的意义</div><div class="f">把单位“1”<em>平均分</em>成 b 份，取 a 份 → ${fr('a', 'b')}；a ÷ b = ${fr('a', 'b')}（b ≠ 0）</div></div>
-    <div class="law"><div class="t">分数的基本性质</div><div class="f">分子、分母同时乘或除以相同的数（0 除外），分数大小不变 → 约分、通分</div></div>
-    <div class="law"><div class="t">加减法</div><div class="f">同分母：分母不变，分子相加减；异分母：<em>先通分</em>再算</div></div>
-    <div class="law"><div class="t">乘法</div><div class="f">分子乘分子，分母乘分母，能约分的先约分</div></div>
-    <div class="law"><div class="t">除法</div><div class="f">除以一个数（0 除外）= 乘这个数的<em>倒数</em></div></div>
-    <div class="law"><div class="t">应用题</div><div class="f">求一个数的几分之几是多少 → 乘法<br>已知一个数的几分之几是多少，求这个数 → 除法（或方程）</div></div>
+  rules: `<div class="law"><div class="t">分数的意义</div><div class="f">把单位“1”<em>平均分</em>成 b 份，取 a 份 → ${fr('a', 'b')}；a ÷ b = ${fr('a', 'b')}（b ≠ 0）</div><div class="eg">一块蛋糕平均切成 4 块，吃了 3 块，就是吃了 ${fr(3, 4)}；3 ÷ 4 = ${fr(3, 4)}</div></div>
+    <div class="law"><div class="t">分数的基本性质</div><div class="f">分子、分母同时乘或除以相同的数（0 除外），分数大小不变 → 约分、通分</div><div class="eg">${fr(2, 3)} = ${fr(4, 6)}（分子分母同乘 2）；${fr(6, 8)} = ${fr(3, 4)}（同除以 2）</div></div>
+    <div class="law"><div class="t">加减法</div><div class="f">同分母：分母不变，分子相加减；异分母：<em>先通分</em>再算</div><div class="eg">${fr(2, 9)} + ${fr(4, 9)} = ${fr(6, 9)} = ${fr(2, 3)}；${fr(1, 2)} + ${fr(1, 3)} = ${fr(3, 6)} + ${fr(2, 6)} = ${fr(5, 6)}</div></div>
+    <div class="law"><div class="t">乘法</div><div class="f">分子乘分子，分母乘分母，能约分的先约分</div><div class="eg">${fr(2, 3)} × ${fr(3, 4)} = ${fr(6, 12)} = ${fr(1, 2)}</div></div>
+    <div class="law"><div class="t">除法</div><div class="f">除以一个数（0 除外）= 乘这个数的<em>倒数</em></div><div class="eg">${fr(3, 4)} ÷ ${fr(2, 5)} = ${fr(3, 4)} × ${fr(5, 2)} = ${fr(15, 8)}</div></div>
+    <div class="law"><div class="t">应用题</div><div class="f">求一个数的几分之几是多少 → 乘法<br>已知一个数的几分之几是多少，求这个数 → 除法（或方程）</div><div class="eg">120 页的 ${fr(2, 5)}：120 × ${fr(2, 5)} = 48（页）；一个数的 ${fr(2, 5)} 是 48，这个数是 48 ÷ ${fr(2, 5)} = 120</div></div>
     <div class="warn">常用互化：${fr(1, 2)} = 0.5，${fr(1, 4)} = 0.25，${fr(3, 4)} = 0.75，${fr(1, 5)} = 0.2，${fr(1, 8)} = 0.125</div>`,
   lesson: [
     { t: '分数的意义', sub: '把单位“1”平均分', btn: ['frac', '在分数条上看一看'],
