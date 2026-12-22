@@ -542,7 +542,6 @@ html[data-theme="dark"] .vdots .vn.cur{color:#0b1220}
 .vask .vopt.wrong{background:#ffebeb;color:#9f2020;border-color:#e5484d}
 .vask .vnext{grid-column:1/-1;justify-self:center;padding-inline:24px}
 /* ===== 手把手做一题 ===== */
-#guideBox:empty{display:none}
 .guidecard button,.guidecard summary{min-height:44px;max-width:100%;overflow-wrap:anywhere}
 .guidecard .gmain,.guidecard .gstep{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .guidecard .gmain{padding:4px 16px 16px;overflow-wrap:anywhere}
@@ -631,7 +630,7 @@ html[data-theme="dark"] .guidecard .ganswer{background:#123522;color:#b8f2cc;bor
 
 /* 巧克力动画：视频卡 */
 #clipBox:empty{display:none}
-#videoBox:not(:empty)+#clipBox:not(:empty),#clipBox:not(:empty)+#guideBox:not(:empty){margin-top:14px}
+#videoBox:not(:empty)+#clipBox:not(:empty){margin-top:14px}
 .cliptabs{display:flex;gap:10px;margin:2px 0 12px}
 .cliptab{flex:1;min-width:0;white-space:nowrap;min-height:56px;display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 8px;border:2px solid #d9dde6;border-radius:14px;background:#fff;color:#2b2f3a;font:inherit;font-size:17px;cursor:pointer}
 .cliptab.cur{border-color:#8a4b22;background:#fff3e2;color:#6b3410}
@@ -669,6 +668,226 @@ html[data-theme="dark"] .guidecard .ganswer{background:#123522;color:#b8f2cc;bor
   .calc li b{position:static;display:block;margin-bottom:4px}
   .calc-ask{font-size:15px}
 }
+
+/* 手把手教做题 */
+.dailyGo.btn[data-go="daily"]:enabled{min-height:44px;scroll-margin-top:155px}
+.daily.guidecard{margin:14px 0;padding:0;scroll-margin-top:110px;background:var(--mt);border:1px solid var(--mb);border-left:7px solid var(--mc)}
+.daily .lesson-tt small{display:block}
+.daily .gmain{max-width:800px;margin:auto}
+.daily .gchoice.bad::after{content:none}
+.daily .dailyProgress{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.daily .dailyProgress b{color:var(--mc)}
+.daily .dailyProgress strong{font-size:20px;margin-left:auto}
+.daily .dailyPair{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.daily .dailyWork:not([hidden]),.daily .dailyReview:not([hidden]),.daily .dailyQuestion{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:10px}
+.daily .dailyLevels,.daily .gstep,.daily .gboard{scroll-margin-top:110px}
+.daily .dailyLevels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.daily .dailyLevels .btn{padding:6px 2px;font-size:15px}
+.daily .dailyLevels [aria-current]{border:2px solid var(--mc);background:var(--mt)}
+.daily .dailyLevels :disabled{cursor:default;opacity:1;color:var(--muted);background:var(--panel);border-style:dashed}
+.daily .dailyConfirm:not([hidden]){display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px;background:var(--panel);border-radius:12px}
+.daily .dailyPrompt{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.daily .ghint{flex:none;display:grid;justify-items:center;gap:4px;color:var(--text);border:none;background:none;cursor:pointer;padding:0;touch-action:manipulation}
+.daily .ghint span{display:grid;place-items:center;border-radius:50%;width:56px;height:56px;background:#ffdf39;border:2px solid #efa500;box-shadow:0 3px 0 #d99000;font-size:29px}
+.daily .ghint small{font-size:13px;font-weight:700}
+.daily .dailyNudge{font-weight:700;color:var(--text)}
+.daily .dailyBody{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.daily .dailyFill,.daily .dailyHelping{grid-template-columns:minmax(0,1fr) 256px}
+.daily .dailySide:empty,.daily .dailyStory:has(.dailyText[hidden]){display:none}
+.daily .dailySide,.daily .dailyHelp,.daily .dailyTry,.daily .gactions,.daily .dailyOriginal{display:grid;align-content:start;gap:8px;min-width:0}
+.daily .dailyWork,.daily .dailyTry{scroll-margin:110px 0 12px}
+.daily .dailyHelp,.daily .dailyTry{padding:10px;border:1px solid var(--mb);background:var(--mt);border-radius:12px;font-size:15px;line-height:1.65}
+.daily .dailyHelp button{font-size:14px;text-align:left;line-height:1.5;padding:6px 9px}
+.daily .dailyHelp .dailyTeach{font-weight:bold;border-color:var(--mc)}
+.daily .dailyHelp .dailyClose{text-align:center;background:transparent}
+.daily .dailyExample,.daily .dailyCue{border-left:4px solid #e7a91d;padding:6px 9px;background:var(--panel);line-height:1.7}
+.daily .dailyStrip,.daily .dailySkills{display:flex;gap:4px;text-align:center;justify-content:center;font-size:14px}
+.daily .dailyStrip span,.daily .dailySkills span{padding:4px 8px;background:var(--mt);border-radius:6px}
+.daily .dailyStrip span{background:#98ddcb;color:#18322c;flex:2}
+.daily .dailyStrip span+span{background:#fbd68c;flex:3}
+.daily .dailyOriginal .gchoice::before{content:none}
+.daily .gboard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.daily .gboard b{color:#ffe08a;font-size:14px}
+.daily .dailyPath{display:grid;gap:4px;font:600 14px/1.65 "Microsoft YaHei",sans-serif;position:sticky;top:110px}
+.daily .dailyPath span{padding:4px 8px;border-radius:6px}
+.daily .dailyPath [aria-current]{background:#ffe08a;color:#214537}
+.daily .dailyExam{padding:12px 14px;border:1px solid var(--mb);border-radius:12px;line-height:1.8;background:var(--panel)}
+.daily .dailyExam>b,.daily .dailyPrompt b{color:var(--mc)}
+.daily .dailyExam small{display:block;margin-top:8px;color:var(--muted)}
+.daily .dailyEquation{display:grid;grid-template-columns:1.4em minmax(0,1fr);align-items:center;row-gap:8px;padding:8px 0;font-size:17px}
+.daily .dailyEquation+.dailyEquation{border-top:1px dashed var(--line2)}
+.daily .dailyMini{line-height:1.9;padding:10px 0;border-top:1px solid var(--line)}
+.daily .dailyMini .row{margin:6px 0}
+.daily .dailyMini .btn{flex:1;padding:6px}
+.daily .dailyMini .primary:disabled{opacity:1}
+.daily .dailyQuestion>*{order:0}
+.daily .dailyKeys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-self:start}
+.daily .dailyKeys .btn{min-height:48px;touch-action:manipulation;padding:4px;font-size:18px;user-select:none}
+.daily .dailyAdvance,.daily .gcheck{grid-column:1/-1}
+.daily .gin.dailySelected{outline:3px solid #f7ae18;outline-offset:1px}
+.daily .gin.ok{color:var(--green)}
+.daily .gfig{font-size:14px;line-height:1.6;text-align:center}
+.daily .gactions:empty{display:none}
+.daily .gnext{width:100%;margin:0}
+.daily .gfb{margin:0}
+@media(max-width:720px){
+  .daily .dailyFill,.daily .dailyHelping{grid-template-columns:minmax(0,1fr)}
+  .daily .dailyHelping .dailyKeys{display:none}
+  .daily .gboard{gap:6px;padding:8px 6px;font-size:14px}
+  .daily .dailyPath{font-size:12px}
+  .daily .dailyPath span{padding:5px 3px}
+  .daily .gboard ol{padding-left:1.3em}
+  .daily .gboard li{padding:3px 0}
+  .daily .gboard ol:empty::before{margin-left:-1em}
+  .daily .dailyOriginal{padding:6px}
+  .daily .dailyEquation{font-size:16px}
+  .daily .dailyPrompt .row{gap:4px}
+  .daily .dailyLevels .btn{font-size:13px}
+  .daily .dailyProgress{gap:6px}
+  .daily .dailyProgress strong{font-size:17px}
+  .daily .dailyProgress .btn{font-size:14px;padding:5px 8px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .daily .dailyUnlock{animation:dailyOpen .5s ease-out}
+  .daily .dailyWiggle span{animation:dailyShake .4s ease-in-out 2}
+}
+@keyframes dailyOpen{50%{transform:translateY(-4px);box-shadow:0 3px 12px #efaa3666}}
+@keyframes dailyShake{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.daily .dailyBars{display:grid;align-items:center;grid-template-columns:auto 1fr;gap:6px 12px;max-width:370px;margin:6px 0}
+.daily .dailyBars>span{background:rgba(128,128,128,.2);border-radius:4px;overflow:hidden}
+.daily .dailyBars i{display:block;height:16px;background:currentColor}
+.daily .dailyEnd{text-align:center;line-height:1.75}
+.daily .dailyEnd .btn{justify-self:center}
+.daily .dailyFamily{font-size:14px;color:var(--muted)}
+.daily .dailyFamily summary{display:flex;align-items:center}
+.daily .dailyStat{display:flex;justify-content:space-between;gap:6px;padding:6px 0;border-top:1px solid var(--line)}
+.daily .dailyStat b{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){
+  .daily *,.daily .gboard li.new,.daily .btn{animation:none;transition:none}
+}
+/*SKIN*/
+/* 手把手教做题：手帐风，只作用于这张卡片 */
+#v-lab .daily{--ink:#4a3a5c;--soft:#806f95;--berry:#a83a6c;--grape:#7a5cc9;--grape2:#6245ad;--line3:#e4d8f6;--paper:#fffdfa;--sheet:#fff;--key:#fbf8ff;--rose:#ffe4ed;--lilac:#efe8ff;--mc:var(--berry)}
+#v-lab .daily.guidecard{color:var(--ink);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23ffb3cb'%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(0 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(72 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(144 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(216 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(288 20 20)'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='5' fill='%23ffe07a'/%3E%3C/svg%3E") right 150px top 14px/30px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23c9b6f7'%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(0 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(72 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(144 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(216 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(288 20 20)'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='5' fill='%23fff3b8'/%3E%3C/svg%3E") right 190px top 40px/20px no-repeat,radial-gradient(rgba(255,255,255,.5) 2.2px,transparent 2.6px) 0 0/22px 22px,linear-gradient(120deg,#ffdfe9,#eadfff);border:0;border-radius:26px;margin:14px 0;box-shadow:0 8px 24px rgba(160,110,190,.18)}
+#v-lab .daily>summary{padding:18px 22px}
+#v-lab .daily>summary .lesson-tt b{color:var(--berry);font-size:22px}
+#v-lab .daily>summary small{color:var(--ink);font-size:14.5px}
+#v-lab .daily>summary::after,#v-lab .daily[open]>summary::after{background:rgba(255,255,255,.75);color:var(--berry);border:0;padding:5px 14px}
+#v-lab .daily:not([open])>summary::after{content:"开始做 ♡";background:var(--grape);color:#fff;font-size:16px;padding:10px 22px;box-shadow:0 4px 12px rgba(122,92,201,.35)}
+.daily .gmain{max-width:860px}
+.daily .dailyLevels{gap:10px}
+.daily .dailyLevels .btn{min-height:46px;border-radius:999px;border:0;background:rgba(255,255,255,.8);color:var(--berry);font-weight:700}
+.daily .dailyLevels .btn:disabled{background:rgba(255,255,255,.42);color:var(--soft);border:0}
+.daily .dailyLevels [aria-current]{background:var(--grape);border:0;color:#fff;box-shadow:0 4px 12px rgba(122,92,201,.3)}
+.daily .dailyProgress b{color:var(--ink)}
+.daily .dailyProgress strong{color:var(--grape2);font-size:26px}
+.daily .dailyProgress .btn{border-radius:999px;border:0;background:rgba(255,255,255,.85);color:var(--grape2);font-weight:600}
+/* 便签纸：横线、和纸胶带 */
+.daily .gboard{position:relative;margin-top:8px;background:linear-gradient(var(--paper),var(--paper)) 0 0/100% 42px no-repeat,repeating-linear-gradient(transparent 0 35px,var(--line3) 35px 36px) 0 40px,var(--paper);color:var(--ink);border:0;border-radius:6px 6px 18px 18px;box-shadow:0 3px 10px rgba(140,100,170,.14);padding:12px 18px 14px;font-size:18px;line-height:36px}
+.daily .gboard::before{content:"";position:absolute;top:-9px;left:50%;width:108px;height:20px;transform:translateX(-50%) rotate(-1.5deg);background:repeating-linear-gradient(45deg,#ffc3d6 0 7px,#ffd9e5 7px 14px);opacity:.92}
+.daily .gboard>b{color:var(--berry);font-size:15px;line-height:28px}
+.daily .gboard>b::before{content:"✿ "}
+.daily .gboard ol:empty::before{color:var(--soft);font-size:16px}
+.daily .gboard li{padding:0 6px}
+.daily .gboard li::marker{color:var(--grape)}
+.daily .gboard li.new{background:#fff0a8;border-radius:8px}
+.daily .gstory,.daily .gstep{background:var(--sheet);border:0;border-radius:22px;box-shadow:0 3px 12px rgba(140,100,170,.14);padding:18px}
+.daily .gstory{padding:12px 18px 14px}
+.daily .gstory::before{content:"♡ 题目";color:var(--berry)}
+.daily .gstory .gfig{border-radius:14px}
+/* 小猫老师问问题 */
+.daily .dailyPrompt>div:first-child{flex:1;min-width:0;min-height:84px;padding-left:96px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Cg stroke=%22%237a5a86%22 stroke-width=%223%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M22 52 24 18Q26 13 31 17L50 32ZM98 52 96 18Q94 13 89 17L70 32Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M28 40 29 25 41 34ZM92 40 91 25 79 34Z%22 fill=%22%23ffc4d6%22 stroke=%22none%22/%3E%3Cpath d=%22M60 28C88 28 104 45 104 68S86 104 60 104 16 91 16 68 32 28 60 28Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M52 29Q60 27 68 29L65 42Q60 46 55 42Z%22 fill=%22%23ffe0b8%22 stroke=%22none%22/%3E%3Cpath d=%22M8 72 22 74M9 84 22 82M112 72 98 74M111 84 98 82%22 fill=%22none%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M54 79Q57 84 60 79Q63 84 66 79%22 fill=%22none%22 stroke-width=%222.6%22/%3E%3C/g%3E%3Cellipse cx=%2242%22 cy=%2267%22 rx=%226%22 ry=%227.5%22 fill=%22%234a3656%22/%3E%3Cellipse cx=%2278%22 cy=%2267%22 rx=%226%22 ry=%227.5%22 fill=%22%234a3656%22/%3E%3Ccircle cx=%2244.500%22 cy=%2264%22 r=%222.400%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2280.500%22 cy=%2264%22 r=%222.400%22 fill=%22%23fff%22/%3E%3Cpath d=%22M57 74h6l-3 3.500z%22 fill=%22%23f08cab%22/%3E%3Cellipse cx=%2231%22 cy=%2280%22 rx=%227%22 ry=%224.500%22 fill=%22%23ffc4d6%22/%3E%3Cellipse cx=%2289%22 cy=%2280%22 rx=%227%22 ry=%224.500%22 fill=%22%23ffc4d6%22/%3E%3Cg fill=%22%23ff8fb3%22 stroke=%22%23c9527e%22 stroke-width=%222.600%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M84 27Q70 12 67 21T80 32ZM86 27Q102 14 104 24T89 33Z%22/%3E%3Ccircle cx=%2285%22 cy=%2229%22 r=%225.500%22/%3E%3C/g%3E%3C/svg%3E") 0 0/84px no-repeat}
+.daily .gsay{position:relative;font-size:18px;background:var(--rose);border-radius:18px;padding:7px 16px;margin-top:6px;width:fit-content;max-width:100%}
+.daily .gsay::before{content:"";position:absolute;left:-9px;top:14px;border:6px solid transparent;border-right:10px solid var(--rose);border-left:0}
+.daily .gstep>.row:first-child b,.daily .dailyPrompt .row b{color:var(--soft);font-size:14px}
+.daily .gdots i{border-color:#cdbcec}.daily .gdots .cur{border-color:var(--grape);background:var(--lilac)}.daily .gdots .ok{background:#f58fb2;border-color:#f58fb2}
+.daily .gtpl{font-size:22px}
+.daily .gin{height:52px;font-size:23px;border-radius:15px;border:2px solid #c9b6f0;background:var(--key);color:var(--grape2)}
+.daily .fr .gin{height:48px}
+.daily .gin.dailySelected{outline:3px solid #ff9dbd;outline-offset:1px}
+.daily .gin.bad{border-color:#f0a878;background:#fff3e8}
+.daily .gin.ok{border-color:#7cc9a0;background:#eaf8ef;color:#1f7a4c}
+.daily .dailyKeys{gap:9px}
+.daily .dailyKeys .btn{min-height:52px;font-size:21px;font-weight:600;border-radius:17px;border:0;background:var(--lilac);color:var(--grape2)}
+.daily .dailyKeys .btn:hover{background:#e3d7ff}
+.daily .dailyKeys .btn:active{transform:scale(.95)}
+.daily .dailyKeys [data-key="清空"],.daily .dailyKeys [data-key="⌫"]{background:var(--rose);color:var(--berry);font-size:17px}
+.daily .dailyKeys .dailyAdvance{background:transparent;box-shadow:inset 0 0 0 2px var(--line3);font-size:17px}
+.daily .dailyKeys .btn.primary,.daily .gnext.btn,.daily .dailyEnd .btn{min-height:54px;font-size:18px;font-weight:700;border:0;border-radius:999px;color:#fff;background:linear-gradient(90deg,#c94683,#7a5cc9);box-shadow:0 5px 14px rgba(150,80,170,.3)}
+.daily .dailyEnd .btn{padding:8px 28px}
+.daily .ghint span{background:radial-gradient(circle at 35% 30%,#fff7c9,#ffe27a);border:0;box-shadow:0 0 0 5px rgba(255,226,122,.35)}
+.daily .ghint{color:var(--ink);gap:8px;padding-top:4px}
+.daily .gchoice{border-radius:18px;border:2px solid var(--line3);background:var(--key);color:var(--ink);font-size:17px;padding:12px 14px}
+.daily .gchoice::before{background:var(--lilac);color:var(--grape2)}
+.daily .gchoice:hover:enabled{border-color:var(--grape);background:var(--lilac)}
+.daily .gchoice.ok{border-color:#7cc9a0;background:#eaf8ef}
+.daily .gchoice.bad{border-color:#f3c6a5;background:#fff5ec;color:#7d6350}
+.daily .gfb,.daily .ghints li,.daily .ganswer{border:0;border-radius:16px;padding:9px 16px}
+.daily .gfb{background:#fff0e4;color:#80401c}.daily .gfb.good{background:#e6f7ed;color:#1b5e3c}.daily .gfb.reveal{background:var(--lilac);color:#43327a}
+.daily .ghints li,.daily .ghints li:last-child{background:#fff6cf;color:#5f4a00}
+.daily .grecap li::before{content:"✿ ";color:#f58fb2}
+.daily .dailyEnd>strong{color:var(--berry);font-size:22px}
+.daily .dailyEnd::before{content:"";width:104px;height:104px;justify-self:center;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Cg stroke=%22%237a5a86%22 stroke-width=%223%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M22 52 24 18Q26 13 31 17L50 32ZM98 52 96 18Q94 13 89 17L70 32Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M28 40 29 25 41 34ZM92 40 91 25 79 34Z%22 fill=%22%23ffc4d6%22 stroke=%22none%22/%3E%3Cpath d=%22M60 28C88 28 104 45 104 68S86 104 60 104 16 91 16 68 32 28 60 28Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M52 29Q60 27 68 29L65 42Q60 46 55 42Z%22 fill=%22%23ffe0b8%22 stroke=%22none%22/%3E%3Cpath d=%22M8 72 22 74M9 84 22 82M112 72 98 74M111 84 98 82%22 fill=%22none%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M54 79Q57 84 60 79Q63 84 66 79%22 fill=%22none%22 stroke-width=%222.6%22/%3E%3C/g%3E%3Cellipse cx=%2242%22 cy=%2267%22 rx=%226%22 ry=%227.5%22 fill=%22%234a3656%22/%3E%3Cellipse cx=%2278%22 cy=%2267%22 rx=%226%22 ry=%227.5%22 fill=%22%234a3656%22/%3E%3Ccircle cx=%2244.500%22 cy=%2264%22 r=%222.400%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2280.500%22 cy=%2264%22 r=%222.400%22 fill=%22%23fff%22/%3E%3Cpath d=%22M57 74h6l-3 3.500z%22 fill=%22%23f08cab%22/%3E%3Cellipse cx=%2231%22 cy=%2280%22 rx=%227%22 ry=%224.500%22 fill=%22%23ffc4d6%22/%3E%3Cellipse cx=%2289%22 cy=%2280%22 rx=%227%22 ry=%224.500%22 fill=%22%23ffc4d6%22/%3E%3Cg fill=%22%23ff8fb3%22 stroke=%22%23c9527e%22 stroke-width=%222.600%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M84 27Q70 12 67 21T80 32ZM86 27Q102 14 104 24T89 33Z%22/%3E%3Ccircle cx=%2285%22 cy=%2229%22 r=%225.500%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.daily .dailyFamily,.daily .dailyFamily summary{color:var(--ink)}
+.daily .dailyFamily{background:rgba(255,255,255,.6);border-radius:18px;padding:4px 16px 8px}
+#v-lab .daily .dailyFamily>summary::after{color:var(--grape2);background:transparent;border:0}
+.daily .dailyStat{border-top-color:var(--line3)}
+/* 四步条、求助面板、考试这样写 */
+.daily .gboard{grid-template-columns:minmax(0,1fr);gap:4px;background:linear-gradient(var(--paper),var(--paper)) 0 0/100% 92px no-repeat,repeating-linear-gradient(transparent 0 35px,var(--line3) 35px 36px) 0 56px,var(--paper)}
+.daily .gboard>div>b{color:var(--berry);font:700 15px/28px "PingFang SC","Microsoft YaHei",sans-serif}
+.daily .gboard li b{color:inherit;font-size:inherit}
+.daily .gboard>div>b::before{content:"✿ "}
+.daily .dailyPath{position:static;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:4px 0 2px;line-height:1.5;text-align:center;color:var(--soft)}
+.daily .dailyPath span{padding:6px 4px;border-radius:999px}
+.daily .dailyPath [aria-current]{background:var(--lilac);color:var(--grape2)}
+.daily .dailyPrompt .row small{color:var(--soft)}
+.daily .dailyCue{border:0;border-radius:14px;background:#fff6cf;color:#5f4a00;padding:6px 14px;margin-top:6px}
+.daily .dailyHelp,.daily .dailyTry{border:0;border-radius:18px;background:var(--rose);padding:14px;color:var(--ink)}
+.daily .dailyHelp>b,.daily .dailyTry>b{color:var(--berry);font-size:16px}
+.daily .dailyHelp .btn,.daily .dailyTry .btn,.daily .dailyMini .btn{min-height:46px;border:0;border-radius:14px;background:var(--sheet);color:var(--ink);font-size:15px;padding:8px 14px}
+.daily .dailyHelp .btn:hover,.daily .dailyTry .btn:hover,.daily .dailyMini .btn:enabled:hover{background:var(--lilac)}
+.daily .dailyTry .row .btn{flex:1;font-weight:700;font-size:16px}
+.daily .dailyHelp .dailyTeach{background:var(--lilac);color:var(--grape2);border:0}
+.daily .dailyHelp .btn.primary{background:var(--grape);color:#fff;text-align:center}
+.daily .dailyHelp .dailyClose,.daily .dailyTry .dailyPass{background:transparent;color:var(--soft);font-size:14px;min-height:46px}
+.daily .dailyExample{border:0;border-radius:14px;background:var(--sheet);padding:8px 14px}
+.daily .dailyOriginal .gchoice{line-height:1.9}
+.daily .dailyExam{border:0;border-radius:18px;background:var(--paper);box-shadow:inset 0 0 0 2px var(--line3);padding:14px 18px}
+.daily .dailyExam>b{color:var(--berry);font-size:16px}
+.daily .dailyExam small{color:#b0452a;font-size:14px}
+html[data-theme="dark"] .daily .dailyExam small{color:#ffb79c}
+html[data-theme="dark"] .daily .dailyCue{background:#4b3f18;color:#ffecab}
+.daily .dailyMini{border-top-color:var(--line3)}
+.daily .dailyMini .btn{background:var(--lilac)}
+.daily .ganswer{text-align:left}
+.daily .gstep .btn:not(.gchoice){border-color:var(--line3)}
+html[data-theme="dark"] #v-lab .daily{--ink:#f0e8fb;--soft:#b9a9d3;--berry:#ffa9c8;--grape:#8a6be0;--grape2:#d3c2ff;--line3:#4b3d6b;--paper:#2c2342;--sheet:#2a213f;--key:#352a50;--rose:#4d2c47;--lilac:#3f3263}
+html[data-theme="dark"] #v-lab .daily.guidecard{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23ffb3cb'%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(0 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(72 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(144 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(216 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(288 20 20)'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='5' fill='%23ffe07a'/%3E%3C/svg%3E") right 150px top 14px/30px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23c9b6f7'%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(0 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(72 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(144 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(216 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(288 20 20)'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='5' fill='%23fff3b8'/%3E%3C/svg%3E") right 190px top 40px/20px no-repeat,radial-gradient(rgba(255,255,255,.05) 2.2px,transparent 2.6px) 0 0/22px 22px,linear-gradient(120deg,#46283f,#33285a)}
+html[data-theme="dark"] .daily .dailyLevels .btn:not([aria-current]),html[data-theme="dark"] .daily .dailyProgress .btn,html[data-theme="dark"] #v-lab .daily[open]>summary::after,html[data-theme="dark"] .daily .dailyFamily{background:rgba(255,255,255,.09)}
+html[data-theme="dark"] .daily .gboard li.new{background:#5a4a20}
+html[data-theme="dark"] .daily .dailyKeys .btn:not(.primary):hover{background:#51417d}
+html[data-theme="dark"] .daily .gin.ok,html[data-theme="dark"] .daily .gchoice.ok,html[data-theme="dark"] .daily .gfb.good{background:#1d4432;color:#b9f0cf}
+html[data-theme="dark"] .daily .gin.bad,html[data-theme="dark"] .daily .gchoice.bad,html[data-theme="dark"] .daily .gfb:not(.good):not(.reveal){background:#4a3020;color:#ffd6b8}
+html[data-theme="dark"] .daily .gfb.reveal{color:#e6dcff}
+html[data-theme="dark"] .daily .ghints li,html[data-theme="dark"] .daily .ghints li:last-child{background:#4b3f18;color:#ffecab}
+@media(max-width:640px){
+  #v-lab .daily.guidecard,html[data-theme="dark"] #v-lab .daily.guidecard{border-radius:22px;background-size:24px,0 0,22px 22px,auto;background-position:right 100px top 14px,0 0,0 0,0 0}
+  #v-lab .daily>summary{padding:14px;flex-wrap:wrap}
+  #v-lab .daily>summary .lesson-tt b{font-size:19px}
+  #v-lab .daily>summary small{font-size:13.5px;max-width:230px}
+  #v-lab .daily:not([open])>summary .lesson-tt{flex-basis:100%}
+  #v-lab .daily:not([open])>summary::after{margin:0;width:100%;text-align:center}
+  .daily .dailyLevels{gap:6px}
+  .daily .gstep{padding:14px 12px}.daily .gstory{padding:10px 14px 12px}
+  .daily .dailyProgress strong{font-size:21px}
+  .daily .dailyPrompt>div:first-child{min-height:62px;padding-left:66px;background-size:58px}
+  .daily .gsay{font-size:16.5px;line-height:1.65;padding:7px 12px}
+  .daily .gboard{padding:12px 12px 12px;font-size:17px}
+  .daily .gboard ol{padding-left:1.6em}
+  .daily .dailyPath{font-size:12px;gap:2px}.daily .dailyPath span{border-radius:12px;padding:5px 2px}
+}
+.nobr{white-space:nowrap}
+/*SKIN-END*/
 /* ====== 手机端精简：少一点装饰、一次只看一件事 ====== */
 .qpager{position:sticky;bottom:0;display:flex;align-items:center;gap:8px;padding:8px 10px;margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 -4px 14px rgba(0,0,0,.08);z-index:6}
 .qpager[hidden]{display:none}
@@ -761,6 +980,7 @@ body.qone #qList .q:not(.qcur){display:none}
 <section class="view" id="v-lab">
   <div class="card map" id="map"><div class="mods" id="mods"></div></div>
   <div class="card today" id="today"></div>
+  <div id="dailyBox"></div>
   <details class="card lesson" id="lesson">
     <summary class="lesson-h">
       <span class="lesson-ico">📖</span>
@@ -770,7 +990,6 @@ body.qone #qList .q:not(.qcur){display:none}
   </details>
   <div id="videoBox"></div>
   <div id="clipBox"></div>
-  <div id="guideBox"></div>
   <p class="foldhint">👇 点卡片标题就展开，用完再点收起</p>
   <div class="lab">
     <div class="stack" id="labStack"></div>
@@ -794,7 +1013,7 @@ body.qone #qList .q:not(.qcur){display:none}
     <div class="qfilter" id="qFilter" role="group" aria-label="选择模块"></div>
     <div class="qprog">
       <div class="big">✅ 本模块已做对 <em id="qOk">0</em> 题<small id="qScope"></small><span id="qAll" hidden></span></div>
-      <p class="gentle">一组只有 5 题，做不完也没关系，随时可以休息 🍵</p>
+      <p class="gentle">一组最多 3 题，做不完也没关系，随时可以休息 🍵</p>
       <div class="bar"><i id="qBar"></i></div>
       <div class="stats">
         <span><i class="dotc" style="background:var(--green)"></i>已做对 <b id="sOk">0</b></span>
@@ -809,7 +1028,7 @@ body.qone #qList .q:not(.qcur){display:none}
     </div>
     <details class="rules note" open>
       <summary>规则说明</summary>
-      <p>每组最多 5 道，没做过和做错的题优先出现，做对的题不再出现。答错了会一条一条给提示，答案由你自己决定什么时候看；用过提示或看过答案的题，下次还会再考你。</p>
+      <p>每组最多 3 道，没做过和做错的题优先出现，做对的题不再出现。答错了会一条一条给提示，答案由你自己决定什么时候看；用过提示或看过答案的题，下次还会再考你。</p>
     </details>
     <p id="storageNote" role="status"></p>
   </div>
@@ -1809,7 +2028,7 @@ const learnedAll = id => { const L = LK(id); return L.s.length >= lessonN(id) &&
 const isLit = id => { const s = modStat(id); return learnedAll(id) && s.ok === s.all; };
 const litStars = () => MODS.reduce((n, m) => n + (isLit(m.id) ? DIFF[m.id] : 0), 0);
 const starsHtml = (id, cls = '') => { const lit = isLit(id), d = DIFF[id]; return `<span class="star${lit ? ' lit' : ''} ${cls}" title="难度 ${d} 星${lit ? '，已点亮' : '，学完并做对全部题目才会点亮'}">${(lit ? '★' : '☆').repeat(d)}</span>`; };
-const stateText = id => { const L = LK(id), s = modStat(id); return isLit(id) ? '✅ 已点亮' : (L.s.length || L.l.length || s.ok || questionBank.some(q => q.mod === id && rec[q.id] === 'redo')) ? '学习中' : '未学习'; };
+const stateText = id => { const L = LK(id), s = modStat(id); return isLit(id) ? '✅ 已点亮' : (L.s.length || L.l.length || s.ok || questionBank.some(q => q.mod === id && rec[q.id] === 'redo')) ? '学习中' : ''; };
 
 /* ---------- Tabs ---------- */
 let currentView = 'lab';
@@ -1819,6 +2038,7 @@ function setView(v) {
   $$('.tab').forEach(x => x.classList.toggle('on', x.dataset.view === v));
   $('#v-lab').hidden = v !== 'lab'; $('#v-quiz').hidden = v !== 'quiz'; $('#v-game').hidden = v !== 'game'; $('#v-exam').hidden = v !== 'exam';
   if (window.GAME_UI) { if (v === 'game') GAME_UI.list(); else GAME_UI.stop(); }  // 离开游戏页时停掉计时器
+  document.dispatchEvent(new Event('dailyview'));
   window.scrollTo(0, 0);
 }
 $$('.tab').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
@@ -1829,9 +2049,10 @@ let labActs = {};
 const HUE = { m1: 210, m2: 172, m3: 285, m4: 28, m5: 338, m6: 140, m7: 50, m8: 248, m9: 90 };
 function renderMap() {
   const nx = nextMod().id;
-  $('#mods').innerHTML = MODS.map((m, i) => `<button class="mod${m.id === curMod ? ' on' : ''}${isLit(m.id) ? ' lit' : ''}" data-m="${m.id}" style="--mh:${HUE[m.id]}"><span class="mi">${m.ico}</span><span class="mn"><em>${i + 1}</em>${m.name}</span><span class="mg">${gradeFull(m.grades)}</span><span class="mst">难度 ${starsHtml(m.id)}<span>${stateText(m.id)}</span></span>${m.id === nx ? '<span class="rec">👈 今天从这里</span>' : ''}</button>`).join('')
+  const status = text => text ? `<span>${text}</span>` : '';
+  $('#mods').innerHTML = MODS.map((m, i) => `<button class="mod${m.id === curMod ? ' on' : ''}${isLit(m.id) ? ' lit' : ''}" data-m="${m.id}" style="--mh:${HUE[m.id]}"><span class="mi">${m.ico}</span><span class="mn"><em>${i + 1}</em>${m.name}</span><span class="mg">${gradeFull(m.grades)}</span><span class="mst">难度 ${starsHtml(m.id)}${status(stateText(m.id))}</span>${m.id === nx ? '<span class="rec">👈 今天从这里</span>' : ''}</button>`).join('')
     + `<button class="mod exam" id="examTile"><span class="mi">📝</span><span class="mn">期末考试</span><span class="mg">每个模块抽 2 题，共 ${MODS.length * 2} 题</span><span class="mst"><span>${window.EX && !EX.done ? '👉 有一份没考完的卷子，点这里继续' : '先学完再来，也可以随时试试'}</span></span></button>`;
-  $$('#mods .mod[data-m]').forEach(b => b.addEventListener('click', () => { selectModule(b.dataset.m); $('#lesson').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+  $$('#mods .mod[data-m]').forEach(b => b.addEventListener('click', () => { selectModule(b.dataset.m); ($('.dailyGo') || $('#lesson')).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' }); }));
   $('#examTile').addEventListener('click', () => window.startExam && startExam(false));
   renderToday();
 }
@@ -1842,10 +2063,15 @@ function renderToday() {
   const box = $('#today'); if (!box) return;
   const m = modOf(curMod), all = MODS.every(x => isLit(x.id));
   box.innerHTML = `<div class="t-h">${all ? `🎉 ${NAME}，星星全点亮啦！` : `🌱 ${NAME}，今天<b>一小步</b>：`}</div>
-       <div class="t-opts"><button class="btn primary" data-go="learn">▶ 看看「${SHORT[m.id]}」的小实验</button><button class="btn" data-go="quiz">✏️ 做 5 道「${SHORT[m.id]}」小题</button><button class="btn" data-go="game">🎮 先玩个小游戏</button></div>`;
+       <div class="t-opts"><button class="btn primary" data-go="learn">▶ 看看「${SHORT[m.id]}」的小实验</button>${DAILY[m.id] ? '<button class="btn dailyGo" data-go="daily">✍️ 手把手教我做题</button>' : `<button class="btn" data-go="quiz">✏️ 做 3 道「${SHORT[m.id]}」小题</button>`}<button class="btn" data-go="game">🎮 先玩个小游戏</button></div>`;
   $$('#today [data-go]').forEach(b => b.onclick = () => {
     const g = b.dataset.go;
     if (g === 'game') return setView('game');
+    if (g === 'daily') {
+      const card = $('#dailyBox details');
+      card.open = true;
+      return card.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+    }
     if (g === 'quiz') { setFilter(m.id); return setView('quiz'); }
     selectModule(m.id); const d = $('#labStack details'); if (d) d.open = true; $('#lesson').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
@@ -1853,7 +2079,6 @@ function renderToday() {
 function selectModule(id) {
   curMod = id; lsSet('mod', id);
   const m = modOf(id);
-  renderMap();
   $('#v-lab').style.setProperty('--mh', HUE[id]);
   buildLesson(m);
   $('#rules').innerHTML = m.rules;
@@ -1864,12 +2089,12 @@ function selectModule(id) {
   renderMap();   // 实验卡数量校正后再统一刷新，地图和清单保持一致
   if (window.renderVideo) renderVideo(id);
   renderClips(id);
-  renderGuide(id);
+  renderDaily(id);
   paintCards(id);
 }
 /* 给本模块页里的每张卡片分配不同的色相：相邻两张差 53°，一眼能分开 */
 function paintCards(id) {
-  const base = HUE[id] || 210, list = [$('#lesson'), ...$$('#videoBox .videocard'), ...$$('#clipBox .videocard'), ...$$('#guideBox .guidecard'), ...$$('#labStack > .card, #labStack > details'), $('#principle'), $('#v-lab .gotoq')].filter(Boolean);
+  const base = HUE[id] || 210, list = [$('#lesson'), ...$$('#videoBox .videocard'), ...$$('#clipBox .videocard'), ...$$('#labStack > .card, #labStack > details'), $('#principle'), $('#v-lab .gotoq'), $('#dailyBox .daily')].filter(Boolean);
   [...new Set(list.filter(Boolean))].forEach((el, i) => { el.classList.add('pc'); el.style.setProperty('--ch', (base + i * 53) % 360); });
 }
 const NARROW = matchMedia('(max-width:1060px)');
@@ -2154,7 +2379,7 @@ function drawSet() {
   const pool = scopeQs().filter(q => rec[q.id] !== 'ok');
   const previous = new Set($$('.q').map(el => el.dataset.id));
   const candidates = status => shuffle(pool.filter(q => rec[q.id] === status)).sort((a, b) => Number(previous.has(a.id)) - Number(previous.has(b.id)));
-  const pick = candidates('redo').concat(candidates(undefined)).slice(0, 5);
+  const pick = candidates('redo').concat(candidates(undefined)).slice(0, 3);
   updateProgress();
   if (!pick.length) return showDone();
   const box = $('#qList'); box.innerHTML = '';
@@ -2184,7 +2409,7 @@ function qShow(i, scroll) {
 $('#qPrev').addEventListener('click', () => qShow(qi - 1, true));
 $('#qNextQ').addEventListener('click', () => { if (qi >= $$('#qList .q').length - 1) drawSet(); else qShow(qi + 1, true); });
 ONE_Q.addEventListener('change', () => qShow(qi));
-/* 一组 5 题都答过后，轻轻提醒可以休息，不催着继续 */
+/* 一组 3 题都答过后，轻轻提醒可以休息，不催着继续 */
 function qRestCheck() {
   const qs = $$('#qList .q'), box = $('#qRest');
   const done = qs.length > 0 && qs.every(q => q.dataset.t === '1');   // 只算这一组里亲手做过的，上次留下的“待重做”不算
@@ -2267,7 +2492,7 @@ function renderQ(q, no) {
       wrongs++; peeked = true; streak = 0; setStatus('redo');
       FX.wrong(bad);
       openExp(); showLevel(wrongs);
-      fb.textContent = wrongs === 1 ? `✗ ${NAME}，这题偷偷挖了个小坑，没关系！先看看下面的生活联想，再选一次` : `✗ 还差一点点！又给${NAME}多送了一条提示，再想想 💪`;
+      fb.textContent = wrongs === 1 ? `${NAME}，这题偷偷挖了个小坑，没关系！先看看下面的生活联想，再选一次` : `差一步！又给${NAME}多送了一条提示，再想想 💪`;
       fb.className = 'fb bad';
       if (opts.filter(b => !b.disabled).length <= 1) { lock(); revealAns(); fb.textContent = `✗ 错的选项都被${NAME}排除光了，正确答案在下面，对照推导再看一遍就懂了`; }
     }
@@ -2964,317 +3189,1204 @@ function renderClips(id) {
   };
 }
 
-/* ================= 手把手做一题：模块 4（分数）的题目、每步提示和配图 =================
-   数据格式见 .ai-team/GUIDE_SPEC.md。文字里的 [3/12] 显示成上下排的分数；
-   tpl 里的 [?a/12] 是分子要填的空，单独的 ?a 是行内的空。                       */
-(() => {
-const G = (window.GUIDES = window.GUIDES || {});
-
-/* ---------- 题 1 配图：一根彩带 ---------- */
-const X0 = 30, RW = 420, RY = 56, RH = 38, px = f => X0 + RW * f;
-function ribbon(k, ok) {
-  const done = s => k > s || (k === s && ok);           // 第 s 步已经做出来了吗
-  let g = rc(X0, RY, RW, RH, 'f0', 8);
-  const twelve = done(2);
-  if (k >= 1 || done(0)) {                                 // 看清问题后，标出两天用掉的部分
-    if (twelve) {
-      for (let j = 0; j < 12; j++) {
-        const c = j < 3 ? 'f2' : j < 7 ? 'f1' : done(5) ? 'f4' : 'f0';
-        g += rc(px(j / 12) + 1, RY + 1, RW / 12 - 2, RH - 2, c, 3);
-        if (done(4) && j < 7) g += tx(px((j + .5) / 12), RY + RH / 2 + 5, j + 1, 't sm b');
+/* 分数练习。每种题型的数组顺序固定，存档只保存索引。 */
+function dailyBank() {
+  const bank = { same:[], reduce:[], add:[], sub:[], mul:[], div:[], ribbon:[], book:[], juice:[], cake:[], cups:[], whole:[] };
+  const fractions = [];
+  for (let b = 2; b <= 24; b++) for (let a = 1; a < b; a++) {
+    const g = gcd(a,b);
+    if (b <= 10 && g === 1) fractions.push([a,b]);
+    if (b >= 4 && g >= 2 && g <= 6 && b/g <= 12) bank.reduce.push([a,b]);
+    if (b >= 5 && b <= 12) for (let c = 1; c < b; c++) {
+      if (a+c < b && gcd(a+c,b) === 1) bank.same.push([a,b,c,b]);
+      if (a > c && gcd(a-c,b) === 1) bank.same.push([a,b,c,b,'−']);
+    }
+  }
+  for (const [a,b] of fractions) {
+    for (let pages = 40; pages <= 240; pages += 10) {
+      if (pages % b === 0 && a > 1) bank.book.push([pages,b,a]);   // 只占 1 份的题，「先算一份」这步没有意义
+    }
+    for (const [c,d] of fractions) {
+      const pair = [a,b,c,d];
+      if (b !== d && lcm(b,d) <= 30) {
+        if (a*d + c*b < b*d) bank.add.push(pair);
+        if (a*d > c*b) bank.sub.push(pair);
       }
+      if (b > 9 || d > 9) continue;
+      if (a*c <= 60 && b*d <= 60) bank.mul.push(pair);
+      if (a*d <= 60 && b*c <= 60) {
+        bank.div.push(pair);
+        if ((a*d) % (b*c) === 0) bank.cups.push(pair);
+      }
+    }
+  }
+  bank.ribbon = bank.add;
+  bank.juice = bank.sub;
+  bank.cake = bank.mul;
+  bank.whole = bank.book;
+  return bank;
+}
+const DAILY = {
+  m4: { bank:dailyBank(), easy:['same','reduce'], normal:['add','sub','mul','div'],
+    stories:['ribbon','book','juice','cake','cups','whole'], build:dailyFraction }
+};
+const dailySkills = ['算理','公分母','通分','约分','倒数','口算','读题','选方法','检查'];
+
+function dailyCompare(a, b, c, d) {
+  const [x, y] = a * d > c * b ? [a, b] : [c, d], n = a + c, m = b + d;
+  if (n * y >= x * m) return '分母不一样，先把每份变得一样大。';
+  const bar = (p, q) => `<b>${p}/${q}</b><span><i style="width:${100 * p / q}%"></i></span>`;
+  return `<span class="dailyBars">${bar(x, y)}${bar(n, m)}</span>[${n}/${m}] 比 [${x}/${y}] 还小。加了一块，怎么反而变少了？所以不能这样加。`;
+}
+
+// 每个阶段可以有多个小步骤。热身只选一次方法。
+function dailyChoice(skill,say,options,hints,why,board) {
+  const rows = shuffle(options);
+  return { kind:'choice', skill, say, opts:rows.map(r => r[0]), ans:rows.indexOf(options[0]),
+    wrongBy:rows.map(r => r[1]), hints, why, board };
+}
+function dailyFraction(type,numbers) {
+  const [a,b,c,d,sign] = numbers, story = DAILY.m4.stories.includes(type);
+  const p = story ? dailyStory(type,numbers) : dailyCalculation(type,numbers);
+  const {steps,title} = p, warm = type === 'same' || type === 'reduce';
+  const sub = type === 'sub' || !!sign, verb = sub ? '减' : '加';
+  const reasons = {
+    same:`分母相同的${verb}法，就想到只${verb}分子，分母不变`,
+    reduce:'要约成最简分数，就想到上下同除以最大公因数',
+    add:'分母不同的加法，就想到先通分', sub:'分母不同的减法，就想到先通分',
+    mul:'两个分数相乘，就想到分子相乘、分母相乘',
+    div:'除以分数，就想到乘这个分数的倒数',
+    ribbon:'两天一共用多少，就想到先用加法合起来，再从整根里减去用掉的',
+    juice:'喝掉后还剩多少，就想到用原有的减去喝掉的',
+    book:'求全书的几分之几是多少页，就想到用乘法',
+    whole:'已知几分之几是多少，求全部，就想到用除法',
+    cake:'求剩下部分的几分之几，就想到用乘法',
+    cups:'每杯装这么多，求能装几杯，就想到用除法'
+  };
+  const cue = '看到' + reasons[type] + '。';
+  if (!story) {
+    const reduce = type === 'reduce', times = type === 'mul', divide = type === 'div';
+    const action = times ? '求积' : divide ? '求商' : sub ? '求差' : '求和';
+    if (warm || times || divide) {
+      const method = reduce ? '上下同除以最大公因数' : times ? '分子相乘，分母相乘' :
+        divide ? '乘后一个分数的倒数' : `分母不变，分子相${verb}`;
+      const options = [[method], [reduce ? '只把分子变小' : '分子分母分别相加',reduce ? '分数的大小也要保持不变。' : '分母表示分了几份，不能这样相加。'],
+        [reduce ? '上下同减一个数' : divide ? '颠倒前一个分数再乘' : times ? '分母不动，只乘分子' : '分子相乘，分母相乘',
+          reduce ? '同时减一个数会改变这个真分数的大小。' : divide ? '看看谁在除号后面。' : times ? '取其中的一部分，每份也要变小。' : '再看看运算符号，是乘号吗？']];
+      steps.unshift(dailyChoice('选方法',warm ? `看清题目，${reduce ? '约成最简分数' : action}要怎么做？` : `${title}，用哪种方法？`,
+        options,[reduce ? '分数的大小能改变吗？' : '先看看运算符号。',reduce ? '找找上下都能除尽的数。' : '再看看两个分母。'],
+        (reduce ? '分数的大小要保持不变。' : `这道题要${action}。`) + cue,method));
+    }
+    if (!warm) {
+      const symbol = times ? '×' : divide ? '÷' : sub ? '−' : '＋';
+      const signs = { '＋':'求和','−':'求差','×':'求积','÷':'求商' };
+      steps.unshift(dailyChoice('读题',`${title}，这道题要你做什么？`,
+        [[action],...Object.keys(signs).filter(x=>x!==symbol).slice(0,2).map(x=>[signs[x],`那要看见「${x}」。再看看中间的符号。`])],
+        ['找两个分数中间的符号。','想想它读作加、减、乘还是除。'],`中间是「${symbol}」。这道题要${action}。`,`看「${symbol}」，要${action}。`));
+    }
+    const n = reduce ? a : times ? a*c : divide ? a*d : a*d+(sub ? -b*c : b*c);
+    const m = reduce ? b : times ? b*d : divide ? b*c : b*d;
+    const g = gcd(n,m), u = n/g, v = m/g, result = v===1 ? String(u) : `[${u}/${v}]`;
+    const equations = steps.filter(s => s.kind==='fill' && ['口算','约分'].includes(s.skill) && s.board.includes('＝'));
+    const chain = [title.replace('约分　','')];
+    for (const s of equations) for (const term of s.board.split(' ＝ ')) if (chain.at(-1)!==term) chain.push(term);
+    p.work = [chain];
+    p.caution = (divide ? '别颠倒前一个分数。' : '') + (steps.some(s=>s.skill==='约分') ?
+      (times || divide ? '别忘了约分，也可以先约分再乘，数会小一些。' : '别忘了约分。') : times || divide ? '分母也要相乘。' :
+        type === 'same' ? `分母不变，只${verb}分子。` : `先通分，再${verb}分子，分母不${verb}。`);
+    if (reduce) {
+      steps.push(dailyChoice('检查',`${result} 的上下还有大于 1 的公因数吗？`,
+        [['没有，已经最简'],['有，还能约分','找一个能把上下都除尽、又大于 1 的数试试。'],['只看分母就行','还得看这个数能否整除分子。']],
+        ['看看上下都能除以哪些数。','从小的数开始找因数。'],`${u} 和 ${v} 只有公因数 1。不能再约分了。`,`检查：${result} 已经最简。`));
+    } else if (times || divide) {
+      const direction = times ? '小' : '大', relation = times ? '＜' : '＞';
+      steps.push(dailyChoice('检查',`${title} ＝ ${result}，结果和 [${a}/${b}] 比应该怎样？`,
+        [[`变${direction}`],['不变','乘或除以 1 才会不变。'],[times?'变大':'变小',times?'取其中的一部分，会比原来多吗？':'换成乘倒数，看看乘的数比 1 大还是小。']],
+        ['看看后一个数跟 1 比怎样。',times?'取其中的一部分。':'想想除数的倒数。'],
+        `[${c}/${d}] 大于 0、小于 1。正数${times?'乘':'除以'}这样的数会变${direction}。`,`检查：${result} ${relation} [${a}/${b}]。`));
     } else {
-      g += rc(px(0), RY, RW / 4, RH, 'f2', 8) + rc(px(1 / 4), RY, RW / 3, RH, 'f1', 0);
+      const pos = Math.sign(2*u-v), choices = ['小于 [1/2]','等于 [1/2]','大于 [1/2]，小于 1'];
+      const compare = `${2*u} ${['＜','＝','＞'][pos+1]} ${v}`;
+      steps.push(dailyChoice('检查',`${title} ＝ ${result}，结果在什么位置？`,
+        [[choices[pos+1]],...choices.filter((_,i)=>i!==pos+1).map(x=>[x,'把分子加倍，和分母比一比。'])],
+        ['先看分子有没有到分母的一半。','把分子加倍再比较。'],
+        `${u} 小于 ${v}，结果小于 1。分子加倍后，${compare}，所以${choices[pos+1]}。`,`检查：${result} ${choices[pos+1]}。`));
     }
-    g += tx(px(1 / 8), RY - 12, '第一天 1/4', 't sm b') + tx(px(1 / 4 + 1 / 6), RY + RH + 22, '第二天 1/3', 't sm b');
+    p.result = result;
   }
-  if (k === 2 && !ok) {                                    // 两种切法对不齐：块不一样大
-    for (const f of [1 / 4, 2 / 4, 3 / 4]) g += ln(px(f), RY - 4, px(f), RY + RH + 4, 'ln', 'stroke-dasharray="4 3"');
-    g += tx(px(.82), RY - 12, '每块大小不同', 't sm');
-  }
-  if (done(5)) g += tx(px(19 / 24), RY + RH + 22, '还剩 5/12', 't sm b');
-  if (!(k >= 1 || done(0))) g += tx(X0 + RW / 2, RY + RH + 24, '一整根彩带 = 1', 't sm');
-  return sv(480, 130, g, '彩带示意图');
+  const method = steps[warm ? 0 : 1];
+  method.skill = '选方法';
+  method.cue = cue;
+  steps.forEach((s,i) => {
+    s.phase = s===method ? 2 : i===0 ? 1 : i===steps.length-1 ? 4 : 3;
+    s.type = type;
+    s.numbers = numbers;
+    s.warm = warm;
+    s.result = p.result;
+  });
+  return p;
 }
 
-/* ---------- 题 2 配图：一本 120 页的书 ---------- */
-const BY = 52, BH = 38, part = RW / 5;
-function book(k, ok) {
-  const done = s => k > s || (k === s && ok);
-  let g = '';
-  for (let j = 0; j < 5; j++) {
-    const c = done(1) && j < 2 ? 'f2' : done(4) && j >= 2 ? 'f4' : 'f0';
-    g += rc(X0 + part * j + 1, BY, part - 2, BH, c, 4);
-    if (done(2)) g += tx(X0 + part * (j + .5), BY + BH / 2 + 5, '24 页', 't sm');
+function dailyCalculation(type, numbers) {
+  const [a,b,c,d,sign] = numbers, sub = type === 'sub' || sign === '−';
+  const op = sub ? '−' : '＋', verb = sub ? '减' : '加';
+  const steps = [], left = `[${a}/${b}]`, right = `[${c}/${d}]`;
+  const title = type === 'reduce' ? `约分　${left}` : `${left} ${type === 'div' ? '÷' : type === 'mul' ? '×' : op} ${right}`;
+  function fill(skill, say, tpl, ans, hints, why, board, wrongFn) {
+    const step = { kind: 'fill', skill, say, tpl, ans, hints, why, board, wrongFn };
+    steps.push(step);
+    return step;
   }
-  g += tx(X0 + RW / 2, BY - 14, done(0) ? '全书 120 页 ＝ 单位「1」' : '全书 120 页', 't sm b');
-  if (done(1)) g += tx(X0 + part, BY + BH + 24, done(3) ? '第一天 2/5 ＝ 48 页' : '第一天看 2/5', 't sm b');
-  if (done(4)) g += tx(X0 + part * 3.5, BY + BH + 24, done(5) ? '还剩 3/5 ＝ 72 页' : '还剩 72 页', 't sm b');
-  return sv(480, 130, g, '书的页数示意图');
+  function choice(skill, say, options, hints, why, board) {
+    steps.push(dailyChoice(skill,say,options,hints,why,board));
+  }
+  function simplify(n, m) {
+    const g = gcd(n, m);
+    if (g === 1) return;
+    const x = n / g, y = m / g, f = `[${n}/${m}]`, result = y === 1 ? x : `[${x}/${y}]`;
+    fill('约分', type === 'reduce' ? `上下同时除以 ${g}：` : `${f} 还能约分：`,
+      `${f} ＝ ${y === 1 ? '?a' : '[?a/?b]'}`, y === 1 ? { a:x } : { a:x, b:y },
+      ['上下最大能同时除以几？', `都除以 ${g}。`],
+      `上面 ${n} ÷ ${g} ＝ ${x}。下面 ${m} ÷ ${g} ＝ ${y}。所以 ${f} ＝ ${result}。`, `${f} ＝ ${result}`, ({ a:u, b:v }) => {
+        if (y === 1) return `分母约成了 1，只要算出 ${n} ÷ ${m} 就行了。`;
+        if (u > 0 && v > 0 && u * m === v * n) return '对了一半！还能再约一次。';
+        if ((u === n) !== (v === m)) return '上面和下面要一起除，分数大小才不变。';
+        return '分子和分母要除以同一个公因数。';
+      });
+  }
+
+  if (type === 'same') {
+    const n = sub ? a-c : a+c;
+    fill('口算', `分母一样，每份一样大。只把分子相${verb}：`, `${title} ＝ [?a/?b]`, { a:n, b },
+      [`${a} 份${verb} ${c} 份，${sub ? '还剩' : '一共'}几份？`, `分母还是 ${b}，分子是 ${a} ${op} ${c}。`],
+      `每份还是 [1/${b}]，分母不变。${a} ${op} ${c} ＝ ${n}，所以是 [${n}/${b}]。`, `${title} ＝ [${n}/${b}]`,
+      v => v.b === b+d || (sub && v.b === 0) ? { skill:'算理', message:`每份的大小没变，还是 ${b} 份里的一份，所以分母不用${v.b ? '加' : '减'}。` } : '');
+  } else if (type === 'reduce') {
+    const g = gcd(a, b), factors = Array.from({ length:a }, (_, i) => i + 1).filter(i => a % i === 0);
+    fill('约分', `${a} 和 ${b}，最大能同时除以几？`, '最大能同时除以 ?a', { a:g },
+      [`从小的数 ${a} 开始试：它自己行吗？不行再试小一点的。`, `${a} 的因数有 ${factors.join('、')}，哪个最大的也能整除 ${b}？`],
+      `${a} 的因数有 ${factors.join('、')}。其中能整除 ${b} 的有 ${factors.filter(i => b%i===0).join('、')}。最大公因数是 ${g}。`, `${a} 和 ${b} 的最大公因数是 ${g}。`, ({ a:n }) => {
+        if (!(n > 0 && Number.isSafeInteger(n))) return;
+        if (a % n === 0 && b % n === 0) return '能除，不过还有更大的。';
+        return `${a % n ? a : b} 除以 ${n} 除不尽，换一个试试。`;
+      });
+    simplify(a, b);
+  } else if (type === 'add' || sub) {
+    const m = lcm(b, d), big = Math.max(b, d), small = Math.min(b, d);
+    const p = m / b, q = m / d, x = a * p, y = c * q, n = sub ? x-y : x+y;
+    const distractor = b > d && a > c && a-c < b-d && (a-c)*m !== n*(b-d) ?
+      `上减上、下减下，得 [${a-c}/${b-d}]` : '把分母换成同一个数，两个分子都照抄';
+    choice('算理', `${title}，第一步该怎么做？`, [
+      ['先把分母变成一样的'],
+      sub ? [distractor, '每份大小不同，不能直接减。分母变几倍，分子也要变几倍。'] : [`上加上、下加下，得 [${a+c}/${b+d}]`, dailyCompare(a, b, c, d)],
+      sub ? ['只减分子，保留左边的分母', '两边每份的大小不一样，先通分才能相减。'] : ['分子不动，只把分母加起来', '分母不一样，每份的大小就不一样，不能直接合在一起。']
+    ], ['两个分数里，每一份一样大吗？', sub ? '先让每一份一样大，再看少了几份。' : '先让每一份一样大，再数一共有几份。'],
+    `两个分母不同，每份大小不同。先通分，每份一样大了才能${verb}。`, '先把分母变成一样的。');
+    const multiples = Array.from({ length:m / big - 1 }, (_, i) => big * (i + 1));
+    fill('公分母', `${b} 和 ${d} 的最小公倍数是几？`, '最小公倍数是 ?a', { a:m },
+      ['先数大的那个数的倍数。', m === big ? `${big} 是不是 ${small} 的倍数？` : multiples.length === 1 ? `${big} 不是 ${small} 的倍数。再往后数 ${big} 的倍数，下一个行不行？` :
+        `${multiples.join('、')}……哪个最先也是 ${small} 的倍数？`],
+      m === big ? `先看大的数 ${big}。${big} ÷ ${small} ＝ ${big/small}，正好除尽。所以最小公倍数就是 ${big}。` :
+      `从大数的倍数开始数，${multiples.concat(m).join('、')}。${m} ÷ ${small} ＝ ${m/small}，所以最小公倍数是 ${m}。`,
+      `${b} 和 ${d} 的最小公倍数是 ${m}。`, ({ a:v }) => {
+        if (v < big) return `公倍数不会比 ${big} 小，因为它得是 ${big} 的倍数。`;
+        if (!(v > 0 && Number.isSafeInteger(v))) return;
+        if (v === b+d) return `那是 ${b} ＋ ${d}。我们要找既是 ${b} 的倍数、又是 ${d} 的倍数的数。`;
+        if (v % m === 0) return `${v} 也能用，不过还有更小的，算起来更省事。`;
+        if (v % b === 0 || v % d === 0) return `${v} 是 ${v % b ? d : b} 的倍数，但不是 ${v % b ? b : d} 的倍数，再往后找。`;
+      });
+    const change = (f,t,side) => t === 1 ? `${f} 的分母已经是 ${m}，不用变。` : `${side}上下乘 ${t}。`;
+    const times = change(left,p,'左边') + change(right,q,'右边');
+    const pair = (f, u) => `<span class="dailyPair">${f} ＝ [${u}/${m}]</span>`;
+    const scale = fill('通分', `把两个分数都变成分母是 ${m} 的：`, `${pair(left, '?a')} ${pair(right, '?b')}`, { a:x, b:y },
+      [`${p > 1 ? b : d} 乘几等于 ${m}？分子也乘几。`, times],
+      (p === 1 ? change(left,p) : `${b} 乘 ${p} 得 ${m}，左边分子也乘 ${p}，${a} × ${p} ＝ ${x}。`) +
+      (q === 1 ? change(right,q) : `${d} 乘 ${q} 得 ${m}，右边分子也乘 ${q}，${c} × ${q} ＝ ${y}。`) + `所以 ${left} ＝ [${x}/${m}]，${right} ＝ [${y}/${m}]。`,
+      `${left} ＝ [${x}/${m}]　${right} ＝ [${y}/${m}]`, v => {
+        if (v.a === y && v.b === x) return `两个数填反了。${times}`;
+        const t = p > 1 && v.a === a ? p : q > 1 && v.b === c ? q : 0;
+        if (t) return `分母乘了 ${t}，分子也要乘 ${t}，分数大小才不变。`;
+        return v.a !== x ? (p === 1 ? change(left,p) : `左边的分子要算 ${a} × ${p}。`) :
+          (q === 1 ? change(right,q) : `右边的分子要算 ${c} × ${q}。`);
+      });
+    // 左边已经填对时，提示只讲右边那一格
+    scale.hintFor = v => v.a !== x ? scale.hints[0] : q === 1 ? change(right,q) : `右边的 ${d} 乘几等于 ${m}？分子也乘几。`;
+    const sum = `[${x}/${m}] ${op} [${y}/${m}]`;
+    fill('口算', `分母一样了，只${verb}分子：`, `${sum} ＝ [?a/${m}]`, { a:n },
+      ['看看两个分数上面的数。', `算一算 ${x} ${op} ${y}。`],
+      `每一份都是 [1/${m}]，分母不变。${x} ${op} ${y} ＝ ${n}，得到 [${n}/${m}]。`, `${sum} ＝ [${n}/${m}]`,
+      v => v.a === m || v.a === 2*m ? `分母 ${m} 不用动，空里填的是分子，算 ${x} ${op} ${y}。` :
+        sub && v.a === x+y ? `这是两份合起来的数，还剩多少要用 ${x} − ${y}。` : '');
+    simplify(n, m);
+  } else {
+    const div = type === 'div', u = div ? d : c, v = div ? c : d;
+    const product = `${left} × [${u}/${v}]`, n = a*u, m = b*v, g = gcd(n, m);
+    if (div) {
+      const options = [[product], [`${left} × ${right}`, '除号变成了乘号，后面的数也要上下颠倒。'],
+        a*d === b*c ? [`[${b}/${a}] × [${d}/${c}]`, '只颠倒后面的数，前面的照抄不动。'] :
+        [`[${b}/${a}] × ${right}`, '颠倒的是后面的数，前面的照抄不动。']];
+      choice('倒数', `${title} 要变成哪个乘法？`, options, ['前面不变，除号变乘号。', '后面的数上下颠倒。'],
+        `前面的 ${left} 照抄，除号改成乘号。除以 ${right}，就是乘它的倒数 [${d}/${c}]。`, `${title} ＝ ${product}`);
+    }
+    const top = `${a} × ${u}`, bottom = `${b} × ${v}`;
+    const step = fill('口算', div ? '按乘法算，分子乘分子，分母乘分母：' : '分子乘分子，分母乘分母：', `${product} ＝ [?a/?b]`, { a:n, b:m },
+      [`分子：${top}。`, `分母：${bottom}。`], `分子 ${top} ＝ ${n}。分母 ${bottom} ＝ ${m}。`,
+      `${product} ＝ [${n}/${m}]`, val => {
+        if (val.a === a+u && val.b === b+v) return { skill:'算理', message:`这是加法的样子。乘号要用乘的：${top}，${bottom}。` };
+        if ((val.a === n) !== (val.b === m)) return `差一步，再算一遍 ${val.a === n ? bottom : top}。`;
+        return `分子要算 ${top}，分母要算 ${bottom}。`;
+      });
+    if (g > 1) step.shortcut = ans => ans.a === n/g && ans.b === m/g ?
+      { ans, board:`${product} ＝ ${m === g ? n/g : `[${n/g}/${m/g}]`}` } : null;
+    simplify(n, m);
+  }
+  return { title, steps };
 }
 
-G.m4 = [
-  {
-    id: 'ribbon', title: '彩带用了多少？', fig: ribbon,
-    story: '婷菲做手工，第一天用了一根彩带的 [1/4]，第二天用了这根彩带的 [1/3]。两天<b>一共</b>用了这根彩带的几分之几？<b>还剩</b>几分之几？',
-    steps: [
-      { kind: 'choice', say: '先看清楚：这道题<b>问的是什么</b>？',
-        opts: ['这根彩带有多长', '两天<b>一共</b>用了几分之几，和<b>还剩</b>几分之几', '第二天比第一天<b>多用</b>了多少'], ans: 1,
-        wrongBy: { 0: '题目里没有说彩带有多长，也不用求长度哦。再看看带「？」的句子。', 2: '「多用了多少」题目里没有问。看看带「？」的句子是怎么说的？' },
-        hints: ['找题目里带「？」的句子，那就是要回答的问题。', '带「？」的句子有两个：「一共用了……？」和「还剩……？」'],
-        why: '题目最后两句带「？」：一共用了几分之几？还剩几分之几？我们就回答这两个。',
-        board: '要求：① 一共用了几分之几　② 还剩几分之几' },
-      { kind: 'choice', say: '先求<b>一共</b>用了多少。该怎么列式？',
-        opts: ['[1/3] − [1/4]', '[1/4] × [1/3]', '[1/4] ＋ [1/3]'], ans: 2,
-        wrongBy: { 0: '减法是算「第二天比第一天多用了多少」，这里要的是两天合起来哦。', 1: '乘法是算「几分之几的几分之几」，这里是把两天用的合起来。' },
-        hints: ['「一共」就是把两天用的<b>合起来</b>。', '合起来用什么法？就像 2 块糖和 3 块糖合起来。'],
-        why: '一共 ＝ 第一天 ＋ 第二天，所以列式 [1/4] ＋ [1/3]。',
-        board: '一共用了：[1/4] ＋ [1/3]' },
-      { kind: 'fill', say: '分母一个是 4，一个是 3，块不一样大，不能直接加。先找公分母，用 4 和 3 的<b>最小公倍数</b>最省事：',
-        tpl: '4 和 3 的最小公倍数是 ?a', ans: { a: 12 },
-        wrongFn: v => v.a <= 0 ? '要把彩带平均切成几小块，这个数得比 0 大哦。'
-          : v.a === 7 ? '4 ＋ 3 ＝ 7 可不行哦，公分母要既能被 4 整除，又能被 3 整除。'
-          : v.a > 12 && v.a % 12 === 0 ? `${v.a} 也是公分母，不过我们找<b>最小</b>的那个，算起来最省事。`
-          : v.a % 4 === 0 ? `${v.a} 能被 4 整除，可是不能被 3 整除，再往后找找。`
-          : v.a % 3 === 0 ? `${v.a} 能被 3 整除，可是不能被 4 整除，再往后找找。` : null,
-        hints: ['就像披萨店那样：要先切成<b>一样大</b>的小块，才能数在一起。', '找一个数，它既是 4 的倍数，又是 3 的倍数。4 的倍数有：4、8、12、16……', '4 的倍数里，第一个也是 3 的倍数的，就是它（它 ÷ 3 ＝ 4）。'],
-        why: '4、8、<b>12</b>……12 ÷ 3 ＝ 4，所以 4 和 3 的最小公倍数是 12，就用它当公分母。',
-        board: '分母不同先通分：用最小公倍数 12 当公分母' },
-      { kind: 'fill', say: '把两个分数都变成分母是 12 的分数：',
-        tpl: '[1/4] ＝ [?a/12]　　[1/3] ＝ [?b/12]', ans: { a: 3, b: 4 },
-        wrongFn: v => v.a === 1 || v.b === 1 ? '分母变大了，分子还是 1 的话，这块就变小啦。分子也要乘同样的数。'
-          : v.a === 4 && v.b === 3 ? '两个数填反了：4 要乘 3 才是 12，所以 [1/4] 的分子也乘 3。' : null,
-        hints: ['分母变了，分子也要跟着变，分数的大小才不变。', '先想：4 乘几得 12？3 乘几得 12？分母乘了几，分子也要乘几。'],
-        why: '把原来的 [1/4] 平均切成 3 小块，把原来的 [1/3] 平均切成 4 小块，每小块都是整根的 [1/12]：[1/4] ＝ [3/12]，[1/3] ＝ [4/12]。',
-        board: '＝ [3/12] ＋ [4/12]' },
-      { kind: 'fill', say: '现在分母一样了，可以加啦：',
-        tpl: '[3/12] ＋ [4/12] ＝ [?a/12]', ans: { a: 7 },
-        wrongFn: v => v.a === 12 ? '分母 12 不用动，空里填的是<b>分子</b>：3 ＋ 4。' : v.a === 24 ? '分母一样时，分母不相加哦，只加分子。' : null,
-        hints: ['分母一样，就是 3 个 [1/12] 加 4 个 [1/12]。', '分母 12 不变，只把分子加起来：3 ＋ 4 ＝ ？'],
-        why: '3 个 [1/12] 加 4 个 [1/12]，一共 7 个 [1/12]，就是 [7/12]。',
-        board: '＝ [7/12]' },
-      { kind: 'fill', say: '最后求<b>还剩</b>几分之几。整根彩带就是「1」：',
-        tpl: '1 − [7/12] ＝ [?a/12]', ans: { a: 5 },
-        wrongFn: v => v.a === 6 ? '「1」不是 1 小块哦：整根彩带有 12 小块，1 ＝ [12/12]。' : null,
-        hints: ['整根彩带被切成 12 小块，「1」就是 [12/12]。', '[12/12] − [7/12]：12 − 7 ＝ ？'],
-        why: '1 ＝ [12/12]，[12/12] − [7/12] ＝ [5/12]。',
-        board: '还剩：1 − [7/12] ＝ [12/12] − [7/12] ＝ [5/12]' }
-    ],
-    answer: '答：两天一共用了这根彩带的 [7/12]，还剩 [5/12]。',
-    recap: ['先看清楚问的是什么', '分母不同，先通分成一样大的小块', '整个的「1」可以写成 [12/12]']
-  },
-  {
-    id: 'book', title: '这本书看了多少页？', fig: book,
-    story: '一本故事书有 120 页。婷菲第一天看了全书的 [2/5]。第一天看了多少页？还剩多少页？',
-    steps: [
-      { kind: 'choice', say: '先找<b>单位「1」</b>：[2/5] 是谁的 [2/5]？',
-        opts: ['全书的页数（120 页）', '第一天看的页数', '还剩的页数'], ans: 0,
-        wrongBy: { 1: '第一天看的页数正是我们要求的，它是全书的一部分，不是单位「1」。', 2: '还剩的页数也还不知道呢。再读读「全书的 [2/5]」。' },
-        hints: ['看「全书<b>的</b> [2/5]」这几个字。', '看到「谁的几分之几」，就把这里的「谁」看作单位「1」。'],
-        why: '「全书的 [2/5]」：把全书 120 页看成单位「1」。',
-        board: '单位「1」：全书 120 页' },
-      { kind: 'choice', say: '求<b>第一天看了多少页</b>，怎么列式？',
-        opts: ['120 ÷ [2/5]', '120 × [2/5]', '120 − [2/5]'], ans: 1,
-        wrongBy: { 0: '要是知道了第一天看的页数，反过来求全书有多少页，才要除以 [2/5]。现在全书 120 页已经知道啦。', 2: '120 是页数，[2/5] 是「几分之几」，两个不能这样直接减哦。' },
-        hints: ['已经知道全书有 120 页，我们要求的是它的<b>一部分</b>。', '想想：求 120 的一半，可以写成 120 × [1/2]。现在要求的是 120 的 [2/5]，该怎么写？'],
-        why: '求 120 的 [2/5] 是多少，用乘法：120 × [2/5]。',
-        board: '第一天：120 × [2/5]' },
-      { kind: 'fill', say: '120 × [2/5] 怎么算？先把全书<b>平均分成 5 份</b>，算一份有多少页：',
-        tpl: '120 ÷ 5 ＝ ?a（页）', ans: { a: 24 },
-        wrongFn: v => v.a === 48 ? '这是两份的页数啦，我们先算<b>一份</b>。' : v.a === 600 ? '这里是平均分，用除法，不是乘法。' : null,
-        hints: ['[2/5] 的意思是：平均分成 5 份，取其中 2 份。', '120 ÷ 5：先想 100 ÷ 5 ＝ 20，再想 20 ÷ 5 ＝ 4，合起来是？'],
-        why: '120 ÷ 5 ＝ 24，每一份是 24 页。',
-        board: '一份：120 ÷ 5 ＝ 24（页）' },
-      { kind: 'fill', say: '[2/5] 要取其中 <b>2 份</b>：',
-        tpl: '24 × 2 ＝ ?a（页）', ans: { a: 48 },
-        hints: ['一份是 24 页，要 2 份。', '24 ＋ 24 ＝ ？'],
-        why: '24 × 2 ＝ 48，第一天看了 48 页。',
-        board: '两份：24 × 2 ＝ 48（页）' },
-      { kind: 'fill', say: '再算<b>还剩</b>多少页：',
-        tpl: '120 − 48 ＝ ?a（页）', ans: { a: 72 },
-        hints: ['全书 120 页，已经看了 48 页。', '120 − 40 ＝ 80，80 − 8 ＝ ？'],
-        why: '120 − 48 ＝ 72，还剩 72 页。',
-        board: '还剩：120 − 48 ＝ 72（页）' },
-      { kind: 'fill', say: '换个方法<b>检验</b>一下：还剩的是全书的几分之几？',
-        tpl: '1 − [2/5] ＝ [?a/5]', ans: { a: 3 },
-        wrongFn: v => v.a === 2 ? '[2/5] 是看掉的部分，我们要的是剩下的。' : null,
-        hints: ['全书平均分成 5 份，看了 2 份。', '5 − 2 ＝ ？'],
-        why: '还剩全书的 [3/5]：120 × [3/5] ＝ 72（页），和上面算的一样，对啦！',
-        board: '检验：1 − [2/5] ＝ [3/5]，120 × [3/5] ＝ 72（页）✓' }
-    ],
-    answer: '答：第一天看了 48 页，还剩 72 页。',
-    recap: ['先找单位「1」：「谁的几分之几」，「谁」就是单位「1」', '求一个数的几分之几是多少，用乘法', '换一种方法再算一遍，就能检查对不对']
+/* 用本地日历日期比较，求助的第二天起才算到期。 */
+function dailyDate() {
+  const d = new Date();
+  return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+}
+const dailyCache = {};
+function dailyLoad(id, config) {
+  if (dailyCache[id]) return dailyCache[id];
+  const { bank, easy, stories } = config;
+  const typeOK = t => typeof t === 'string' && Object.hasOwn(bank,t);
+  const numOK = (t,i) => typeOK(t) && Number.isInteger(i) && !!bank[t][i];
+  const valid = (rows,test) => Array.isArray(rows) && rows.every(test);
+  const record = r => dailySkills.includes(r?.skill) && typeof r.ok === 'boolean';
+  const mapOK = obj => obj && Object.getPrototypeOf(obj) === Object.prototype;
+  const fresh = { version:3, troubles:{}, pending:{}, draws:{}, history:[], recent:[], taught:[] };
+  try {
+    const s = JSON.parse(lsGet('daily-' + id, 'null'));
+    if (s && mapOK(s.pending) && Object.entries(s.pending).every(([t,d]) => typeOK(t) && Number.isInteger(d)) &&
+        valid(s.history,record) && s.history.length <= 30 && valid(s.recent,typeOK) && s.recent.length <= 30) {
+      // 旧题库的索引含义不同，只沿用技能和重练记录。
+      Object.assign(fresh, { pending:s.pending, history:s.history, recent:s.recent });
+      if (Number.isInteger(s.day) && valid(s.group,q => numOK(q?.type,q.index) && typeof q.review === 'boolean') &&
+          s.group.length === 3 && easy.includes(s.group[0].type) && stories.includes(s.group[2].type) &&
+          valid(s.done,rows => valid(rows,record) && rows.length && rows.length <= 8) && s.done.length <= 3 &&
+          valid(s.help,x => x === null || dailySkills.includes(x)) && s.help.length <= 8 &&
+          valid(s.taught,Number.isInteger) && mapOK(s.draws) &&
+          Object.entries(s.draws).every(([t,list]) => typeOK(t) && valid(list,i => numOK(t,i)) && list.length <= 12)) {
+        if (s.version!==3) {
+          const current = s.group[s.done.length]?.type;
+          // 旧版接着做时，求助记录跟随原来那一步。
+          const shift = k => current==='book' || current==='whole' || current==='ribbon' ? k :
+            ['mul','div'].includes(current) ? k+2 : k+1;
+          if (s.help.length) s.help = Array(shift(0)).fill(null).concat(s.help);
+          s.taught = s.taught.map(shift);
+          s.version = 3;
+        }
+        if (!mapOK(s.troubles) || !Object.entries(s.troubles).every(([name,num]) =>
+          /^[\u3400-\u9fff、]{1,32}$/.test(name) && Number.isSafeInteger(num) && num>0)) s.troubles = {};
+        return dailyCache[id] = s;
+      }
+    }
+  } catch (e) { /* 存储不可用时在内存里继续 */ }
+  return dailyCache[id] = fresh;
+}
+function dailyPick(s,config,type) {
+  const rows = config.bank[type], recent = s.draws[type] || [];
+  const choices = rows.map((_,i) => i).filter(i => !recent.includes(i));
+  const index = choices.length ? choices[Math.floor(Math.random()*choices.length)] : recent[0];
+  return { type, index, review:s.pending[type] < dailyDate() };
+}
+function dailyGroup(s,config) {
+  const { easy, normal, stories } = config, day = dailyDate();
+  const due = Object.keys(s.pending).filter(t => s.pending[t] < day).sort((a,b) => s.pending[a]-s.pending[b]);
+  const rotate = (pool,except) => {
+    const choices = pool.filter(t => t !== except);
+    return choices.sort((a,b) => s.recent.lastIndexOf(a)-s.recent.lastIndexOf(b))[0];
+  };
+  const second = due[0] || rotate(normal);
+  const first = shuffle(easy.filter(t => t !== second))[0], third = rotate(stories,second);
+  s.group = [first,second,third].map(t => dailyPick(s,config,t));
+  Object.assign(s,{ day, done:[], help:[], taught:[] });
+}
+
+function dailyStats(records) {
+  return dailySkills.map(skill => {
+    const rows = records.filter(r => r.skill === skill), n = rows.length, k = rows.filter(r => r.ok).length;
+    return { skill, n, k, rate:n ? k/n : 0 };
+  });
+}
+function dailySummary(s) {
+  const rows = s.done.flat(), n = rows.length, k = rows.filter(r => r.ok).length;
+  const best = dailyStats(rows).filter(x => x.k).sort((a,b) => b.rate - a.rate || b.n - a.n)[0];
+  const stats = dailyStats(s.history), enough = stats.filter(x => x.n >= 3);
+  const top = Object.entries(s.troubles || {}).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const arithmetic = enough.some(x => x.skill === '口算' && x.rate < .6) &&
+    enough.every(x => x.skill === '口算' || x.rate >= .8);
+  return `<div class="gstep dailyEnd" role="status" aria-live="polite">
+    <strong>今天的 3 道，都做出来啦！</strong>
+    <div>一共 ${n} 步，${k * 2 < n ? '全部走完了，很不容易。' : `自己做对 ${k} 步。`}</div>
+    <div class="dailySkills">${dailyStats(rows).filter(x=>['读题','选方法','检查'].includes(x.skill) && x.n)
+      .map(x=>`<span>${x.skill} ${x.k}/${x.n}</span>`).join('')}</div>
+    ${best ? `<b>今天最稳的是：${best.skill}</b>` : ''}
+    ${Object.keys(s.pending).length ? '<div>有一种题明天换个数字再见一次。</div>' : ''}
+    <button class="btn dailyAgain">再来 3 道新的 🔄</button></div>
+    <details class="dailyFamily"><summary>给家长看</summary>
+    <div>最近 30 次记录　一次做对 / 总数</div>
+    ${!enough.length ? '<p>再做几次就能看出来了。</p>' : enough.map(({ skill, k, n, rate }) => `<div class="dailyStat"><span>${skill}：${
+      rate >= .8 ? '会了' : rate < .6 ? '常卡住，陪她做这一步' : '快稳了'}</span><b>${k} / ${n}</b></div>`).join('')}
+    ${top.length ? '<p>最常说：'+top.map(([name,num])=>name+'（'+num+' 次）').join('、')+'</p>' : ''}
+    ${arithmetic ? '<p>步骤都对，是算数出错，可以每天练几道口算。</p>' : ''}
+    <p>记录只存在这台设备的浏览器里。</p></details>`;
+}
+
+const dailyPhases = ['① 看清问什么','② 想用哪招','③ 一步步算','④ 回头查'];
+function dailyBoard(lines=[]) {
+  return `<div class="gboard"><div class="dailyPath">${dailyPhases.map(t=>`<span>${t}</span>`).join('')}</div>
+    <div><b>我的解题过程</b><ol>${lines.map(line=>`<li>${guideFormat(line)}</li>`).join('')}</ol></div></div>`;
+}
+function dailyExam(p) {
+  return `<section class="dailyExam"><b>考试这样写</b>${p.work.map(chain=>`<div class="dailyEquation">
+    ${chain.map((term,j)=>`<span>${j?'＝':''}</span><span>${guideFormat(term)}</span>`).join('')}</div>`).join('')}
+    ${p.answer ? `<div class="ganswer">${guideFormat(p.answer)}</div>` : ''}
+    <small>容易丢分的地方　${p.caution}</small></section>`;
+}
+// 收工前只认方法，随时可以跳过，不影响当天进度。
+function dailyMatch(main,type,finish) {
+  const bank = {
+    ribbon:['两段绳子分别长 [1/2] 米、[1/3] 米，接起来多长？','加法','把两段合起来'],
+    juice:['有 [3/4] 升牛奶，喝了 [1/3] 升，还剩多少？','减法','从原来的量里去掉喝掉的'],
+    book:['一本书 60 页，读了全书的 [2/5]，读了多少页？','乘法','求一个数的几分之几'],
+    whole:['读了 20 页，正好是全书的 [1/3]，全书几页？','除法','已知部分求全部'],
+    cups:['有 [3/4] 升水，每杯装 [1/4] 升，能装几杯？','除法','看总量里有几个每杯的量'],
+    cake:['剩下半块饼，吃了剩下的 [1/3]，吃了整块的几分之几？','乘法','取剩下部分的几分之几']
+  };
+  const matches = [bank[type] || bank.ribbon];
+  for (const row of shuffle(Object.values(bank))) {
+    if (!matches.some(m=>m[1]===row[1])) matches.push(row);
+    if (matches.length===3) break;
   }
-];
-})();
-
-/* 手把手做一题：每次渲染建立独立的进度，折叠不重建。 */
-function renderGuide(id) {
-  const box = $('#guideBox'), problems = window.GUIDES?.[id];
-  if (!problems?.length) { box.replaceChildren(); return; }
-
-  // 题库提供可信 HTML。先排分数，再只在填空模板中替换空位。
-  function format(html, template = false) {
-    const parts = template ? /\[(-?\d+|\?\w+)\/(-?\d+|\?\w+)\]/g : /\[(-?\d+)\/(-?\d+)\]/g;
-    const body = html.replace(parts, (_, a, b) => fr(a, b));
-    if (!template) return body;
-    let num = 0;
-    return body.replace(/\?(\w+)/g, (_, key) =>
-      `<input class="gin" name="${key}" aria-label="第 ${++num} 个空" inputmode="numeric" autocomplete="off">`);
-  }
-  const focus = el => el.focus({ preventScroll: true });
-  box.innerHTML = `<details class="card guidecard">
-    <summary class="lesson-h"><span class="lesson-ico">✍️</span><span class="lesson-tt"><b>手把手做一题</b><small>一步一步来，每步都有小提示。卡住了点 💡，答错不扣分。</small></span></summary>
-    <div class="gmain">
-      <p class="gtip">一步一步来，卡住了点 💡 拿提示，答错不扣分。</p>
-      ${problems.length > 1 ? `<div class="row gpick">${problems.map((p, i) => `<button class="btn">第 ${i + 1} 题：${p.title}</button>`).join('')}</div>` : ''}
-      <div class="gstory"></div>
-      <div class="gboard"><b>我的解题过程</b><ol></ol></div>
-      <div class="gstep"></div>
-    </div></details>`;
-  const card = $('.guidecard', box), picks = $$('.gpick button', card);
-  const story = $('.gstory', card), board = $('.gboard ol', card), area = $('.gstep', card);
-  picks.forEach((btn, i) => btn.onclick = () => { if (!btn.classList.contains('on')) start(i); });
-
-  function start(index) {
-    const problem = problems[index], { steps } = problem, n = steps.length;
-    picks.forEach((btn, i) => {
-      btn.classList.toggle('on', i === index);
-      btn.setAttribute('aria-pressed', i === index);
+  const prompts = shuffle(matches);
+  main.innerHTML = `<div class="gstep dailyMatch"><strong>同类题认一认</strong><div>只选方法，不用计算。</div>
+    ${prompts.map(([text],i)=>`<div class="dailyMini">${i+1}. ${guideFormat(text)}
+      <div class="row">${['加法','减法','乘法','除法'].map(v=>`<button class="btn">${v}</button>`).join('')}</div>
+      <div role="status"></div></div>`).join('')}
+    <button class="btn dailyFinish">跳过，收工啦！</button></div>`;
+  const done = $('.dailyFinish',main);
+  done.onclick = finish;
+  $$('.dailyMini',main).forEach((box,i)=>{
+    const [,method,reason] = prompts[i];
+    $$('button',box).forEach(b=>b.onclick=()=>{
+      $$('button',box).forEach(o=>{o.disabled=true; o.classList.toggle('primary',o.textContent===method);});
+      $('[role=status]',box).textContent = (b.textContent===method?'选对啦！':'想一想，')+reason+'，用'+method+'。';
+      if (!$('.dailyMini button:enabled',main)) done.textContent='收工啦！';
     });
-    story.innerHTML = format(problem.story) + (problem.fig ? '<div class="gfig"></div>' : '');
-    board.replaceChildren();
-    function draw(k, solved) {
-      if (problem.fig) $('.gfig', story).innerHTML = problem.fig(k, solved);
-    }
+  });
+  main.scrollIntoView({block:'start',behavior:'instant'});
+}
 
-    function finish() {
-      draw(n, true);
-      area.innerHTML = `<div class="gcelebrate" aria-hidden="true">🎉</div>
-        <strong tabindex="-1">${NAME}自己把这道题做出来啦！</strong>
-        <div class="ganswer">${format(problem.answer)}</div>
-        <b>这题用到的招数</b><ol class="grecap">${problem.recap.map(t => `<li>${format(t)}</li>`).join('')}</ol>
-        <div class="row"><button class="btn gretry">再做一遍</button>
-        ${index + 1 < problems.length ? '<button class="btn primary gmore">做下一题 →</button>' : ''}</div>`;
-      $('.gretry', area).onclick = () => start(index);
-      if (index + 1 < problems.length) $('.gmore', area).onclick = () => start(index + 1);
-      focus($('strong', area));
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const party = $('.gcelebrate', area);
-        for (let i = 0; i < 12; i++) {
-          const petal = document.createElement('span');
-          petal.textContent = '🌸';
-          party.append(petal);
-          petal.animate([{ transform: 'translate(-50%,0)' },
-            { transform: `translate(${(i - 5.5) * 20}px,-45px) rotate(180deg)`, offset: .4 },
-            { transform: `translate(${(i - 5.5) * 22}px,50px) rotate(360deg)`, opacity: 0 }],
-          { duration: 900 + i * 40, fill: 'forwards' }).onfinish = () => petal.remove();
+let dailyDispose;
+function renderDaily(id) {
+  dailyDispose?.();
+  dailyDispose = null;
+  const box = $('#dailyBox'), config = DAILY[id];
+  if (!config) { box.replaceChildren(); return; }
+  const s = dailyLoad(id, config);
+  const save = () => lsSet('daily-' + id, JSON.stringify(s));
+  box.innerHTML = `<details class="card guidecard daily">
+    <summary class="lesson-h"><span class="lesson-tt"><b>✍️ 手把手教做题</b><small>3 道题，从简单到难。不会就点小灯泡 💡，我教你。</small></span></summary>
+    <div class="gmain"><div class="dailyLevels" aria-live="polite"></div><div class="dailyReview" hidden></div><div class="dailyWork"></div></div></details>`;
+  const card = $('.daily',box), main = $('.dailyWork',card), reviewBox = $('.dailyReview',card);
+  const levels = $('.dailyLevels',card), labels = ['① 热身','② 加把劲','③ 小挑战'];
+  const problem = ({type,index}) => config.build(type,config.bank[type][index]);
+  let timer, guide;
+  dailyDispose = () => { clearTimeout(timer); guide?.dispose(); card.ontoggle = null; };
+  function drawLevels(unlock = false) {
+    const i = s.done.length;
+    levels.innerHTML = labels.map((label,j) => `<button class="btn ${unlock && j===i ? 'dailyUnlock' : ''}"
+      ${j>i ? `disabled aria-label="${label}，做完上一道就打开"` : j===i ? 'aria-current="step"' : ''}>
+      ${label}${j>i ? ' 🔒' : j<i ? ' ✓' : ''}</button>`).join('');
+    $$('button',levels).forEach((btn,j) => btn.onclick = () => {
+      if (j > i) return;
+      if (j === i) {
+        if ($('.dailyOpen',main)) openQuestion();
+        else resume();
+        return;
+      }
+      const q = s.group[j], p = problem(q);
+      const lines = p.steps.map(step => step.board);
+      if (q.shortcut === true) {
+        const h = p.steps.findIndex(step => step.shortcut);
+        if (h >= 0) {
+          const ans = p.steps[h+1].ans;
+          lines.splice(h,2,p.steps[h].shortcut({a:ans.a,b:ans.b || 1}).board);
         }
       }
+      main.hidden = true;
+      reviewBox.hidden = false;
+      guide?.reset();
+      reviewBox.innerHTML = `<b>${labels[j]} · ${guideFormat(p.title)}</b>
+        ${p.story ? `<div class="gstory">${guideFormat(p.story)}<div class="gfig">${p.fig(true)}</div></div>` : ''}
+        ${dailyBoard(lines)}${dailyExam(p)}
+        <button class="btn primary">返回练习</button>`;
+      $('button',reviewBox).onclick = resume;
+    });
+  }
+  function resume() {
+    reviewBox.replaceChildren();
+    reviewBox.hidden = true;
+    main.hidden = false;
+    guide?.reset();
+  }
+  function openQuestion() {
+    show();
+    levels.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  function show() {
+    guide?.dispose();
+    guide = null;
+    resume();
+    drawLevels();
+    const i = s.done.length;
+    if (i === 3) {
+      main.innerHTML = dailySummary(s);
+      $('.dailyAgain',main).onclick = () => { dailyGroup(s,config); openQuestion(); };
+      return;
     }
-
-    function showStep(k) {
-      const s = steps[k], fill = s.kind === 'fill';
-      let mistakes = 0, shown = 0;
-      draw(k, false);
-      area.innerHTML = `<div class="row"><b>第 ${k + 1} 步 / 共 ${n} 步</b>
-        <span class="gdots" aria-hidden="true">${steps.map((_, i) => `<i class="${i < k ? 'ok' : i === k ? 'cur' : ''}"></i>`).join('')}</span></div>
-        <div class="gsay">${format(s.say)}</div>
-        ${fill ? `<div class="gtpl">${format(s.tpl, true)}</div>` :
-          `<div class="row gchoices">${s.opts.map(o => `<button class="btn gchoice"><span class="gopt-text">${format(o)}</span></button>`).join('')}</div>`}
-        <div class="row gactions">${fill ? '<button class="btn primary gcheck">✓ 我填好了</button>' : ''}
-          <button class="btn ghint">💡 给我一点提示</button></div>
-        <ol class="ghints" aria-live="polite"></ol><div class="gfb" role="status" aria-live="polite"></div>`;
-      const opts = $$('.gchoice', area), inputs = $$('.gin', area);
-      const fb = $('.gfb', area), hint = $('.ghint', area);
-      function giveHint() {
-        if (shown >= s.hints.length) return;
-        $('.ghints', area).insertAdjacentHTML('beforeend', `<li>${format(s.hints[shown++])}</li>`);
-        if (shown === s.hints.length) {
-          hint.disabled = true;
-          hint.textContent = '提示都拿到啦';
-        }
+    const q = s.group[i], { type,index,review } = q, p = problem(q), { steps } = p;
+    const recent = s.draws[type] || [];
+    s.draws[type] = recent.filter(v => v !== index).concat(index).slice(-12);
+    save();
+    main.innerHTML = `<div class="dailyProgress" aria-live="polite">
+      <b>第 ${i+1} 题 / 共 3 题</b><strong>${guideFormat(p.title)}</strong>
+      <button class="btn dailySwap">🔄 换一道</button></div><div class="dailyConfirm" hidden></div>
+      ${p.story ? `<div class="gstory dailyStory"><div class="dailyText" hidden></div><div class="gfig">${p.fig(false)}</div></div>` : ''}
+      ${dailyBoard()}<div class="gstep"></div>`;
+    const swap = $('.dailySwap',main), confirm = $('.dailyConfirm',main);
+    function change() {
+      const pool = [config.easy,config.normal,config.stories][i];
+      const types = pool.filter(t => !s.group.some((r,j) => j !== i && r.type === t));
+      s.group[i] = dailyPick(s,config,shuffle(types)[0]);
+      s.help = [];
+      s.taught = [];
+      openQuestion();
+    }
+    swap.onclick = () => {
+      if (!$('.gboard li',main)) return change();
+      confirm.hidden = false;
+      confirm.innerHTML = '<b>换一道的话，这道写的会擦掉，换吗？</b><button class="btn">接着做</button><button class="btn primary">换一道</button>';
+      const [cancel,yes] = $$('button',confirm);
+      cancel.onclick = () => { confirm.hidden = true; confirm.replaceChildren(); };
+      yes.onclick = change;
+    };
+    guide = runGuideSteps(main,steps,{
+      trouble(name) {
+        s.troubles[name] = (s.troubles[name] || 0)+1;
+        save();
+      },
+      progress(step) {
+        if (p.fig && (step.skill === '通分' || (['cups','cake'].includes(type) && step.skill === '口算')))
+          $('.gfig',main).innerHTML = p.fig('grid');
+      },
+      assist(k,skill,taught) {
+        if (!s.help[k] || skill !== steps[k].skill) s.help[k] = skill;
+        if (taught && !s.taught.includes(k)) s.taught.push(k);
+        s.pending[type] = s.day;
+        save();
+      },
+      complete(n,shortcut) {
+        swap.remove();
+        confirm.remove();
+        if (shortcut) q.shortcut = true;
+        const skipped = shortcut ? steps.findIndex(step=>step.shortcut)+1 : -1;
+        const records = steps.map((step,j) => ({ skill:s.help[j] || step.skill, ok:!s.help[j] }));
+        if (skipped>0 && !s.help[skipped]) records.splice(skipped,1);
+        const k = records.filter(r => r.ok).length;
+        const learned = s.taught.some(j => records.some((r,h) => h>j && r.ok && r.skill === steps[j]?.skill));
+        if (review && k === records.length) delete s.pending[type];
+        s.done.push(records);
+        s.history = s.history.concat(records).slice(-30);
+        s.recent = s.recent.concat(type).slice(-30);
+        s.help = [];
+        s.taught = [];
+        save();
+        drawLevels(true);
+        const message = k < records.length ? `${records.length} 步里自己做对了 ${k} 步。卡住的那步，现在你也会了。` :
+          review ? '上次卡住的这种题，这次过了！🎉' : '一步都没卡，漂亮！';
+        const fb = $('.gfb',main);
+        if (!fb.classList.contains('reveal')) fb.replaceChildren();
+        fb.insertAdjacentHTML('beforeend',`<div>${message}${learned ? '刚教的这步，你马上就用对了！' : ''}</div>`);
+        if (p.fig) $('.gfig',main).innerHTML = p.fig(true);
+        $('.gactions',main).insertAdjacentHTML('beforebegin',dailyExam(p) + (p.recap ?
+          `<ol class="grecap">${p.recap.map(t => `<li>${guideFormat(t)}</li>`).join('')}</ol>` : ''));
+        const next = $('.gnext',main);
+        next.classList.add('dailyOpen');
+        next.textContent = i<2 ? `打开第 ${i+2} 道 →` : '同类题认一认 →';
+        next.onclick = i<2 ? openQuestion : () => {
+          guide.dispose();
+          guide = null;
+          dailyMatch(main,type,openQuestion);
+        };
       }
-      function solve(revealed, said) {
-        opts.forEach((btn, i) => {
-          btn.disabled = true;
-          btn.classList.toggle('ok', i === s.ans);
-        });
+    });
+  }
+  function checkDay() {
+    if (!card.isConnected) return;
+    if (s.day !== dailyDate()) { dailyGroup(s,config); show(); }
+    else if (!main.firstChild) show();
+    guide?.reset();
+    clearTimeout(timer);
+    const now = new Date(), midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()+1);
+    timer = setTimeout(checkDay,midnight-now+50);
+  }
+  card.ontoggle = checkDay;
+  checkDay();
+}
+
+/* 应用题复用计算题的通分、乘除和约分步骤。图上每个 rect 都是一份。 */
+function dailyStory(type, numbers) {
+  const [a,b,c,d] = numbers, left = `[${a}/${b}]`, right = `[${c}/${d}]`;
+  const steps = [];
+  let title, story, answer, recap, fig, work, result;
+  function verify(label, tpl, value, rule, how) {
+    const board = '检查：' + tpl.replace('?a',value);
+    steps.push({kind:'fill',skill:'检查',say:label,tpl,ans:{a:value},board,
+      hints:[rule,how],why:rule + board + '。和题目对上了。',wrongFn:()=>how});
+  }
+  function ask(say, correct, first, second, hints, why, board, skill = '读题') {
+    const rows = shuffle([[correct], first, second]);
+    steps.push({ kind:'choice', skill, say, opts:rows.map(r => r[0]), ans:rows.findIndex(r => !r[1]),
+      wrongBy:rows.map(r => r[1]), hints, why, board });
+  }
+  function number(say, tpl, a, hints, why, board, wrongFn) {
+    steps.push({ kind:'fill', skill:'口算', say, tpl, ans:{a}, hints, why, board, wrongFn });
+  }
+  function bar(total, color, label) {
+    let cells = '';
+    const w = 460 / total, gap = Math.min(2, w/5);
+    for (let i = 0; i < total; i++) cells += rc(10+i*w,6,w-gap,36,color(i),2);
+    return sv(480,48,cells,label) + `<div>${label}</div>`;
+  }
+  const fraction = (n,m) => `[${n/gcd(n,m)}/${m/gcd(n,m)}]`;
+  if (type === 'book' || type === 'whole') {
+    const whole = type === 'whole', unit = a/b, read = unit*c, rest = a-read;
+    const f = `[${c}/${b}]`, pages = whole ? read : a, parts = whole ? c : b, take = whole ? b : c;
+    title = whole ? '已知部分求全部' : '看书';
+    story = whole ? `婷菲看了 ${read} 页，正好是全书的 ${f}。这本书一共有多少页？` :
+      `一本故事书有 ${a} 页。婷菲第一天看了全书的 ${f}。第一天看了多少页？还剩多少页？`;
+    const expr = `${pages} ${whole ? '÷' : '×'} ${f}`;
+    ask(whole ? '求全书有多少页，怎么列式？' : '求第一天看了多少页，怎么列式？', expr,
+      [`${pages} ${whole ? '×' : '÷'} ${f}`,whole ? '已知的是一部分，求全书要反过来算。' : `全书 ${a} 页已经知道啦，求其中一部分用乘法。`],
+      [`${pages} − ${f}`,`${pages} 是页数，${f} 说的是占全书的几分之几，不能直接减哦。`],
+      [whole ? '知道的是全书，还是其中一部分？' : '我们要求的是全书的一部分。',`全书的页数乘 ${f} 就是看过的页数。`],
+      whole ? `全书页数乘 ${f} 得到 ${read} 页。反过来，用 ${expr} 求全书页数。` :
+        `求一个数的几分之几，用乘法。求 ${a} 的 ${f}，列式 ${expr}。`, (whole ? '全书' : '第一天') + '用 ' + expr, '算理');
+    number(`${pages} 页对应 ${parts} 份，先算一份有多少页。`, `${pages} ÷ ${parts} ＝ ?a（页）`, unit,
+      [whole ? '看过的页数正好是分子那么多份，平均分开。' : '全书平均分成分母那么多份。',`想一想，几乘 ${parts} 等于 ${pages}？`],
+      `把 ${pages} 页平均分成 ${parts} 份。${pages} ÷ ${parts} ＝ ${unit}，每份 ${unit} 页。`,
+      `一份是 ${pages} ÷ ${parts} ＝ ${unit}（页）`,
+      v => v.a === pages*parts ? '这里是平均分，用除法。' : v.a === read ? `这是 ${c} 份的页数，我们先算一份。` : `把填的数乘 ${parts}，看看能不能得到 ${pages}。`);
+    number(whole ? `全书有 ${b} 份，一共有多少页？` : `第一天看了其中 ${c} 份。`, `${unit} × ${take} ＝ ?a（页）`, unit*take,
+      ['看看要取几份。',`把 ${take} 个 ${unit} 加起来。`],
+      `一份是 ${unit} 页，要取 ${take} 份。${unit} × ${take} ＝ ${unit*take}，就是 ${unit*take} 页。`,
+      `${take} 份是 ${unit} × ${take} ＝ ${unit*take}（页）`, () => `每份 ${unit} 页，要乘 ${take} 份哦。`);
+    if (!whole) {
+      number('再算还剩多少页。', `${a} − ${read} ＝ ?a（页）`, rest, ['从全书里去掉看过的页数。',`${a} 减去 ${read}，还剩多少？`],
+        `全书 ${a} 页，已经看了 ${read} 页。${a} − ${read} ＝ ${rest}，还剩 ${rest} 页。`, `还剩 ${a} − ${read} ＝ ${rest}（页）`,
+        () => `剩下的页数加上 ${read} 页，应该是 ${a} 页。`);
+    }
+    result = String(whole ? a : rest);
+    work = [whole ? [expr, `${pages} × [${b}/${c}]`, `${a}（页）`] : [expr, `${read}（页）`]];
+    if (!whole) work.push([`${a} − ${read}`,`${rest}（页）`]);
+    if (whole) verify('把算出的全书页数放回去，能得到看过的页数吗？',`${a} × ${f} ＝ ?a（页）`,read,
+      '全书的页数乘看过的几分之几，应该得到看过的页数。',`先把 ${a} 页平均分成 ${b} 份，再取 ${c} 份。`);
+    else verify('把看过的和剩下的加起来，能回到全书的页数吗？',`${read} ＋ ${rest} ＝ ?a（页）`,a,
+      '看过的和剩下的合起来就是整本书。',`算算 ${read} 和 ${rest} 的和，再对照题目的总页数。`);
+    answer = whole ? `答：全书有 ${a} 页。` : `答：第一天看了 ${read} 页，还剩 ${rest} 页。`;
+    recap = ['先找单位「1」','先算一份有多少页','再乘要取的份数'];
+    fig = done => bar(b,i => i<c ? 'f2' : done ? 'f4' : 'f0',
+      `已看 ${c}/${b}${done ? ` ＝ ${read} 页，剩 ${b-c}/${b} ＝ ${rest} 页，全书 ${a} 页` : ''}`);
+  } else if (type === 'ribbon' || type === 'juice') {
+    const ribbon = type === 'ribbon', m = lcm(b,d), x = a*m/b, y = c*m/d, n = ribbon ? x+y : x-y;
+    const expr = `${left} ${ribbon ? '＋' : '−'} ${right}`;
+    result = fraction(n,m);
+    title = ribbon ? '彩带' : '喝果汁';
+    if (ribbon) {
+      story = `婷菲第一天做手工用了一根彩带的 ${left}，第二天用了这根彩带的 ${right}。两天<b>一共</b>用了这根彩带的几分之几？<b>还剩</b>几分之几？`;
+      ask('先求一共用了多少，该怎么列式？',expr,
+        [x>y ? `${left} − ${right}` : `${right} − ${left}`,'减法算的是两天相差多少，这里要合起来。'],
+        [`${left} × ${right}`,'乘法算几分之几的几分之几，这里是把两天用的合起来。'],
+        ['「一共」就是把两天用的合起来。','想想两堆糖合起来用什么法。'],
+        `两天用的都是同一根彩带的一部分。合起来用加法，列式 ${expr}。`, `一共用了 ${expr}`,'算理');
+    } else {
+      story = `壶里原有 ${left} 升果汁，婷菲喝掉了 ${right} 升。壶里还剩多少升？`;
+      ask('求还剩多少升，怎么列式？',expr,[`${left} ＋ ${right}`,'喝掉后果汁变少了，加法会让它变多。'],
+        [`${right} − ${left}`,'先写原有的量，再减去喝掉的量。'],['喝掉以后，壶里的果汁变多还是变少？','从原有的量中去掉喝掉的量。'],
+        `原来有 ${left} 升。喝掉 ${right} 升要做减法，列式 ${expr}。`,`还剩 ${expr}（升）`);
+    }
+    steps.push(...dailyCalculation(ribbon ? 'add' : 'sub', numbers).steps.slice(1));
+    const u = n/gcd(n,m), v = m/gcd(n,m), rest = fraction(m-n,m);
+    if (ribbon) number('最后求还剩几分之几，整根彩带就是「1」。', `1 − ${result} ＝ [?a/${v}]`, v-u,
+      ['整根彩带也可以写成分子分母相同的分数。',`[${v}/${v}] − ${result}，算 ${v} − ${u}。`],
+      `整根彩带是 1 ＝ [${v}/${v}]。去掉 ${u} 份，${v} − ${u} ＝ ${v-u}，还剩 ${rest}。`,
+      `还剩 1 − ${result} ＝ [${v}/${v}] − ${result} ＝ ${rest}`, () => `整根有 ${v} 份，1 ＝ [${v}/${v}]，再去掉 ${u} 份。`);
+    const chain = [expr,`[${x}/${m}] ${ribbon ? '＋' : '−'} [${y}/${m}]`,`[${n}/${m}]`];
+    if (n!==u) chain.push(result);
+    if (!ribbon) chain[chain.length-1] += '（升）';
+    work = [chain];
+    if (ribbon) {
+      work.push([`1 − ${result}`,`[${v}/${v}] − ${result}`,rest]);
+      verify('用掉的和剩下的合起来，是一整根吗？',`${result} ＋ ${rest} ＝ ?a`,1,
+        '用掉的和剩下的应该正好拼成整根。',`分母都是 ${v}，先把两个分子加起来，再写成整数。`);
+    } else verify('把喝掉的加回去，能得到原来的量吗？',`${result} ＋ ${right} ＝ [?a/${b}]（升）`,a,
+      '剩下的加上喝掉的就是原来的量。',`先通分到 ${m}，相加后再写成分母是 ${b} 的分数。`);
+    answer = ribbon ? `答：两天一共用了这根彩带的 ${result}，还剩 ${rest}。` : `答：还剩 ${result} 升。`;
+    recap = ['先看清楚问的是什么','分母不同，先通分成一样大的小块',ribbon ? `整个的「1」可以写成 [${v}/${v}]` : '从原有的量里减去喝掉的量'];
+    fig = stage => {
+      const done = stage === true;
+      if (!stage) {
+        if (ribbon) return sv(480,48,rc(10,6,460*a/b,36,'f2',2) + rc(10+460*a/b,6,460*c/d,36,'f1',2) +
+          rc(10+460*n/m,6,460*(m-n)/m,36,'f0',2),'两天用的彩带') + `<div>第一天 ${a}/${b}，第二天 ${c}/${d}</div>`;
+        return bar(b,i => i<a ? 'f2' : 'f0',`原有 ${a}/${b} 升`) +
+          bar(d,i => i<c ? 'f1' : 'f0',`喝掉 ${c}/${d} 升`);
+      }
+      return ribbon ? bar(m,i => i<x ? 'f2' : i<n ? 'f1' : done ? 'f4' : 'f0',
+      `第一天 ${a}/${b}，第二天 ${c}/${d}${done ? `，共用 ${u}/${v}，还剩 ${v-u}/${v}` : ''}`) :
+      bar(m,i => i<y ? 'f1' : i<x ? 'f2' : 'f0',`整条是 1 升，前 ${x} 格里喝掉 ${y} 格${done ? `，还剩 ${u}/${v} 升` : ''}`);
+    };
+  } else {
+    const cups = type === 'cups', expr = `${left} ${cups ? '÷' : '×'} ${right}`;
+    title = cups ? '装果汁' : '分蛋糕';
+    story = cups ? `把 ${left} 升果汁分装，每杯装 ${right} 升，正好装满几杯？` :
+      `盘里还剩一块蛋糕的 ${left}，婷菲又吃了剩下部分的 ${right}。这次吃了整块蛋糕的几分之几？`;
+    ask(cups ? '求杯数，怎样列式？' : '求这次吃的部分，怎样列式？',expr,
+      [`${left} ${cups ? '×' : '÷'} ${right}`,cups ? '求杯数要看总量里有几个每杯的量。' : '这里求的是剩下部分中的一部分，用乘法。'],
+      [`${left} ${cups ? '−' : '＋'} ${right}`,cups ? '减去一杯只能算出还剩多少升。' : '一个是整块蛋糕的几分之几，一个是剩下部分的几分之几，不能直接加。'],
+      cups ? ['想想每杯装多少升。','总量里有几个每杯的量，就能装几杯。'] : ['看清「剩下部分的」这几个字。','求一个数的几分之几，用什么法？'],
+      cups ? `杯数乘每杯的量等于总量。总量除以每杯的量，列式 ${expr}。` :
+        `剩下的是整块的 ${left}。再取其中的 ${right}，列式 ${expr}。`, (cups ? '杯数用 ' : '这次吃了 ') + expr);
+    steps.push(...dailyCalculation(cups ? 'div' : 'mul',numbers).steps);
+    const m = lcm(b,d), count = a*d/(b*c);
+    const n = a*(cups ? d : c), den = b*(cups ? c : d);
+    result = cups ? String(count) : fraction(n,den);
+    const chain = [expr];
+    if (cups) chain.push(`${left} × [${d}/${c}]`);
+    if (gcd(n,den)>1) chain.push(`[${n}/${den}]`);
+    chain.push(result + (cups ? '（杯）' : ''));
+    work = [chain];
+    if (cups) verify('把杯数放回去，一共有多少升？',`${count} × ${right} ＝ [?a/${b}]（升）`,a,
+      '杯数乘每杯的量应该得到总量。',`先算 ${count} × ${c}，再把分数写成分母为 ${b} 的形式。`);
+    else verify('这次吃的量占原来剩下的几分之几？',`${result} ÷ ${left} ＝ [?a/${d}]`,c,
+      '用这次吃的量除以原来剩下的量。',`先乘 [${b}/${a}]，再把结果约成最简分数。`);
+    answer = cups ? `答：正好装满 ${count} 杯。` : `答：这次吃了整块的 ${fraction(a*c,b*d)}。`;
+    recap = cups ? ['看清总量和每杯的量','总量除以每杯的量','除以分数就是乘它的倒数'] :
+      ['看清每个分数说的是谁的几分之几','求一个数的几分之几，用乘法','能约分就约到最简'];
+    fig = stage => {
+      if (!stage) return cups ? bar(b,i => i<a ? 'f2' : 'f0',`一共 ${a}/${b} 升`) +
+        bar(d,i => i<c ? 'f1' : 'f0',`每杯 ${c}/${d} 升`) :
+        bar(b,i => i<a ? 'f2' : 'f0',`原来还剩整块的 ${a}/${b}`);
+      return cups ? bar(m,i => i>=a*m/b ? 'f0' : Math.floor(i/(c*m/d))%2 ? 'f1' : 'f2',
+      `整条是 1 升，每 ${c*m/d} 格装一杯，空白表示没有果汁${stage === true ? `，装满 ${count} 杯` : ''}`) :
+      bar(b*d,i => i<a*c ? 'f1' : i<a*d ? 'f2' : 'f0',`整条是整块蛋糕，前 ${a*d} 格是剩下的，其中前 ${a*c} 格是这次吃的${stage === true ? '，占整块的 '+fraction(a*c,b*d).slice(1,-1) : ''}`);
+    };
+  }
+  // 原文分成两个条件和问题，保持原顺序，两个问号归在一起。
+  const [,first,second,last] = story.match(/^(.+?[，。])(.+?[，。])(.+)$/);
+  const share = ['book','whole','cake'].includes(type);
+  const question = share ? '点出原文里说「谁的几分之几」的那半句。' : '点出原文里要我们回答的问题。';
+  const clues = {
+    book:['这里告诉你总页数。','这一句是问题。再找找说看了全书几分之几的那句。','看的是全书的一部分。','把全书看成单位「1」。'],
+    whole:['这里只说看了多少页。','这一句是问题。再找找说这些页占全书几分之几的那句。','看过的页数对应全书的一部分。','全书的页数才是单位「1」。'],
+    cake:['这里说的是原来剩下多少。再找找说这次吃了多少的那句。','这一句是问题。再找找说这次吃了多少的那句。','这次吃的是剩下部分中的一部分。','第二个分数把剩下部分看作单位「1」。'],
+    cups:['这里说的是总量。','这里说的是一杯的量。','问号前面问的是几杯。','要找的是杯数。'],
+    juice:['这里说的是原来的量。','这里说的是喝掉的量。','喝掉的量已经知道了。','要找的是还剩多少升。'],
+    ribbon:['这里只说第一天用了多少。','这里只说第二天用了多少。','第一个问号问一共用了多少。','第二个问号问还剩多少。']
+  }[type];
+  const target = share ? 1 : 2;
+  steps.unshift({kind:'choice',skill:'读题',original:true,say:type==='cake' ? '点出说「这次吃了谁的几分之几」的那半句。' : question,
+    opts:[first,second,last],ans:target,wrongBy:share ? [clues[0],null,clues[1]] : [clues[0],clues[1],null],
+    hints:share ? ['找分数前面的「的」。','看看「的」前面说的是谁。'] : ['找找问号。','问题里要找的量还不知道。'],
+    why:clues[2]+clues[3],board:share ? second : last});
+  const caution = (['book','whole','cups','juice'].includes(type) ? '别忘写单位。' : '这道题求的是几分之几，后面不写单位。') +
+    (['ribbon','juice','cake'].includes(type) ? '分数要约到最简。' : '') + '最后写答句。';
+  return { title, story, steps, answer, recap, fig, work, caution, result };
+}
+
+// 题库提供可信 HTML。先排分数，再只在填空模板中替换空位。
+function guideFormat(html, template = false) {
+  const parts = template ? /\[(-?\d+|\?\w+)\/(-?\d+|\?\w+)\]([，。？、」]?)/g : /\[(-?\d+|□)\/(-?\d+)\]([，。？、」]?)/g;
+  const body = html.replace(parts, (_, a, b, end) => end ? `<span class="nobr">${fr(a, b)}${end}</span>` : fr(a, b));
+  if (!template) return body;
+  let num = 0;
+  return body.replace(/\?(\w+)/g, (_, key) =>
+    `<input class="gin" name="${key}" aria-label="第 ${++num} 个空" inputmode="none" maxlength="4" autocomplete="off">`);
+}
+const guideFocus = el => el.focus({ preventScroll: true });
+
+function guideDigits(value) {
+  return value.replace(/[０-９]/g,d => String.fromCharCode(d.charCodeAt(0)-0xfee0)).replace(/\D/g,'').slice(0,4);
+}
+
+// 只登记可统计的困难名称，带题目数字的按钮共用同一个名称。
+function dailyHelp(s) {
+  const {type,skill,numbers:[a,b,c,d,sign]} = s;
+  const items = [];
+  const item = (name,first,second,label=name) => items.push({name,label,first,second});
+  // 每条讲法都要把话说完：先说道理，不拿反问当讲解。数字用汉字，免得和本题的数混在一起。
+  const story = {
+    ribbon:['两天各用掉一段。先把两段合起来，再看整根还剩多少。','把彩带想成一整条，两天用的是其中两段，拼在一起就是一共用的。',['第一天','第二天'],'加法','把两段合起来'],
+    juice:['壶里先有一些，喝掉一些，求剩下的。','从原来的果汁里，把喝掉的那部分拿走，留下的就是答案。',['喝掉','剩下'],'减法','从原来的里面拿走一部分'],
+    cake:['盘里只剩一部分蛋糕，这次吃的是剩下部分的几分之几。','先画出剩下的蛋糕，再把剩下的平均分，取这次吃的那几份。',['这次吃的','没吃的'],'乘法','求剩下部分的几分之几'],
+    cups:['知道一共有多少，也知道每杯装多少，求能装几杯。','每杯装同样多，看总量里有几个这样的一杯。',['一杯','其余的量'],'除法','看总量里有几个这样的一袋'],
+    book:['知道全书的页数，先求看过的那部分，再求剩下的。','把全书平均分成几份，看过的占其中几份，先算一份有多少页。',['已看','未看'],'乘法','求一个数的几分之几'],
+    whole:['知道看过的页数，也知道它占全书的几分之几，求全书。','看过的页数正好是其中几份，先算一份，再算全部的份数。',['已看','未看'],'除法','知道其中一部分，求整个']
+  }[type];
+  const sub = type==='sub' || type==='juice' || !!sign || s.tpl?.startsWith('1 −');
+  const div = type==='div' || type==='cups';
+  const times = type==='mul' || type==='cake';
+  let kind;
+  if (skill==='读题' || skill==='选方法') {
+    kind = story ? (skill==='读题' ? 'read' : 'method') : type==='reduce' ? 'reduceMethod' :
+      skill==='读题' ? 'symbol' : type==='same' ? 'sameMethod' : div ? 'divideMethod' : times ? 'timesMethod' : 'commonMethod';
+    if (story) {
+      item('题目看不懂',story[0],story[1]);
+      item('不知道谁是一整份',type==='cake' ? '看「剩下部分的几分之几」，「的」前面是剩下部分，这里就把剩下的当成一整份。' :
+        ['juice','cups'].includes(type) ? '这道题的分数后面带着「升」，说的是真实的量，图上一整条就是一升。' :
+        '看「的」前面是谁，谁就是一整份，也叫单位「一」。',
+        ['juice','cups'].includes(type) ? '分数后面有单位，就是有多少。分数后面没有单位，才是占谁的几分之几。' :
+        '比如「全班的一半是女生」，「的」前面是全班，全班就是一整份。');
+      item('不知道用加减还是乘除','合起来，用加法。拿走一些求剩下，用减法。求一个数的几分之几，用乘法。',
+        '看里面有几个，或者平均分，用除法。知道了其中的几分之几、要求整个，也用除法。');
+    } else if (type==='reduce') {
+      item('不明白什么叫约分','约分就是把上下的数变小，分数的大小不变。','一块饼的四分之二，和它的二分之一一样大，只是切的块数不同。');
+      item('不知道要找什么数','找一个能把上下两个数都除尽的数，越大越好。','先列出分子的因数，从大到小试，第一个也能把分母除尽的就是它。');
+    } else {
+      const sym = div ? '÷' : times ? '×' : sub ? '−' : '＋';
+      item('不知道先看哪里',`先看两个分数中间的「${sym}」，它告诉我们要算什么。`,'加号算出来叫和，减号叫差，乘号叫积，除号叫商。');
+      item('不知道用哪条规则',div ? '除以一个分数，换成乘法来算最方便。' :
+        times ? '乘法是取其中的一部分。先切几份，每份再切几小份，小份的总数是乘出来的。' :
+        type==='same' ? '分母一样，说明每一小份一样大，可以直接数一共有几份。' : '分母不一样，说明每一小份大小不同，还不能直接数。',
+        div ? '一块饼，每人分半块，够两个人。所以除以二分之一，和乘二一样。' :
+        times ? '半块饼的三分之一：先切成两份，每份再切成三小份，整块就有六小份，取其中一小份。' :
+        type==='same' ? '像数苹果，两个苹果和三个苹果能直接数，因为都是苹果。' : '像一角和一元的硬币，不能只数有几个，要先换成同一种钱。');
+    }
+  } else if (skill==='公分母') {
+    kind = 'lcm';
+    item('不知道为什么要找一样的分母','分母一样，每份才一样大，才能放在一起数。','像一角和一元的硬币，先换成同一种钱，再数有多少。');
+    item('不知道怎么找公倍数',`从 ${Math.max(b,d)} 开始，一个一个往后数它的倍数。`,`每数到一个，就试试能不能被 ${Math.min(b,d)} 除尽。第一个能除尽的就是。`,`不知道怎么找 ${b} 和 ${d} 的公倍数`);
+    item('不确定是不是最小的','从大的那个数本身开始，按顺序数它的倍数，第一个也能被另一个数除尽的，就是最小的。','把两个数的倍数各写一行，第一个两行都有的数，就是最小公倍数。');
+  } else if (skill==='通分') {
+    kind = 'scale';
+    item('不知道分子要乘几','用新分母除以原来的分母，得几，分子就乘几。','先看分母乘了几，分子也乘几。分母没变的，分子照抄。');
+    item('忘了分子为什么也要乘','每一块又切成几小块，拿到的块数也会变成几倍，这样大小才不变。','半块饼切成两小块，还是那么多，只是从一块变成了两小块。');
+  } else if (skill==='约分' || skill==='检查' && type==='reduce') {
+    kind = skill==='检查' ? 'coprime' : s.tpl.includes('最大') ? 'gcd' : 'simplify';
+    item('不知道除以几','先试较小的那个数，看它能不能把两个数都除尽。不行再试它别的因数。','把较小那个数的因数从大到小列出来，第一个也能把另一个数除尽的就是。');
+    item('不知道约完了没有','用二、三、五、七去试，上下都能除尽，就还能约。','上下除了一，再没有别的数能把它们都除尽，就约完了。');
+  } else if (skill==='倒数') {
+    kind = 'flip';
+    item('不知道哪个数要颠倒','颠倒的是除号后面的那个数，前面的数照抄。','先给除号后面的数画个圈，只把圈里的上下对调。');
+    item('不懂为什么除法变乘法','一块饼，每人分半块，够两个人。所以除以二分之一，和乘二一样。','被除数和除数同时乘同一个数（零除外），商不变。都乘除数的倒数，除数就变成一，只剩下乘法。');
+  } else if (skill==='检查') {
+    kind = story ? ({juice:'restore',ribbon:'join',cake:'ratio',cups:'pack',book:'restorePages',whole:'part'})[type] :
+      times ? 'smaller' : div ? 'larger' : 'half';
+    item('不知道拿什么来比',story ? s.hints[0] : times || div ? '和前面那个分数比。先看后面的分数，它比一小。' : '和二分之一比。把分子乘二，再和分母比大小。',
+      story ? '把算出来的答案当成已知，倒着算一遍，应该回到题目里的数。' : times ? '取一个数的一部分，会比原来的数少。' : div ? '除以比一小的数，等于乘一个比一大的数。' : '分子乘二后，比分母小就不到一半，一样大就是一半，比分母大就超过一半。');
+    item('不知道怎样才算对上了',story ? '倒着算出来的数，和题目里给的数一样，就对上了。' : '先想结果应该在哪个范围，算出来的落在里面，就对上了。',story ? '如果对不上，就回到前面一步一步找。' : '如果不在这个范围，说明中间哪一步要再看看。');
+  } else if (times || div || s.tpl.includes('×')) {
+    kind = times || div ? 'product' : 'groups';
+    item('这道乘法口诀想不起来','先算少一组是多少，再加上一组。','也可以先算多一组，再减去一组。');
+    if (kind==='product') item('不知道上面算什么、下面算什么','分子乘分子，写在上面。','分母乘分母，写在下面。');
+    else item('不知道要取几份',type==='whole' ? '求全书，就要取分母那么多份。' : '求看过的，就取分子那么多份。','每份的页数一样多，取几份就乘几。');
+  } else if (s.tpl.includes('÷')) {
+    kind = 'unit';
+    item('不知道要除以几',type==='whole' ? '已知的页数占分子那么多份，就除以分子。' : '全书平均分成分母那么多份，就除以分母。','看图，已知的页数占几格，就除以几。');
+    item('除法算不出来','倒着想，几乘份数，正好等于被除的页数。','先用整十数试，差多少再接着分。');
+  } else {
+    kind = type==='book' ? 'rest' : sub ? 'minus' : 'plus';
+    item('分不清加还是减',sub ? '中间是减号，从前面的数里去掉后面的数。' : '中间是加号，把两个数合起来。',
+      sub ? '有五块糖，吃掉两块，剩三块，用的就是减法。' : '有三块糖，又来两块，一共五块，用的就是加法。');
+    if (type==='book') item('减不明白','先减整十，再减个位。','算完把减掉的数加回去，等于原来的数就对了。');
+    else item('不知道分母怎么办',s.tpl.startsWith('1 −') ? '一整根可以写成分子和分母一样的分数，分母跟后面的分数一样。' : '每一份的大小没变，分母照抄，不加也不减。','分母说的是每份有多大，分子说的是有几份。现在变的只是份数。');
+  }
+  const [example,trial] = dailyExamples(kind,s,story);
+  return {kind,items,example,trial,strip:story?.[2]};
+}
+
+// 小例子和跟练用不同的数。例子展示思路，跟练只需点一次。
+function dailyExamples(kind,s,story) {
+  const out = [], [,b,,d,sign] = s.numbers, sub = s.type==='sub'||sign;
+  const forbidden = new Set([s.result,s.kind==='fill' ? Object.values(s.ans).join('/') : s.opts[s.ans]]);
+  function sample(i) {
+    const j = i+1, k = 2*i, f = `[1/${i}]`, h = `[1/${j}]`;
+    const q = (ask,answer,other,note) => ({base:i,ask,answer:String(answer),other:String(other),note});
+    const symbol = s.type==='mul' ? '×' : s.type==='div' ? '÷' : sub ? '−' : '＋';
+    switch (kind) {
+      case 'read': return q(`一本书有 ${i*j} 页，读了全书的 ${h}。读了几页？${s.ans===1?'哪一句说了读了谁的几分之几？':'哪一句是要回答的问题？'}`,s.ans===1?`读了全书的 ${h}`:'读了几页？',`一本书有 ${i*j} 页`,s.ans===1?'「的」前面是全书':'这一句带问号');
+      case 'method': return q(`${({ribbon:`昨天用 ${i} 米，今天用 ${j} 米，求共用多少`,cups:`一共 ${i*j} 颗糖，每袋 ${j} 颗，求袋数`,book:`一本书 ${i*j} 页，求全书的 ${f}`,whole:`全书的 ${f} 有 ${j} 页，求整本页数`,juice:`有 ${j} 升，喝掉 ${i} 升，求剩下多少`,cake:`剩下 ${j} 块，又吃掉其中的 ${h}，求吃了几块`})[s.type]}，用什么法？`,
+        story[3],story[3]==='加法'?'减法':'加法',story[4]);
+      case 'symbol': return q(`${f} ${symbol} ${h}，求什么？`,({'×':'积','÷':'商','＋':'和','−':'差'})[symbol],symbol==='×'?'商':'积',`中间的符号是「${symbol}」`);
+      case 'reduceMethod': return q(`约分 [${i}/${k}]，上下怎么变？`,'同除一个公因数','同减一个数','这样分数的大小才不变');
+      case 'sameMethod': return q(`[2/${i+3}] ${symbol} [1/${i+3}]，分母怎么办？`,'照抄','两个分母相加','每一份的大小没变');
+      case 'commonMethod': return q(`${f} ${symbol} ${h}，先做什么？`,'换成一样大的小份','直接算分子','分母不同，每一份大小不一样');
+      case 'divideMethod': return q(`${f} ÷ ${h}，要换成乘几？`,j,h,'后面的分数上下颠倒');
+      case 'timesMethod': return q(`${f} × ${h}，分母怎么算？`,`${i} × ${j}`,`${i} ＋ ${j}`,'每一份又切成了更小的份');
+      case 'lcm': return q(`${i} 和 ${j} 的最小公倍数是几？`,i*j,2*i*j,`数 ${j} 的倍数，${Array.from({length:i},(_,x)=>(x+1)*j).join('、')}，最后这个也是 ${i} 的倍数`);
+      case 'scale': return q(`${f} ＝ [□/${i*j}]，□ 填几？`,j,1,`分母 ${i} × ${j} ＝ ${i*j}，分子也要乘 ${j}`);
+      case 'gcd': return q(`${i} 和 ${i*j} 最大能同时除以几？`,i,1,`${i*j} ÷ ${i} ＝ ${j}，小的那个数自己就行`);
+      case 'simplify': return q(`[${i}/${i*j}] 约到最简是多少？`,h,f,`上下都除以 ${i}`);
+      case 'coprime': return q(`[${i}/${k}] 还能约分吗？`,'能','不能',`上下都能被 ${i} 整除`);
+      case 'flip': return q(`${f} ÷ ${h} ＝ ${f} × □，□ 填几？`,j,h,`${h} 的倒数是 ${j}`);
+      case 'product': return q(`[${i}/${j}] × [${i}/${j}] 的分子怎么算？`,`${i} × ${i}`,`${i} ＋ ${i}`,`分子乘分子。口诀忘了，就先算 ${i} × ${i-1} ＝ ${i*(i-1)}，再加一个 ${i}`);
+      case 'groups': return q(`每份 ${i} 页，${j} 份有多少页？`,i*j,i+j,`先算 ${i} × ${i} ＝ ${i*i}，再加 ${i}`);
+      case 'unit': return q(`${i*j} 页分成 ${j} 份，一份几页？`,i,j,`${i} × ${j} ＝ ${i*j}`);
+      case 'rest': return q(`${i+10} 页看了 5 页，还剩几页？`,i+5,i+6,`从 ${i+10} 减去 5`);
+      case 'plus': return q(`[1/${k}] ＋ [${i}/${k}] ＝ [□/${k}]，□ 填几？`,j,k,`一份和 ${i} 份合在一起`);
+      case 'minus': return q(`[${i}/${k}] − [1/${k}] ＝ [□/${k}]，□ 填几？`,i-1,i+1,`从 ${i} 份里拿走一份`);
+      case 'half': return q(`[${i}/${k+1}] 和一半比呢？`,'不到一半','超过一半',`${i} × 2 ＝ ${k}，还不到 ${k+1}`);
+      case 'smaller': return q(`${f} × ${h} 和 ${f} 比呢？`,'更小','更大','只取了其中的一部分');
+      case 'larger': return q(`${f} ÷ ${h} 和 ${f} 比呢？`,'更大','更小',`相当于乘 ${j}`);
+      case 'restore': return q(`剩 [1/${k+1}] 升，喝了 [1/${k+1}] 升，原来有多少升？`,`[2/${k+1}]`,`[1/${k+1}]`,'把喝掉的加回去');
+      case 'join': return q(`用去 ${h}，剩 [${i}/${j}]，合起来是几份？`,j,i,`一份加 ${i} 份正好是一整条`);
+      case 'ratio': return q(`吃了整块的 [1/${i*j}]，是原有 ${f} 的几分之几？`,h,f,`[1/${i*j}] ÷ ${f} ＝ [${i}/${i*j}]`);
+      case 'pack': return q(`${i} 杯，每杯 ${h} 升，共几升？`,`[${i}/${j}]`,h,'杯数乘每杯的量');
+      case 'restorePages': return q(`读了 ${i} 页，还剩 ${j} 页，全书几页？`,i+j,j,'把两部分合起来');
+      case 'part': return q(`全书 ${i*j} 页，读了 ${h}，读了几页？`,i,j,`平均分成 ${j} 份，取一份`);
+    }
+  }
+  for (let i=2; i<=9 && out.length<2; i++) {
+    const row = sample(i);
+    if (kind==='product' && i===2) continue; // 2×2 和 2＋2 数值相同
+    const text = row.ask + row.note + row.answer;
+    if (s.result.startsWith('[') && text.includes(s.result)) continue;
+    if (s.kind==='fill') {
+      const values = Object.values(s.ans);
+      if (values.length===1 && (row.note.includes('＝ '+values[0]+'，') || row.note.endsWith('＝ '+values[0]))) continue;
+      if (values.length===2 && text.includes('['+values.join('/')+']')) continue;
+    }
+    if (kind==='scale' && (i===b || i===d)) continue;
+    if (kind==='reduceMethod' && s.numbers[0]===i && b===i*2) continue;
+    if (kind==='gcd' && s.numbers[0]===i && b===i*(i+1)) continue;
+    if (kind==='lcm' && i*(i+1)===s.ans.a) continue;
+    if (row.answer===row.other || (s.kind==='fill' && forbidden.has(row.answer))) continue;
+    if (s.skill==='公分母' && Math.min(b,d)===i && Math.max(b,d)===i+1) continue;
+    const pair = s.numbers;
+    if (pair[0]===1 && b===i && pair[2]===1 && d===i+1) continue;
+    if (s.kind==='fill' && (row.answer===`[${Object.values(s.ans).join('/')}]` || row.ask.includes(s.tpl.split(' ＝')[0]))) continue;
+    if (s.kind==='choice' && text.includes(s.opts[s.ans])) continue;
+    out.push(row);
+  }
+  return out;
+}
+
+// 只播放已就绪的录音。未提供的 key 不创建音频对象，也不探测文件。
+let dailyPlaying, dailyLastClip;
+function dailyQuiet() {
+  dailyPlaying?.pause();
+  dailyPlaying = null;
+}
+function say(key) {
+  const audio = window.dailyClips?.[key];
+  if (!(audio?.readyState >= 2) || typeof audio.play!=='function' || typeof audio.pause!=='function' || audio.error || document.hidden ||
+      window.BGM?.isOn || $('.videocard[open]') || dailyLastClip === (audio.currentSrc || key)) return;
+  dailyQuiet();
+  dailyLastClip = audio.currentSrc || key;
+  dailyPlaying = audio;
+  try {
+    audio.currentTime = 0;
+    audio.play()?.catch?.(()=>{});
+  } catch { dailyPlaying = null; }
+}
+
+function runGuideSteps(main,steps,hooks) {
+  const area = $('.gstep',main), board = $('.gboard ol',main), card = main.closest('details');
+  const format = guideFormat, focus = guideFocus, n = steps.length;
+  const controller = new AbortController();
+  let idle, lesson, waiting, reminded, shortcut;
+  const visible = () => card.open && !main.hidden && !$('#v-lab').hidden && !document.hidden;
+  function keepInView() {
+    if (!visible()) return;
+    const bounds = area.getBoundingClientRect();
+    const slate = $('.gboard',main), top = slate.getBoundingClientRect().top;
+    const together = bounds.bottom-top <= innerHeight-122;
+    if ((together ? top : bounds.top) < 110 || bounds.bottom > innerHeight-12)
+      (together ? slate : area).scrollIntoView({block:'start',behavior:'instant'});
+  }
+  function reset() {
+    clearTimeout(idle);
+    if (!visible()) dailyQuiet();
+    if (!waiting || reminded || !visible() || $('.dailyHelp',area)) return;
+    idle = setTimeout(() => {
+      if (!visible()) return;
+      reminded = true;
+      $('.ghint',area).classList.add('dailyWiggle');
+      $('.dailyNudge',area).textContent = '不会很正常，点我一下 💡';
+      say('idle');
+    },25000);
+  }
+  for (const event of ['click','pointerdown','input','keydown','scroll','visibilitychange','dailyview','toggle'])
+    document.addEventListener(event,e => {
+      if (event==='toggle' && !e.target.matches?.('.videocard')) return;
+      if (event!=='scroll') dailyQuiet();
+      reset();
+    },{ capture:true, passive:true, signal:controller.signal });
+  window.addEventListener('pagehide',dailyQuiet,{signal:controller.signal});
+
+  function showStep(k,notice='') {
+    const s = steps[k], fill = s.kind === 'fill';
+    let mistakes = 0, chosen, support;
+    waiting = true;
+    reminded = false;
+    const count = n - Number(!!shortcut), current = k+1-Number(!!shortcut);
+    const phase = s.warm && k===0 ? '① 看清问什么 · ② 想用哪招' : dailyPhases[s.phase-1];
+    $$('.dailyPath span',main).forEach((el,i)=>{
+      el.removeAttribute('aria-current');
+      if (i===s.phase-1 || s.warm && !k && !i) el.setAttribute('aria-current','step');
+    });
+    const story = $('.dailyText',main);
+    const figure = $('.gfig',main);
+    if (story && steps[0].original) {
+      if (figure) story.after(figure);
+      story.hidden = !k;
+      if (k) story.innerHTML = format(steps[0].opts.join(''));
+    }
+    area.innerHTML = `<div class="dailyPrompt"><div><div class="row"><b>${phase}</b>
+      <small>小步 ${current} / ${count}</small>
+      <span class="gdots" aria-hidden="true">${Array.from({length:count},(_,i) => `<i class="${i+1<current ? 'ok' : i+1===current ? 'cur' : ''}"></i>`).join('')}</span></div>
+      ${notice ? `<div class="dailyCue" role="status">${format(notice)}</div>` : ''}
+      <div class="gsay">${format(s.say)}</div><div class="dailyNudge" role="status"></div></div>
+      <button class="ghint" aria-expanded="false"><span aria-hidden="true">💡</span><small>给我提示</small></button></div>
+      <div class="dailyBody${fill ? ' dailyFill' : ''}"><div class="dailyQuestion">
+      ${fill ? `<div class="gtpl">${format(s.tpl,true)}</div>` :
+        `<div class="${s.original?'gstory dailyOriginal':'row gchoices'}">${s.opts.map(o => `<button class="btn gchoice"><span class="gopt-text">${format(o)}</span></button>`).join('')}</div>`}
+      <div class="gfb" role="status" aria-live="polite"></div><ol class="ghints" aria-live="polite"></ol></div>
+      <div class="dailySide"></div></div><div class="gactions"></div>`;
+    if (s.original && figure) $('.dailyOriginal',area).append(figure);
+    const opts = $$('.gchoice',area), inputs = $$('.gin',area);
+    const fb = $('.gfb',area), hint = $('.ghint',area), body = $('.dailyBody',area);
+    const hints = $('.ghints',area), side = $('.dailySide',area);
+    const help = () => support ||= dailyHelp(s);
+    let active;
+    function select(el) {
+      if (el.readOnly) return;
+      active = el;
+      inputs.forEach(e => e.classList.toggle('dailySelected',e === el));
+    }
+    function closeHelp() {
+      $('.dailyHelp',side)?.remove();
+      body.classList.remove('dailyHelping');
+      hint.setAttribute('aria-expanded','false');
+      reset();
+      if (visible()) {
+        focus(active || opts.find(b=>!b.disabled));
+        if (active?.classList.contains('bad')) active.select();
+        keepInView();
+      }
+    }
+    function panel() {
+      if ($('.dailyHelp',side)) return closeHelp();
+      const {items,example} = help();
+      body.classList.add('dailyHelping');
+      hint.setAttribute('aria-expanded','true');
+      side.insertAdjacentHTML('afterbegin',`<section class="dailyHelp" aria-live="polite">
+        <b>你卡在哪儿了？点一个，我帮你</b>
+        ${items.map(t=>`<button class="btn dailyTrouble">${t.label}</button>`).join('')}
+        <button class="btn dailyTeach">说不清楚，直接教我这一步</button>
+        <button class="btn dailyClose">收起，接着做</button></section>`);
+      const box = $('.dailyHelp',side);
+      $('.dailyClose',box).onclick = ()=>closeHelp();
+      $('.dailyTeach',box).onclick = ()=>{ hooks.trouble?.('说不清楚，直接教我这一步'); solve(true); };
+      $$('.dailyTrouble',box).forEach((b,i)=> b.onclick = () => {
+        chosen = items[i];
+        hooks.trouble?.(chosen.name);
+        function explain(again) {
+          const reading = s.original || (s.cue && DAILY.m4.stories.includes(s.type));
+          const strip = reading ? `<div class="dailyStrip" role="img" aria-label="分段示意，不按比例">
+            ${help().strip.map(t=>`<span>${t}</span>`).join('')}</div>` : '';
+          box.innerHTML = `<b>${chosen.label}</b><div>${format(chosen[again?'second':'first'])}</div>${strip}
+            <div class="dailyExample">${format('比如：'+example.ask+'<br>'+example.note+'，所以是「<b>'+example.answer+'</b>」。')}</div>
+            <button class="btn primary dailyBack">懂了，我来填</button>
+            <button class="btn dailyMore">还是不懂，换个讲法</button>`;
+          $('.dailyBack',box).onclick = ()=>closeHelp();
+          $('.dailyMore',box).onclick = ()=>again ? solve(true) : explain(true);
+          if (visible()) {
+            say(help().kind+'.'+i+(again?'.again':'.first'));
+            focus($('.dailyBack',box));
+            keepInView();
+          }
+        }
+        explain(false);
+      });
+      reset();
+      keepInView();
+    }
+    function practice(next) {
+      const {trial} = help();
+      next.insertAdjacentHTML('beforebegin',`<section class="dailyTry" aria-live="polite"><b>换你来试一试</b>
+        <div>${format(trial.ask)}</div><div class="row">${shuffle([trial.answer,trial.other]).map(o=>
+          `<button class="btn" data-right="${o===trial.answer}">${format(o)}</button>`).join('')}</div></section>`);
+      const box = $('.dailyTry',area);
+      next.hidden = true;
+      if (s.warm) box.insertAdjacentHTML('beforeend','<button class="btn dailyPass">跳过这次小练习</button>');
+      $$('button',box).forEach(b=>b.onclick=()=>{
+        box.innerHTML = b.classList.contains('dailyPass') ? '' :
+          format((b.dataset.right==='true'?'会用啦！':'没关系，一起看。')+trial.note+'，所以选「'+trial.answer+'」。');
+        next.hidden = false;
+        if (visible()) { focus(next); next.scrollIntoView({block:'nearest',behavior:'instant'}); }
+      });
+      if (visible()) { focus($('button',box)); box.scrollIntoView({block:'nearest',behavior:'instant'}); }
+    }
+    function solve(revealed,said,jump) {
+      if (!waiting) return;
+      waiting = false;
+      if (jump) shortcut = jump;
+      reset();
+      hint.remove();
+      $('.dailyNudge',area).remove();
+      side.remove();
+      hints.replaceChildren();
+      body.classList.remove('dailyFill','dailyHelping');
+      opts.forEach(btn => btn.disabled = true);
+      inputs.forEach(el => { el.readOnly = true; el.classList.remove('dailySelected'); });
+      function write() {
+        opts.forEach((btn,i) => btn.classList.toggle('ok',i===s.ans));
         inputs.forEach(el => {
-          el.value = s.ans[el.name];
+          el.value = (jump?.ans || s.ans)[el.name];
           el.classList.remove('bad');
           el.classList.add('ok');
           el.removeAttribute('aria-invalid');
-          el.readOnly = true;
         });
-        const praise = ['对啦！这一步做得好！', '算对了，又前进了一步！', `${NAME}，你做对啦！`];
-        // 亮答案时先保留针对这次错误的那句话，孩子才知道自己错在哪
-        fb.innerHTML = revealed ? `${said ? `<p class="gsaid">${format(said)}</p>` : ''}<p class="gwhy"><b>这一步是这样的：</b>${format(s.why)}</p>`
-          : praise[Math.floor(Math.random() * praise.length)];
-        fb.classList.toggle('reveal', !!revealed); fb.classList.toggle('good', !revealed);
-        $('.gdots .cur', area).className = 'ok';
-        board.insertAdjacentHTML('beforeend', `<li class="new">${format(s.board)}</li>`);
-        const line = board.lastElementChild;
-        setTimeout(() => line.classList.remove('new'), 1500);
-        draw(k, true);
-        $('.gactions', area).innerHTML = `<button class="btn primary gnext">${revealed ? '懂了，' : ''}下一步 ▶</button>`;
-        const next = $('.gnext', area);
-        next.onclick = () => k + 1 === n ? finish() : showStep(k + 1);
-        focus(next);
-      }
-      function wrong(message) {
-        // 最后一条提示刚给出时仍有一次自己试的机会。
-        const reveal = ++mistakes >= 3 || shown === s.hints.length;
-        giveHint();
-        if (reveal) return solve(true, message);
-        fb.classList.remove('good', 'reveal');
-        fb.innerHTML = format(message || (mistakes % 2 ? '差一点点，再看看提示吧 👇' : '没关系，我们再试一次。'));
-      }
-      function check() {
-        const vals = {};
-        for (const el of inputs) {
-          const raw = el.value.trim().replace(/[０-９]/g, d => String.fromCharCode(d.charCodeAt(0) - 0xfee0));
-          if (!raw) {
-            fb.classList.remove('good', 'reveal');
-            fb.textContent = '先把空填上再点哦';
-            focus(el);
+        $('.gdots .cur',area).className = 'ok';
+        if (jump) {
+          $('.gdots i:last-child',area).remove();
+          $('.row small',area).textContent = `小步 ${current} / ${count-1}`;
+        }
+        hooks.progress?.(s);
+        board.lastElementChild?.classList.remove('new');
+        board.insertAdjacentHTML('beforeend',`<li class="new">${format(jump?.board || s.board)}</li>`);
+        const advance = () => {
+          if (k+1===n) {
+            hooks.complete(n,shortcut);
+            if (revealed && visible()) $('.dailyExam',main)?.scrollIntoView({block:'center',behavior:'instant'});
             return;
           }
-          vals[el.name] = /^-?\d+$/.test(raw) ? Number(raw) : NaN;
-        }
-        for (const el of inputs) {
-          const ok = vals[el.name] === s.ans[el.name];
-          el.classList.toggle('ok', ok);
-          el.classList.toggle('bad', !ok);
-          el.setAttribute('aria-invalid', !ok);
-          el.readOnly = ok;
-        }
-        const retry = inputs.find(el => !el.readOnly);
-        if (!retry) return solve(false);
-        focus(retry);
-        wrong(s.wrongFn?.(vals));
+          showStep(k+(jump ? 2 : 1),s.warm ? s.cue : '');
+        };
+        if (!revealed && s.warm && (s.cue || k===n-2)) return advance();
+        $('.gactions',area).innerHTML = `<button class="btn primary gnext">${revealed ? '我懂了，' : ''}下一步 ▶</button>`;
+        const next = $('.gnext',area);
+        if (k+1===n && !revealed) advance();
+        else next.onclick = advance;
+        if (visible()) { focus(next); keepInView(); }
+        if (revealed) practice(next);
       }
-      hint.onclick = giveHint;
-      opts.forEach((btn, i) => btn.onclick = () => {
-        if (i === s.ans) return solve(false);
-        btn.classList.add('bad');
-        btn.disabled = true;
-        wrong(s.wrongBy?.[i]);
-      });
-      if (fill) {
-        $('.gcheck', area).onclick = check;
-        inputs.forEach(el => el.onkeydown = e => {
-          if (e.key === 'Enter' && !e.isComposing && !e.repeat && !el.readOnly) {
-            e.preventDefault();
-            check();
-          }
-        });
+      if (!revealed) {
+        fb.classList.add('good');
+        fb.textContent = s.cue || '对啦！这一步做得好！';
+        return write();
       }
-      if (card.open) focus(inputs[0] || opts[0]);
+      hooks.assist(k,s.skill,true);
+      if (visible()) say(help().kind+'.teach');
+      fb.classList.add('reveal');
+      fb.innerHTML = `${said ? `<p class="gsaid">${format(said)}</p>` : ''}<b>我来教你这一步</b>
+        ${chosen ? `<p>${format(chosen.first)}</p>` : ''}<div class="gwhy"></div>`;
+      const lines = s.why.match(/[^。]+。?/g);
+      function explain() {
+        $('.gwhy',fb).insertAdjacentHTML('beforeend',`<p>${format(lines.shift())}</p>`);
+        if (!lines.length) {
+          if (s.cue && !s.why.includes(s.cue)) fb.insertAdjacentHTML('beforeend',`<p>${s.cue}</p>`);
+          write();
+        } else if (matchMedia('(prefers-reduced-motion: reduce)').matches) explain();
+        else lesson = setTimeout(explain,800);
+      }
+      explain();
     }
-    showStep(0);
+    function wrong(reason,tip) {
+      const message = reason?.message || reason || '差一步，再看看这里。';
+      hooks.assist(k,reason?.skill || s.skill);
+      if (++mistakes === 2) return solve(true,message);
+      fb.innerHTML = format(message);
+      hints.innerHTML = `<li>${format(tip || s.hints[0])}</li>`;
+      if (visible()) say('retry');
+      if (!$('.dailyHelp',side)) panel();
+      keepInView();
+    }
+    function check() {
+      if (!waiting) return;
+      const vals = {};
+      for (const el of inputs) {
+        el.value = guideDigits(el.value);
+        if (!el.value) {
+          fb.textContent = '先把空填上再点哦';
+          select(el);
+          focus(el);
+          return;
+        }
+        vals[el.name] = Number(el.value);
+      }
+      const shortcut = s.shortcut?.(vals);
+      if (shortcut) return solve(false,'',shortcut);
+      for (const el of inputs) {
+        const ok = vals[el.name] === s.ans[el.name];
+        el.classList.toggle('ok',ok);
+        el.classList.toggle('bad',!ok);
+        el.setAttribute('aria-invalid',!ok);
+        el.readOnly = ok;
+      }
+      const retry = inputs.find(el => !el.readOnly);
+      if (!retry) return solve(false);
+      select(retry);
+      focus(retry);
+      retry.select();
+      wrong(s.wrongFn?.(vals),s.hintFor?.(vals));
+    }
+    hint.onclick = () => {
+      if (!$('.dailyHelp',side)) hooks.assist(k,s.skill);
+      panel();
+    };
+    opts.forEach((btn,i) => btn.onclick = () => {
+      if (i === s.ans) return solve(false);
+      btn.classList.add('bad');
+      btn.disabled = true;
+      wrong(s.wrongBy[i]);
+    });
+    if (fill) {
+      const keys = ['1','2','3','4','5','6','7','8','9','清空','0','⌫'];
+      side.insertAdjacentHTML('beforeend',`<div class="dailyKeys">
+        ${keys.map(key => `<button class="btn" data-key="${key}"${key==='⌫' ? ' aria-label="退格"' : ''}>${key}</button>`).join('')}
+        ${inputs.length>1 ? '<button class="btn dailyAdvance">下一格 ▶</button>' : ''}
+        <button class="btn primary gcheck">✓ 我填好了</button></div>`);
+      const pad = $('.dailyKeys',area);
+      pad.onmousedown = e => e.preventDefault();
+      pad.onclick = e => {
+        const btn = e.target.closest('button');
+        if (!btn || !waiting) return;
+        if (btn.classList.contains('gcheck')) return check();
+        if (btn.classList.contains('dailyAdvance')) {
+          const free = inputs.filter(el => !el.readOnly);
+          select(free[(free.indexOf(active)+1)%free.length]);
+        } else {
+          const key = btn.dataset.key;
+          active.value = key === '清空' ? '' : key === '⌫' ? active.value.slice(0,-1) :
+            guideDigits((active.classList.contains('bad') ? '' : active.value)+key);
+          active.dispatchEvent(new Event('input',{bubbles:true}));
+        }
+        focus(active);
+      };
+      inputs.forEach(el => {
+        el.onfocus = el.onclick = () => select(el);
+        el.oninput = () => {
+          el.value = guideDigits(el.value);
+          el.classList.remove('bad');
+          el.removeAttribute('aria-invalid');
+        };
+        el.onkeydown = e => {
+          if (e.key === 'Enter' && !e.isComposing && !e.repeat) { e.preventDefault(); check(); }
+        };
+      });
+      select(inputs[0]);
+    }
+    if (k && visible()) { focus(inputs[0] || opts[0]); keepInView(); }
+    reset();
   }
-  start(0);
+  showStep(0);
+  return { reset, dispose() { controller.abort(); dailyQuiet(); clearTimeout(idle); clearTimeout(lesson); } };
 }
 
 /* =========================================================

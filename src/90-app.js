@@ -50,7 +50,7 @@ const learnedAll = id => { const L = LK(id); return L.s.length >= lessonN(id) &&
 const isLit = id => { const s = modStat(id); return learnedAll(id) && s.ok === s.all; };
 const litStars = () => MODS.reduce((n, m) => n + (isLit(m.id) ? DIFF[m.id] : 0), 0);
 const starsHtml = (id, cls = '') => { const lit = isLit(id), d = DIFF[id]; return `<span class="star${lit ? ' lit' : ''} ${cls}" title="难度 ${d} 星${lit ? '，已点亮' : '，学完并做对全部题目才会点亮'}">${(lit ? '★' : '☆').repeat(d)}</span>`; };
-const stateText = id => { const L = LK(id), s = modStat(id); return isLit(id) ? '✅ 已点亮' : (L.s.length || L.l.length || s.ok || questionBank.some(q => q.mod === id && rec[q.id] === 'redo')) ? '学习中' : '未学习'; };
+const stateText = id => { const L = LK(id), s = modStat(id); return isLit(id) ? '✅ 已点亮' : (L.s.length || L.l.length || s.ok || questionBank.some(q => q.mod === id && rec[q.id] === 'redo')) ? '学习中' : ''; };
 
 /* ---------- Tabs ---------- */
 let currentView = 'lab';
@@ -60,6 +60,7 @@ function setView(v) {
   $$('.tab').forEach(x => x.classList.toggle('on', x.dataset.view === v));
   $('#v-lab').hidden = v !== 'lab'; $('#v-quiz').hidden = v !== 'quiz'; $('#v-game').hidden = v !== 'game'; $('#v-exam').hidden = v !== 'exam';
   if (window.GAME_UI) { if (v === 'game') GAME_UI.list(); else GAME_UI.stop(); }  // 离开游戏页时停掉计时器
+  document.dispatchEvent(new Event('dailyview'));
   window.scrollTo(0, 0);
 }
 $$('.tab').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
@@ -70,9 +71,10 @@ let labActs = {};
 const HUE = { m1: 210, m2: 172, m3: 285, m4: 28, m5: 338, m6: 140, m7: 50, m8: 248, m9: 90 };
 function renderMap() {
   const nx = nextMod().id;
-  $('#mods').innerHTML = MODS.map((m, i) => `<button class="mod${m.id === curMod ? ' on' : ''}${isLit(m.id) ? ' lit' : ''}" data-m="${m.id}" style="--mh:${HUE[m.id]}"><span class="mi">${m.ico}</span><span class="mn"><em>${i + 1}</em>${m.name}</span><span class="mg">${gradeFull(m.grades)}</span><span class="mst">难度 ${starsHtml(m.id)}<span>${stateText(m.id)}</span></span>${m.id === nx ? '<span class="rec">👈 今天从这里</span>' : ''}</button>`).join('')
+  const status = text => text ? `<span>${text}</span>` : '';
+  $('#mods').innerHTML = MODS.map((m, i) => `<button class="mod${m.id === curMod ? ' on' : ''}${isLit(m.id) ? ' lit' : ''}" data-m="${m.id}" style="--mh:${HUE[m.id]}"><span class="mi">${m.ico}</span><span class="mn"><em>${i + 1}</em>${m.name}</span><span class="mg">${gradeFull(m.grades)}</span><span class="mst">难度 ${starsHtml(m.id)}${status(stateText(m.id))}</span>${m.id === nx ? '<span class="rec">👈 今天从这里</span>' : ''}</button>`).join('')
     + `<button class="mod exam" id="examTile"><span class="mi">📝</span><span class="mn">期末考试</span><span class="mg">每个模块抽 2 题，共 ${MODS.length * 2} 题</span><span class="mst"><span>${window.EX && !EX.done ? '👉 有一份没考完的卷子，点这里继续' : '先学完再来，也可以随时试试'}</span></span></button>`;
-  $$('#mods .mod[data-m]').forEach(b => b.addEventListener('click', () => { selectModule(b.dataset.m); $('#lesson').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+  $$('#mods .mod[data-m]').forEach(b => b.addEventListener('click', () => { selectModule(b.dataset.m); ($('.dailyGo') || $('#lesson')).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' }); }));
   $('#examTile').addEventListener('click', () => window.startExam && startExam(false));
   renderToday();
 }
@@ -83,10 +85,15 @@ function renderToday() {
   const box = $('#today'); if (!box) return;
   const m = modOf(curMod), all = MODS.every(x => isLit(x.id));
   box.innerHTML = `<div class="t-h">${all ? `🎉 ${NAME}，星星全点亮啦！` : `🌱 ${NAME}，今天<b>一小步</b>：`}</div>
-       <div class="t-opts"><button class="btn primary" data-go="learn">▶ 看看「${SHORT[m.id]}」的小实验</button><button class="btn" data-go="quiz">✏️ 做 5 道「${SHORT[m.id]}」小题</button><button class="btn" data-go="game">🎮 先玩个小游戏</button></div>`;
+       <div class="t-opts"><button class="btn primary" data-go="learn">▶ 看看「${SHORT[m.id]}」的小实验</button>${DAILY[m.id] ? '<button class="btn dailyGo" data-go="daily">✍️ 手把手教我做题</button>' : `<button class="btn" data-go="quiz">✏️ 做 3 道「${SHORT[m.id]}」小题</button>`}<button class="btn" data-go="game">🎮 先玩个小游戏</button></div>`;
   $$('#today [data-go]').forEach(b => b.onclick = () => {
     const g = b.dataset.go;
     if (g === 'game') return setView('game');
+    if (g === 'daily') {
+      const card = $('#dailyBox details');
+      card.open = true;
+      return card.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+    }
     if (g === 'quiz') { setFilter(m.id); return setView('quiz'); }
     selectModule(m.id); const d = $('#labStack details'); if (d) d.open = true; $('#lesson').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
@@ -94,7 +101,6 @@ function renderToday() {
 function selectModule(id) {
   curMod = id; lsSet('mod', id);
   const m = modOf(id);
-  renderMap();
   $('#v-lab').style.setProperty('--mh', HUE[id]);
   buildLesson(m);
   $('#rules').innerHTML = m.rules;
@@ -105,12 +111,12 @@ function selectModule(id) {
   renderMap();   // 实验卡数量校正后再统一刷新，地图和清单保持一致
   if (window.renderVideo) renderVideo(id);
   renderClips(id);
-  renderGuide(id);
+  renderDaily(id);
   paintCards(id);
 }
 /* 给本模块页里的每张卡片分配不同的色相：相邻两张差 53°，一眼能分开 */
 function paintCards(id) {
-  const base = HUE[id] || 210, list = [$('#lesson'), ...$$('#videoBox .videocard'), ...$$('#clipBox .videocard'), ...$$('#guideBox .guidecard'), ...$$('#labStack > .card, #labStack > details'), $('#principle'), $('#v-lab .gotoq')].filter(Boolean);
+  const base = HUE[id] || 210, list = [$('#lesson'), ...$$('#videoBox .videocard'), ...$$('#clipBox .videocard'), ...$$('#labStack > .card, #labStack > details'), $('#principle'), $('#v-lab .gotoq'), $('#dailyBox .daily')].filter(Boolean);
   [...new Set(list.filter(Boolean))].forEach((el, i) => { el.classList.add('pc'); el.style.setProperty('--ch', (base + i * 53) % 360); });
 }
 const NARROW = matchMedia('(max-width:1060px)');
@@ -395,7 +401,7 @@ function drawSet() {
   const pool = scopeQs().filter(q => rec[q.id] !== 'ok');
   const previous = new Set($$('.q').map(el => el.dataset.id));
   const candidates = status => shuffle(pool.filter(q => rec[q.id] === status)).sort((a, b) => Number(previous.has(a.id)) - Number(previous.has(b.id)));
-  const pick = candidates('redo').concat(candidates(undefined)).slice(0, 5);
+  const pick = candidates('redo').concat(candidates(undefined)).slice(0, 3);
   updateProgress();
   if (!pick.length) return showDone();
   const box = $('#qList'); box.innerHTML = '';
@@ -425,7 +431,7 @@ function qShow(i, scroll) {
 $('#qPrev').addEventListener('click', () => qShow(qi - 1, true));
 $('#qNextQ').addEventListener('click', () => { if (qi >= $$('#qList .q').length - 1) drawSet(); else qShow(qi + 1, true); });
 ONE_Q.addEventListener('change', () => qShow(qi));
-/* 一组 5 题都答过后，轻轻提醒可以休息，不催着继续 */
+/* 一组 3 题都答过后，轻轻提醒可以休息，不催着继续 */
 function qRestCheck() {
   const qs = $$('#qList .q'), box = $('#qRest');
   const done = qs.length > 0 && qs.every(q => q.dataset.t === '1');   // 只算这一组里亲手做过的，上次留下的“待重做”不算
@@ -508,7 +514,7 @@ function renderQ(q, no) {
       wrongs++; peeked = true; streak = 0; setStatus('redo');
       FX.wrong(bad);
       openExp(); showLevel(wrongs);
-      fb.textContent = wrongs === 1 ? `✗ ${NAME}，这题偷偷挖了个小坑，没关系！先看看下面的生活联想，再选一次` : `✗ 还差一点点！又给${NAME}多送了一条提示，再想想 💪`;
+      fb.textContent = wrongs === 1 ? `${NAME}，这题偷偷挖了个小坑，没关系！先看看下面的生活联想，再选一次` : `差一步！又给${NAME}多送了一条提示，再想想 💪`;
       fb.className = 'fb bad';
       if (opts.filter(b => !b.disabled).length <= 1) { lock(); revealAns(); fb.textContent = `✗ 错的选项都被${NAME}排除光了，正确答案在下面，对照推导再看一遍就懂了`; }
     }

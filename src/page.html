@@ -540,7 +540,6 @@ html[data-theme="dark"] .vdots .vn.cur{color:#0b1220}
 .vask .vopt.wrong{background:#ffebeb;color:#9f2020;border-color:#e5484d}
 .vask .vnext{grid-column:1/-1;justify-self:center;padding-inline:24px}
 /* ===== 手把手做一题 ===== */
-#guideBox:empty{display:none}
 .guidecard button,.guidecard summary{min-height:44px;max-width:100%;overflow-wrap:anywhere}
 .guidecard .gmain,.guidecard .gstep{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .guidecard .gmain{padding:4px 16px 16px;overflow-wrap:anywhere}
@@ -629,7 +628,7 @@ html[data-theme="dark"] .guidecard .ganswer{background:#123522;color:#b8f2cc;bor
 
 /* 巧克力动画：视频卡 */
 #clipBox:empty{display:none}
-#videoBox:not(:empty)+#clipBox:not(:empty),#clipBox:not(:empty)+#guideBox:not(:empty){margin-top:14px}
+#videoBox:not(:empty)+#clipBox:not(:empty){margin-top:14px}
 .cliptabs{display:flex;gap:10px;margin:2px 0 12px}
 .cliptab{flex:1;min-width:0;white-space:nowrap;min-height:56px;display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 8px;border:2px solid #d9dde6;border-radius:14px;background:#fff;color:#2b2f3a;font:inherit;font-size:17px;cursor:pointer}
 .cliptab.cur{border-color:#8a4b22;background:#fff3e2;color:#6b3410}
@@ -667,6 +666,226 @@ html[data-theme="dark"] .guidecard .ganswer{background:#123522;color:#b8f2cc;bor
   .calc li b{position:static;display:block;margin-bottom:4px}
   .calc-ask{font-size:15px}
 }
+
+/* 手把手教做题 */
+.dailyGo.btn[data-go="daily"]:enabled{min-height:44px;scroll-margin-top:155px}
+.daily.guidecard{margin:14px 0;padding:0;scroll-margin-top:110px;background:var(--mt);border:1px solid var(--mb);border-left:7px solid var(--mc)}
+.daily .lesson-tt small{display:block}
+.daily .gmain{max-width:800px;margin:auto}
+.daily .gchoice.bad::after{content:none}
+.daily .dailyProgress{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.daily .dailyProgress b{color:var(--mc)}
+.daily .dailyProgress strong{font-size:20px;margin-left:auto}
+.daily .dailyPair{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.daily .dailyWork:not([hidden]),.daily .dailyReview:not([hidden]),.daily .dailyQuestion{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:10px}
+.daily .dailyLevels,.daily .gstep,.daily .gboard{scroll-margin-top:110px}
+.daily .dailyLevels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.daily .dailyLevels .btn{padding:6px 2px;font-size:15px}
+.daily .dailyLevels [aria-current]{border:2px solid var(--mc);background:var(--mt)}
+.daily .dailyLevels :disabled{cursor:default;opacity:1;color:var(--muted);background:var(--panel);border-style:dashed}
+.daily .dailyConfirm:not([hidden]){display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px;background:var(--panel);border-radius:12px}
+.daily .dailyPrompt{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.daily .ghint{flex:none;display:grid;justify-items:center;gap:4px;color:var(--text);border:none;background:none;cursor:pointer;padding:0;touch-action:manipulation}
+.daily .ghint span{display:grid;place-items:center;border-radius:50%;width:56px;height:56px;background:#ffdf39;border:2px solid #efa500;box-shadow:0 3px 0 #d99000;font-size:29px}
+.daily .ghint small{font-size:13px;font-weight:700}
+.daily .dailyNudge{font-weight:700;color:var(--text)}
+.daily .dailyBody{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.daily .dailyFill,.daily .dailyHelping{grid-template-columns:minmax(0,1fr) 256px}
+.daily .dailySide:empty,.daily .dailyStory:has(.dailyText[hidden]){display:none}
+.daily .dailySide,.daily .dailyHelp,.daily .dailyTry,.daily .gactions,.daily .dailyOriginal{display:grid;align-content:start;gap:8px;min-width:0}
+.daily .dailyWork,.daily .dailyTry{scroll-margin:110px 0 12px}
+.daily .dailyHelp,.daily .dailyTry{padding:10px;border:1px solid var(--mb);background:var(--mt);border-radius:12px;font-size:15px;line-height:1.65}
+.daily .dailyHelp button{font-size:14px;text-align:left;line-height:1.5;padding:6px 9px}
+.daily .dailyHelp .dailyTeach{font-weight:bold;border-color:var(--mc)}
+.daily .dailyHelp .dailyClose{text-align:center;background:transparent}
+.daily .dailyExample,.daily .dailyCue{border-left:4px solid #e7a91d;padding:6px 9px;background:var(--panel);line-height:1.7}
+.daily .dailyStrip,.daily .dailySkills{display:flex;gap:4px;text-align:center;justify-content:center;font-size:14px}
+.daily .dailyStrip span,.daily .dailySkills span{padding:4px 8px;background:var(--mt);border-radius:6px}
+.daily .dailyStrip span{background:#98ddcb;color:#18322c;flex:2}
+.daily .dailyStrip span+span{background:#fbd68c;flex:3}
+.daily .dailyOriginal .gchoice::before{content:none}
+.daily .gboard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.daily .gboard b{color:#ffe08a;font-size:14px}
+.daily .dailyPath{display:grid;gap:4px;font:600 14px/1.65 "Microsoft YaHei",sans-serif;position:sticky;top:110px}
+.daily .dailyPath span{padding:4px 8px;border-radius:6px}
+.daily .dailyPath [aria-current]{background:#ffe08a;color:#214537}
+.daily .dailyExam{padding:12px 14px;border:1px solid var(--mb);border-radius:12px;line-height:1.8;background:var(--panel)}
+.daily .dailyExam>b,.daily .dailyPrompt b{color:var(--mc)}
+.daily .dailyExam small{display:block;margin-top:8px;color:var(--muted)}
+.daily .dailyEquation{display:grid;grid-template-columns:1.4em minmax(0,1fr);align-items:center;row-gap:8px;padding:8px 0;font-size:17px}
+.daily .dailyEquation+.dailyEquation{border-top:1px dashed var(--line2)}
+.daily .dailyMini{line-height:1.9;padding:10px 0;border-top:1px solid var(--line)}
+.daily .dailyMini .row{margin:6px 0}
+.daily .dailyMini .btn{flex:1;padding:6px}
+.daily .dailyMini .primary:disabled{opacity:1}
+.daily .dailyQuestion>*{order:0}
+.daily .dailyKeys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-self:start}
+.daily .dailyKeys .btn{min-height:48px;touch-action:manipulation;padding:4px;font-size:18px;user-select:none}
+.daily .dailyAdvance,.daily .gcheck{grid-column:1/-1}
+.daily .gin.dailySelected{outline:3px solid #f7ae18;outline-offset:1px}
+.daily .gin.ok{color:var(--green)}
+.daily .gfig{font-size:14px;line-height:1.6;text-align:center}
+.daily .gactions:empty{display:none}
+.daily .gnext{width:100%;margin:0}
+.daily .gfb{margin:0}
+@media(max-width:720px){
+  .daily .dailyFill,.daily .dailyHelping{grid-template-columns:minmax(0,1fr)}
+  .daily .dailyHelping .dailyKeys{display:none}
+  .daily .gboard{gap:6px;padding:8px 6px;font-size:14px}
+  .daily .dailyPath{font-size:12px}
+  .daily .dailyPath span{padding:5px 3px}
+  .daily .gboard ol{padding-left:1.3em}
+  .daily .gboard li{padding:3px 0}
+  .daily .gboard ol:empty::before{margin-left:-1em}
+  .daily .dailyOriginal{padding:6px}
+  .daily .dailyEquation{font-size:16px}
+  .daily .dailyPrompt .row{gap:4px}
+  .daily .dailyLevels .btn{font-size:13px}
+  .daily .dailyProgress{gap:6px}
+  .daily .dailyProgress strong{font-size:17px}
+  .daily .dailyProgress .btn{font-size:14px;padding:5px 8px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .daily .dailyUnlock{animation:dailyOpen .5s ease-out}
+  .daily .dailyWiggle span{animation:dailyShake .4s ease-in-out 2}
+}
+@keyframes dailyOpen{50%{transform:translateY(-4px);box-shadow:0 3px 12px #efaa3666}}
+@keyframes dailyShake{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.daily .dailyBars{display:grid;align-items:center;grid-template-columns:auto 1fr;gap:6px 12px;max-width:370px;margin:6px 0}
+.daily .dailyBars>span{background:rgba(128,128,128,.2);border-radius:4px;overflow:hidden}
+.daily .dailyBars i{display:block;height:16px;background:currentColor}
+.daily .dailyEnd{text-align:center;line-height:1.75}
+.daily .dailyEnd .btn{justify-self:center}
+.daily .dailyFamily{font-size:14px;color:var(--muted)}
+.daily .dailyFamily summary{display:flex;align-items:center}
+.daily .dailyStat{display:flex;justify-content:space-between;gap:6px;padding:6px 0;border-top:1px solid var(--line)}
+.daily .dailyStat b{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){
+  .daily *,.daily .gboard li.new,.daily .btn{animation:none;transition:none}
+}
+/*SKIN*/
+/* 手把手教做题：手帐风，只作用于这张卡片 */
+#v-lab .daily{--ink:#4a3a5c;--soft:#806f95;--berry:#a83a6c;--grape:#7a5cc9;--grape2:#6245ad;--line3:#e4d8f6;--paper:#fffdfa;--sheet:#fff;--key:#fbf8ff;--rose:#ffe4ed;--lilac:#efe8ff;--mc:var(--berry)}
+#v-lab .daily.guidecard{color:var(--ink);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23ffb3cb'%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(0 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(72 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(144 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(216 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(288 20 20)'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='5' fill='%23ffe07a'/%3E%3C/svg%3E") right 150px top 14px/30px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23c9b6f7'%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(0 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(72 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(144 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(216 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(288 20 20)'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='5' fill='%23fff3b8'/%3E%3C/svg%3E") right 190px top 40px/20px no-repeat,radial-gradient(rgba(255,255,255,.5) 2.2px,transparent 2.6px) 0 0/22px 22px,linear-gradient(120deg,#ffdfe9,#eadfff);border:0;border-radius:26px;margin:14px 0;box-shadow:0 8px 24px rgba(160,110,190,.18)}
+#v-lab .daily>summary{padding:18px 22px}
+#v-lab .daily>summary .lesson-tt b{color:var(--berry);font-size:22px}
+#v-lab .daily>summary small{color:var(--ink);font-size:14.5px}
+#v-lab .daily>summary::after,#v-lab .daily[open]>summary::after{background:rgba(255,255,255,.75);color:var(--berry);border:0;padding:5px 14px}
+#v-lab .daily:not([open])>summary::after{content:"开始做 ♡";background:var(--grape);color:#fff;font-size:16px;padding:10px 22px;box-shadow:0 4px 12px rgba(122,92,201,.35)}
+.daily .gmain{max-width:860px}
+.daily .dailyLevels{gap:10px}
+.daily .dailyLevels .btn{min-height:46px;border-radius:999px;border:0;background:rgba(255,255,255,.8);color:var(--berry);font-weight:700}
+.daily .dailyLevels .btn:disabled{background:rgba(255,255,255,.42);color:var(--soft);border:0}
+.daily .dailyLevels [aria-current]{background:var(--grape);border:0;color:#fff;box-shadow:0 4px 12px rgba(122,92,201,.3)}
+.daily .dailyProgress b{color:var(--ink)}
+.daily .dailyProgress strong{color:var(--grape2);font-size:26px}
+.daily .dailyProgress .btn{border-radius:999px;border:0;background:rgba(255,255,255,.85);color:var(--grape2);font-weight:600}
+/* 便签纸：横线、和纸胶带 */
+.daily .gboard{position:relative;margin-top:8px;background:linear-gradient(var(--paper),var(--paper)) 0 0/100% 42px no-repeat,repeating-linear-gradient(transparent 0 35px,var(--line3) 35px 36px) 0 40px,var(--paper);color:var(--ink);border:0;border-radius:6px 6px 18px 18px;box-shadow:0 3px 10px rgba(140,100,170,.14);padding:12px 18px 14px;font-size:18px;line-height:36px}
+.daily .gboard::before{content:"";position:absolute;top:-9px;left:50%;width:108px;height:20px;transform:translateX(-50%) rotate(-1.5deg);background:repeating-linear-gradient(45deg,#ffc3d6 0 7px,#ffd9e5 7px 14px);opacity:.92}
+.daily .gboard>b{color:var(--berry);font-size:15px;line-height:28px}
+.daily .gboard>b::before{content:"✿ "}
+.daily .gboard ol:empty::before{color:var(--soft);font-size:16px}
+.daily .gboard li{padding:0 6px}
+.daily .gboard li::marker{color:var(--grape)}
+.daily .gboard li.new{background:#fff0a8;border-radius:8px}
+.daily .gstory,.daily .gstep{background:var(--sheet);border:0;border-radius:22px;box-shadow:0 3px 12px rgba(140,100,170,.14);padding:18px}
+.daily .gstory{padding:12px 18px 14px}
+.daily .gstory::before{content:"♡ 题目";color:var(--berry)}
+.daily .gstory .gfig{border-radius:14px}
+/* 小猫老师问问题 */
+.daily .dailyPrompt>div:first-child{flex:1;min-width:0;min-height:84px;padding-left:96px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Cg stroke=%22%237a5a86%22 stroke-width=%223%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M22 52 24 18Q26 13 31 17L50 32ZM98 52 96 18Q94 13 89 17L70 32Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M28 40 29 25 41 34ZM92 40 91 25 79 34Z%22 fill=%22%23ffc4d6%22 stroke=%22none%22/%3E%3Cpath d=%22M60 28C88 28 104 45 104 68S86 104 60 104 16 91 16 68 32 28 60 28Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M52 29Q60 27 68 29L65 42Q60 46 55 42Z%22 fill=%22%23ffe0b8%22 stroke=%22none%22/%3E%3Cpath d=%22M8 72 22 74M9 84 22 82M112 72 98 74M111 84 98 82%22 fill=%22none%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M54 79Q57 84 60 79Q63 84 66 79%22 fill=%22none%22 stroke-width=%222.6%22/%3E%3C/g%3E%3Cellipse cx=%2242%22 cy=%2267%22 rx=%226%22 ry=%227.5%22 fill=%22%234a3656%22/%3E%3Cellipse cx=%2278%22 cy=%2267%22 rx=%226%22 ry=%227.5%22 fill=%22%234a3656%22/%3E%3Ccircle cx=%2244.500%22 cy=%2264%22 r=%222.400%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2280.500%22 cy=%2264%22 r=%222.400%22 fill=%22%23fff%22/%3E%3Cpath d=%22M57 74h6l-3 3.500z%22 fill=%22%23f08cab%22/%3E%3Cellipse cx=%2231%22 cy=%2280%22 rx=%227%22 ry=%224.500%22 fill=%22%23ffc4d6%22/%3E%3Cellipse cx=%2289%22 cy=%2280%22 rx=%227%22 ry=%224.500%22 fill=%22%23ffc4d6%22/%3E%3Cg fill=%22%23ff8fb3%22 stroke=%22%23c9527e%22 stroke-width=%222.600%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M84 27Q70 12 67 21T80 32ZM86 27Q102 14 104 24T89 33Z%22/%3E%3Ccircle cx=%2285%22 cy=%2229%22 r=%225.500%22/%3E%3C/g%3E%3C/svg%3E") 0 0/84px no-repeat}
+.daily .gsay{position:relative;font-size:18px;background:var(--rose);border-radius:18px;padding:7px 16px;margin-top:6px;width:fit-content;max-width:100%}
+.daily .gsay::before{content:"";position:absolute;left:-9px;top:14px;border:6px solid transparent;border-right:10px solid var(--rose);border-left:0}
+.daily .gstep>.row:first-child b,.daily .dailyPrompt .row b{color:var(--soft);font-size:14px}
+.daily .gdots i{border-color:#cdbcec}.daily .gdots .cur{border-color:var(--grape);background:var(--lilac)}.daily .gdots .ok{background:#f58fb2;border-color:#f58fb2}
+.daily .gtpl{font-size:22px}
+.daily .gin{height:52px;font-size:23px;border-radius:15px;border:2px solid #c9b6f0;background:var(--key);color:var(--grape2)}
+.daily .fr .gin{height:48px}
+.daily .gin.dailySelected{outline:3px solid #ff9dbd;outline-offset:1px}
+.daily .gin.bad{border-color:#f0a878;background:#fff3e8}
+.daily .gin.ok{border-color:#7cc9a0;background:#eaf8ef;color:#1f7a4c}
+.daily .dailyKeys{gap:9px}
+.daily .dailyKeys .btn{min-height:52px;font-size:21px;font-weight:600;border-radius:17px;border:0;background:var(--lilac);color:var(--grape2)}
+.daily .dailyKeys .btn:hover{background:#e3d7ff}
+.daily .dailyKeys .btn:active{transform:scale(.95)}
+.daily .dailyKeys [data-key="清空"],.daily .dailyKeys [data-key="⌫"]{background:var(--rose);color:var(--berry);font-size:17px}
+.daily .dailyKeys .dailyAdvance{background:transparent;box-shadow:inset 0 0 0 2px var(--line3);font-size:17px}
+.daily .dailyKeys .btn.primary,.daily .gnext.btn,.daily .dailyEnd .btn{min-height:54px;font-size:18px;font-weight:700;border:0;border-radius:999px;color:#fff;background:linear-gradient(90deg,#c94683,#7a5cc9);box-shadow:0 5px 14px rgba(150,80,170,.3)}
+.daily .dailyEnd .btn{padding:8px 28px}
+.daily .ghint span{background:radial-gradient(circle at 35% 30%,#fff7c9,#ffe27a);border:0;box-shadow:0 0 0 5px rgba(255,226,122,.35)}
+.daily .ghint{color:var(--ink);gap:8px;padding-top:4px}
+.daily .gchoice{border-radius:18px;border:2px solid var(--line3);background:var(--key);color:var(--ink);font-size:17px;padding:12px 14px}
+.daily .gchoice::before{background:var(--lilac);color:var(--grape2)}
+.daily .gchoice:hover:enabled{border-color:var(--grape);background:var(--lilac)}
+.daily .gchoice.ok{border-color:#7cc9a0;background:#eaf8ef}
+.daily .gchoice.bad{border-color:#f3c6a5;background:#fff5ec;color:#7d6350}
+.daily .gfb,.daily .ghints li,.daily .ganswer{border:0;border-radius:16px;padding:9px 16px}
+.daily .gfb{background:#fff0e4;color:#80401c}.daily .gfb.good{background:#e6f7ed;color:#1b5e3c}.daily .gfb.reveal{background:var(--lilac);color:#43327a}
+.daily .ghints li,.daily .ghints li:last-child{background:#fff6cf;color:#5f4a00}
+.daily .grecap li::before{content:"✿ ";color:#f58fb2}
+.daily .dailyEnd>strong{color:var(--berry);font-size:22px}
+.daily .dailyEnd::before{content:"";width:104px;height:104px;justify-self:center;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Cg stroke=%22%237a5a86%22 stroke-width=%223%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M22 52 24 18Q26 13 31 17L50 32ZM98 52 96 18Q94 13 89 17L70 32Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M28 40 29 25 41 34ZM92 40 91 25 79 34Z%22 fill=%22%23ffc4d6%22 stroke=%22none%22/%3E%3Cpath d=%22M60 28C88 28 104 45 104 68S86 104 60 104 16 91 16 68 32 28 60 28Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M52 29Q60 27 68 29L65 42Q60 46 55 42Z%22 fill=%22%23ffe0b8%22 stroke=%22none%22/%3E%3Cpath d=%22M8 72 22 74M9 84 22 82M112 72 98 74M111 84 98 82%22 fill=%22none%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M54 79Q57 84 60 79Q63 84 66 79%22 fill=%22none%22 stroke-width=%222.6%22/%3E%3C/g%3E%3Cellipse cx=%2242%22 cy=%2267%22 rx=%226%22 ry=%227.5%22 fill=%22%234a3656%22/%3E%3Cellipse cx=%2278%22 cy=%2267%22 rx=%226%22 ry=%227.5%22 fill=%22%234a3656%22/%3E%3Ccircle cx=%2244.500%22 cy=%2264%22 r=%222.400%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2280.500%22 cy=%2264%22 r=%222.400%22 fill=%22%23fff%22/%3E%3Cpath d=%22M57 74h6l-3 3.500z%22 fill=%22%23f08cab%22/%3E%3Cellipse cx=%2231%22 cy=%2280%22 rx=%227%22 ry=%224.500%22 fill=%22%23ffc4d6%22/%3E%3Cellipse cx=%2289%22 cy=%2280%22 rx=%227%22 ry=%224.500%22 fill=%22%23ffc4d6%22/%3E%3Cg fill=%22%23ff8fb3%22 stroke=%22%23c9527e%22 stroke-width=%222.600%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M84 27Q70 12 67 21T80 32ZM86 27Q102 14 104 24T89 33Z%22/%3E%3Ccircle cx=%2285%22 cy=%2229%22 r=%225.500%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.daily .dailyFamily,.daily .dailyFamily summary{color:var(--ink)}
+.daily .dailyFamily{background:rgba(255,255,255,.6);border-radius:18px;padding:4px 16px 8px}
+#v-lab .daily .dailyFamily>summary::after{color:var(--grape2);background:transparent;border:0}
+.daily .dailyStat{border-top-color:var(--line3)}
+/* 四步条、求助面板、考试这样写 */
+.daily .gboard{grid-template-columns:minmax(0,1fr);gap:4px;background:linear-gradient(var(--paper),var(--paper)) 0 0/100% 92px no-repeat,repeating-linear-gradient(transparent 0 35px,var(--line3) 35px 36px) 0 56px,var(--paper)}
+.daily .gboard>div>b{color:var(--berry);font:700 15px/28px "PingFang SC","Microsoft YaHei",sans-serif}
+.daily .gboard li b{color:inherit;font-size:inherit}
+.daily .gboard>div>b::before{content:"✿ "}
+.daily .dailyPath{position:static;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:4px 0 2px;line-height:1.5;text-align:center;color:var(--soft)}
+.daily .dailyPath span{padding:6px 4px;border-radius:999px}
+.daily .dailyPath [aria-current]{background:var(--lilac);color:var(--grape2)}
+.daily .dailyPrompt .row small{color:var(--soft)}
+.daily .dailyCue{border:0;border-radius:14px;background:#fff6cf;color:#5f4a00;padding:6px 14px;margin-top:6px}
+.daily .dailyHelp,.daily .dailyTry{border:0;border-radius:18px;background:var(--rose);padding:14px;color:var(--ink)}
+.daily .dailyHelp>b,.daily .dailyTry>b{color:var(--berry);font-size:16px}
+.daily .dailyHelp .btn,.daily .dailyTry .btn,.daily .dailyMini .btn{min-height:46px;border:0;border-radius:14px;background:var(--sheet);color:var(--ink);font-size:15px;padding:8px 14px}
+.daily .dailyHelp .btn:hover,.daily .dailyTry .btn:hover,.daily .dailyMini .btn:enabled:hover{background:var(--lilac)}
+.daily .dailyTry .row .btn{flex:1;font-weight:700;font-size:16px}
+.daily .dailyHelp .dailyTeach{background:var(--lilac);color:var(--grape2);border:0}
+.daily .dailyHelp .btn.primary{background:var(--grape);color:#fff;text-align:center}
+.daily .dailyHelp .dailyClose,.daily .dailyTry .dailyPass{background:transparent;color:var(--soft);font-size:14px;min-height:46px}
+.daily .dailyExample{border:0;border-radius:14px;background:var(--sheet);padding:8px 14px}
+.daily .dailyOriginal .gchoice{line-height:1.9}
+.daily .dailyExam{border:0;border-radius:18px;background:var(--paper);box-shadow:inset 0 0 0 2px var(--line3);padding:14px 18px}
+.daily .dailyExam>b{color:var(--berry);font-size:16px}
+.daily .dailyExam small{color:#b0452a;font-size:14px}
+html[data-theme="dark"] .daily .dailyExam small{color:#ffb79c}
+html[data-theme="dark"] .daily .dailyCue{background:#4b3f18;color:#ffecab}
+.daily .dailyMini{border-top-color:var(--line3)}
+.daily .dailyMini .btn{background:var(--lilac)}
+.daily .ganswer{text-align:left}
+.daily .gstep .btn:not(.gchoice){border-color:var(--line3)}
+html[data-theme="dark"] #v-lab .daily{--ink:#f0e8fb;--soft:#b9a9d3;--berry:#ffa9c8;--grape:#8a6be0;--grape2:#d3c2ff;--line3:#4b3d6b;--paper:#2c2342;--sheet:#2a213f;--key:#352a50;--rose:#4d2c47;--lilac:#3f3263}
+html[data-theme="dark"] #v-lab .daily.guidecard{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23ffb3cb'%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(0 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(72 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(144 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(216 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(288 20 20)'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='5' fill='%23ffe07a'/%3E%3C/svg%3E") right 150px top 14px/30px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23c9b6f7'%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(0 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(72 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(144 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(216 20 20)'/%3E%3Ccircle cx='20' cy='11' r='7.500' transform='rotate(288 20 20)'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='5' fill='%23fff3b8'/%3E%3C/svg%3E") right 190px top 40px/20px no-repeat,radial-gradient(rgba(255,255,255,.05) 2.2px,transparent 2.6px) 0 0/22px 22px,linear-gradient(120deg,#46283f,#33285a)}
+html[data-theme="dark"] .daily .dailyLevels .btn:not([aria-current]),html[data-theme="dark"] .daily .dailyProgress .btn,html[data-theme="dark"] #v-lab .daily[open]>summary::after,html[data-theme="dark"] .daily .dailyFamily{background:rgba(255,255,255,.09)}
+html[data-theme="dark"] .daily .gboard li.new{background:#5a4a20}
+html[data-theme="dark"] .daily .dailyKeys .btn:not(.primary):hover{background:#51417d}
+html[data-theme="dark"] .daily .gin.ok,html[data-theme="dark"] .daily .gchoice.ok,html[data-theme="dark"] .daily .gfb.good{background:#1d4432;color:#b9f0cf}
+html[data-theme="dark"] .daily .gin.bad,html[data-theme="dark"] .daily .gchoice.bad,html[data-theme="dark"] .daily .gfb:not(.good):not(.reveal){background:#4a3020;color:#ffd6b8}
+html[data-theme="dark"] .daily .gfb.reveal{color:#e6dcff}
+html[data-theme="dark"] .daily .ghints li,html[data-theme="dark"] .daily .ghints li:last-child{background:#4b3f18;color:#ffecab}
+@media(max-width:640px){
+  #v-lab .daily.guidecard,html[data-theme="dark"] #v-lab .daily.guidecard{border-radius:22px;background-size:24px,0 0,22px 22px,auto;background-position:right 100px top 14px,0 0,0 0,0 0}
+  #v-lab .daily>summary{padding:14px;flex-wrap:wrap}
+  #v-lab .daily>summary .lesson-tt b{font-size:19px}
+  #v-lab .daily>summary small{font-size:13.5px;max-width:230px}
+  #v-lab .daily:not([open])>summary .lesson-tt{flex-basis:100%}
+  #v-lab .daily:not([open])>summary::after{margin:0;width:100%;text-align:center}
+  .daily .dailyLevels{gap:6px}
+  .daily .gstep{padding:14px 12px}.daily .gstory{padding:10px 14px 12px}
+  .daily .dailyProgress strong{font-size:21px}
+  .daily .dailyPrompt>div:first-child{min-height:62px;padding-left:66px;background-size:58px}
+  .daily .gsay{font-size:16.5px;line-height:1.65;padding:7px 12px}
+  .daily .gboard{padding:12px 12px 12px;font-size:17px}
+  .daily .gboard ol{padding-left:1.6em}
+  .daily .dailyPath{font-size:12px;gap:2px}.daily .dailyPath span{border-radius:12px;padding:5px 2px}
+}
+.nobr{white-space:nowrap}
+/*SKIN-END*/
 /* ====== 手机端精简：少一点装饰、一次只看一件事 ====== */
 .qpager{position:sticky;bottom:0;display:flex;align-items:center;gap:8px;padding:8px 10px;margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 -4px 14px rgba(0,0,0,.08);z-index:6}
 .qpager[hidden]{display:none}
@@ -759,6 +978,7 @@ body.qone #qList .q:not(.qcur){display:none}
 <section class="view" id="v-lab">
   <div class="card map" id="map"><div class="mods" id="mods"></div></div>
   <div class="card today" id="today"></div>
+  <div id="dailyBox"></div>
   <details class="card lesson" id="lesson">
     <summary class="lesson-h">
       <span class="lesson-ico">📖</span>
@@ -768,7 +988,6 @@ body.qone #qList .q:not(.qcur){display:none}
   </details>
   <div id="videoBox"></div>
   <div id="clipBox"></div>
-  <div id="guideBox"></div>
   <p class="foldhint">👇 点卡片标题就展开，用完再点收起</p>
   <div class="lab">
     <div class="stack" id="labStack"></div>
@@ -792,7 +1011,7 @@ body.qone #qList .q:not(.qcur){display:none}
     <div class="qfilter" id="qFilter" role="group" aria-label="选择模块"></div>
     <div class="qprog">
       <div class="big">✅ 本模块已做对 <em id="qOk">0</em> 题<small id="qScope"></small><span id="qAll" hidden></span></div>
-      <p class="gentle">一组只有 5 题，做不完也没关系，随时可以休息 🍵</p>
+      <p class="gentle">一组最多 3 题，做不完也没关系，随时可以休息 🍵</p>
       <div class="bar"><i id="qBar"></i></div>
       <div class="stats">
         <span><i class="dotc" style="background:var(--green)"></i>已做对 <b id="sOk">0</b></span>
@@ -807,7 +1026,7 @@ body.qone #qList .q:not(.qcur){display:none}
     </div>
     <details class="rules note" open>
       <summary>规则说明</summary>
-      <p>每组最多 5 道，没做过和做错的题优先出现，做对的题不再出现。答错了会一条一条给提示，答案由你自己决定什么时候看；用过提示或看过答案的题，下次还会再考你。</p>
+      <p>每组最多 3 道，没做过和做错的题优先出现，做对的题不再出现。答错了会一条一条给提示，答案由你自己决定什么时候看；用过提示或看过答案的题，下次还会再考你。</p>
     </details>
     <p id="storageNote" role="status"></p>
   </div>
