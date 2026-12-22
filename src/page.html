@@ -78,16 +78,9 @@ details:not([open])>.card-h{margin-bottom:-7px}
 .mod .mg{font-size:12px;color:var(--muted);line-height:1.4}
 .mod .mb{height:6px;border-radius:3px;background:rgb(var(--k38));overflow:hidden;margin-top:4px}
 .mod .mb i{display:block;height:100%;background:linear-gradient(90deg,rgb(var(--k39)),rgb(var(--k8)));border-radius:3px}
-.modhead{margin-bottom:18px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
-.modhead .mh-t{display:flex;align-items:center;gap:12px;flex:1;min-width:260px}
-.modhead .mh-t span{font-size:32px}
-.modhead h2{margin:0;font-size:20px}
-.modhead .units{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.modhead .units i{font-style:normal;font-size:12px;padding:2px 9px;border-radius:999px;background:rgb(var(--k40));color:rgb(var(--k41))}
 
-.modnav{display:flex;gap:8px}
 /* ---------- 课程讲解 ---------- */
-.lesson{margin-bottom:18px;padding:0}
+.lesson{margin:14px 0 18px;padding:0;scroll-margin-top:110px}
 .lesson[open] .lesson-h{border-bottom:1px solid var(--line)}
 .lesson-body{padding:10px 18px 18px}
 .lesson-nav{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
@@ -264,9 +257,8 @@ html[data-theme="dark"] #v-lab,html[data-theme="dark"] .mod{--mc:hsl(var(--mh) 7
 #v-lab .pc{--mc:hsl(var(--ch) 62% 36%);--mt:hsl(var(--ch) 78% 95%);--mb:hsl(var(--ch) 52% 76%)}
 html[data-theme="dark"] #v-lab .pc{--mc:hsl(var(--ch) 72% 72%);--mt:hsl(var(--ch) 34% 17%);--mb:hsl(var(--ch) 36% 36%)}
 #v-lab .videocard.pc{background:var(--mt)}
-#v-lab .modhead,#v-lab .lesson,#v-lab .labcard,#v-lab #principle,#v-lab .gotoq{background:var(--mt);border:1px solid var(--mb);border-left:7px solid var(--mc)}
-#v-lab .modhead h2,#v-lab .labcard h3,#v-lab .lesson-tt b,#v-lab #principle h3{color:var(--mc)}
-#v-lab .modhead .units i{background:var(--mb);color:var(--mc);font-weight:700}
+#v-lab .lesson,#v-lab .labcard,#v-lab #principle,#v-lab .gotoq{background:var(--mt);border:1px solid var(--mb);border-left:7px solid var(--mc)}
+#v-lab .labcard h3,#v-lab .lesson-tt b,#v-lab #principle h3{color:var(--mc)}
 #v-lab .sec{background:var(--panel);border-color:var(--mb)}
 #v-lab .sec>summary .no{background:var(--mb);color:var(--mc)}
 #v-lab .lesson[open] .lesson-h{border-bottom-color:var(--mb)}
@@ -438,7 +430,6 @@ footer a{display:inline-flex;align-items:center;color:var(--muted)}
   .mods{grid-template-columns:1fr 1fr;gap:8px;padding:10px}
   .mod{grid-template-columns:1fr;padding:8px 10px;gap:2px}
   .mod .mi{grid-row:auto;width:auto;height:auto;background:none;font-size:20px;justify-content:start}
-  .modhead h2{font-size:16px}
   .lab{gap:12px}
   .qtop .row{width:100%}
   .qtop .row button{flex:auto;padding-inline:6px}
@@ -486,10 +477,6 @@ footer a{display:inline-flex;align-items:center;color:var(--muted)}
 html[data-theme="dark"] .mod.exam{background:linear-gradient(135deg,#4a3a10,#3a2c0a);color:#ffe9b0}
 .mod.exam .mn{color:var(--mc)}
 html[data-theme="dark"] .mod.exam .mn,html[data-theme="dark"] .mod.exam .mg,html[data-theme="dark"] .mod.exam .mst{color:#ffe9b0}
-.mhcheck{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted)}
-.mhcheck .ck.ok{color:var(--green);font-weight:700}
-.mhcheck .star{letter-spacing:1px;color:var(--muted)}
-.mhcheck .star.lit{color:#e8a400}
 /* ===== 动画短片 ===== */
 .videocard{padding:0;overflow:hidden;border-left:6px solid var(--mc,var(--cyan))}
 .videocard>summary{padding:14px 18px}
@@ -698,14 +685,6 @@ body.qone #qList .q:not(.qcur){display:none}
   .lesson-tt b{font-size:14.5px}
   .lesson-tt small,.map-h .lesson-tt small{display:none}
   .map-h .pill.strong{font-size:12px;padding:2px 8px}
-  .modhead{padding:10px 12px;gap:6px 10px;margin-bottom:0}
-  .modhead .mh-t{min-width:0;flex-basis:100%;gap:8px}
-  .modhead .mh-t>div{min-width:0}
-  .modhead .mh-t span{font-size:24px}
-  .modhead .units{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-  .modhead .units i{white-space:nowrap;font-size:11.5px}
-  .modnav{width:auto}
-  .modnav .btn{padding:5px 10px;font-size:13px;min-height:32px}
   .foldhint{border:none;background:none;padding:0 4px;margin:0;font-size:12.5px;color:var(--muted)}
   .labcard,.sidebox,#principle{padding:9px 12px}
   .foldcard>summary h3,#principle>summary h3{font-size:14.5px}
@@ -740,7 +719,6 @@ body.qone #qList .q:not(.qcur){display:none}
   .today .t-opts{gap:6px}
   .today .t-opts .btn{min-height:34px;font-size:13px;padding:4px 10px}
   .today .t-star{display:none}
-  .modhead{margin-bottom:10px}
   .qtop .stats{display:none}
   .qtop .bar{height:7px}
   .ghead{padding:10px 12px}.ghead h2{font-size:17px;margin:0}.ghead p{font-size:13px;margin:4px 0 0}
@@ -781,7 +759,6 @@ body.qone #qList .q:not(.qcur){display:none}
 <section class="view" id="v-lab">
   <div class="card map" id="map"><div class="mods" id="mods"></div></div>
   <div class="card today" id="today"></div>
-  <div class="card modhead" id="modHead"></div>
   <details class="card lesson" id="lesson">
     <summary class="lesson-h">
       <span class="lesson-ico">📖</span>

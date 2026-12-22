@@ -72,45 +72,30 @@ function renderMap() {
   const nx = nextMod().id;
   $('#mods').innerHTML = MODS.map((m, i) => `<button class="mod${m.id === curMod ? ' on' : ''}${isLit(m.id) ? ' lit' : ''}" data-m="${m.id}" style="--mh:${HUE[m.id]}"><span class="mi">${m.ico}</span><span class="mn"><em>${i + 1}</em>${m.name}</span><span class="mg">${gradeFull(m.grades)}</span><span class="mst">难度 ${starsHtml(m.id)}<span>${stateText(m.id)}</span></span>${m.id === nx ? '<span class="rec">👈 今天从这里</span>' : ''}</button>`).join('')
     + `<button class="mod exam" id="examTile"><span class="mi">📝</span><span class="mn">期末考试</span><span class="mg">每个模块抽 2 题，共 ${MODS.length * 2} 题</span><span class="mst"><span>${window.EX && !EX.done ? '👉 有一份没考完的卷子，点这里继续' : '先学完再来，也可以随时试试'}</span></span></button>`;
-  $$('#mods .mod[data-m]').forEach(b => b.addEventListener('click', () => { selectModule(b.dataset.m); $('#modHead').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+  $$('#mods .mod[data-m]').forEach(b => b.addEventListener('click', () => { selectModule(b.dataset.m); $('#lesson').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
   $('#examTile').addEventListener('click', () => window.startExam && startExam(false));
-  renderToday(); renderCheck();
+  renderToday();
 }
 /* 下一个还没点亮的模块；都亮了就回到第一个 */
 const nextMod = () => MODS.find(m => !isLit(m.id)) || MODS[0];
-/* 当前模块的“点亮小清单”：看完讲解 + 玩过实验 + 做对题目 */
-function renderCheck() {
-  const box = $('#mhCheck'); if (!box) return;
-  const id = curMod, m = modOf(id), L = LK(id), s = modStat(id);
-  const item = (done, t, a, b) => `<span class="ck${done ? ' ok' : ''}">${done ? '✅' : '⬜'} ${t} ${a}/${b}</span>`;
-  box.innerHTML = item(L.s.length >= m.lesson.length, '看完讲解', Math.min(L.s.length, m.lesson.length), m.lesson.length) + item(L.n > 0 && L.l.length >= L.n, '玩过实验', L.l.length, L.n || '?') + item(s.ok === s.all, '做对题目', s.ok, s.all)
-    + `<span>难度 ${starsHtml(id)} ${isLit(id) ? '🎉 已点亮！' : '三项都完成就点亮'}</span>`;
-}
-/* 首页的“今天只学一小步”：一次只给三个轻松的选择 */
+/* “今天一小步”：三个轻松的选择，跟着当前选中的知识点变 */
 function renderToday() {
   const box = $('#today'); if (!box) return;
-  const ok = litStars(), all = MODS.every(m => isLit(m.id)), m = nextMod();
-  box.innerHTML = all
-    ? `<div class="t-h">🎉 ${NAME}，星星全点亮啦！</div><div class="t-opts"><button class="btn" data-go="game">🎮 玩个小游戏</button></div>`
-    : `<div class="t-h">🌱 ${NAME}，今天<b>一小步</b>：</div>
+  const m = modOf(curMod), all = MODS.every(x => isLit(x.id));
+  box.innerHTML = `<div class="t-h">${all ? `🎉 ${NAME}，星星全点亮啦！` : `🌱 ${NAME}，今天<b>一小步</b>：`}</div>
        <div class="t-opts"><button class="btn primary" data-go="learn">▶ 看看「${SHORT[m.id]}」的小实验</button><button class="btn" data-go="quiz">✏️ 做 5 道「${SHORT[m.id]}」小题</button><button class="btn" data-go="game">🎮 先玩个小游戏</button></div>`;
   $$('#today [data-go]').forEach(b => b.onclick = () => {
     const g = b.dataset.go;
     if (g === 'game') return setView('game');
     if (g === 'quiz') { setFilter(m.id); return setView('quiz'); }
-    selectModule(m.id); const d = $('#labStack details'); if (d) d.open = true; $('#modHead').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    selectModule(m.id); const d = $('#labStack details'); if (d) d.open = true; $('#lesson').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 }
 function selectModule(id) {
   curMod = id; lsSet('mod', id);
-  const m = modOf(id), idx = MODS.indexOf(m);
+  const m = modOf(id);
   renderMap();
-  $('#modHead').innerHTML = `<div class="mh-t"><span>${m.ico}</span><div><h2>模块 ${idx + 1}　${m.name}</h2><div class="units">${m.units.map(u => `<i>${gradeFull(u)}</i>`).join('')}</div></div></div>
-    <div class="modnav"><button class="btn" id="bPrev" ${idx === 0 ? 'disabled' : ''}>← 上一模块</button><button class="btn" id="bNext" ${idx === MODS.length - 1 ? 'disabled' : ''}>下一模块 →</button></div>
-    <div class="mhcheck" id="mhCheck"></div>`;
   $('#v-lab').style.setProperty('--mh', HUE[id]);
-  $('#bPrev').onclick = () => selectModule(MODS[idx - 1].id);
-  $('#bNext').onclick = () => selectModule(MODS[idx + 1].id);
   buildLesson(m);
   $('#rules').innerHTML = m.rules;
   labActs = m.lab.build($('#labStack'), $('#labSide')) || {};
@@ -125,7 +110,7 @@ function selectModule(id) {
 }
 /* 给本模块页里的每张卡片分配不同的色相：相邻两张差 53°，一眼能分开 */
 function paintCards(id) {
-  const base = HUE[id] || 210, list = [$('#modHead'), $('#lesson'), ...$$('#videoBox .videocard'), ...$$('#clipBox .videocard'), ...$$('#guideBox .guidecard'), ...$$('#labStack > .card, #labStack > details'), $('#principle'), $('#v-lab .gotoq')].filter(Boolean);
+  const base = HUE[id] || 210, list = [$('#lesson'), ...$$('#videoBox .videocard'), ...$$('#clipBox .videocard'), ...$$('#guideBox .guidecard'), ...$$('#labStack > .card, #labStack > details'), $('#principle'), $('#v-lab .gotoq')].filter(Boolean);
   [...new Set(list.filter(Boolean))].forEach((el, i) => { el.classList.add('pc'); el.style.setProperty('--ch', (base + i * 53) % 360); });
 }
 const NARROW = matchMedia('(max-width:1060px)');
