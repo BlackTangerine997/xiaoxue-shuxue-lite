@@ -56,6 +56,7 @@ const stateText = id => { const L = LK(id), s = modStat(id); return isLit(id) ? 
 let currentView = 'lab';
 function setView(v) {
   currentView = v;
+  if (v !== 'lab') $('#clipBox video')?.pause();
   $$('.tab').forEach(x => x.classList.toggle('on', x.dataset.view === v));
   $('#v-lab').hidden = v !== 'lab'; $('#v-quiz').hidden = v !== 'quiz'; $('#v-game').hidden = v !== 'game'; $('#v-exam').hidden = v !== 'exam';
   if (window.GAME_UI) { if (v === 'game') GAME_UI.list(); else GAME_UI.stop(); }  // 离开游戏页时停掉计时器
@@ -106,8 +107,7 @@ function selectModule(id) {
   renderMap();
   $('#modHead').innerHTML = `<div class="mh-t"><span>${m.ico}</span><div><h2>模块 ${idx + 1}　${m.name}</h2><div class="units">${m.units.map(u => `<i>${gradeFull(u)}</i>`).join('')}</div></div></div>
     <div class="modnav"><button class="btn" id="bPrev" ${idx === 0 ? 'disabled' : ''}>← 上一模块</button><button class="btn" id="bNext" ${idx === MODS.length - 1 ? 'disabled' : ''}>下一模块 →</button></div>
-    <div class="mhcheck" id="mhCheck"></div>
-    <details class="why"><summary>${(m.why.match(/^<b>(.*?)<\/b>/) || [0, '和初一的关系：'])[1].replace(/[：:]$/, '')}</summary><div>${m.why.replace(/^<b>.*?<\/b>/, '')}</div></details>`;
+    <div class="mhcheck" id="mhCheck"></div>`;
   $('#v-lab').style.setProperty('--mh', HUE[id]);
   $('#bPrev').onclick = () => selectModule(MODS[idx - 1].id);
   $('#bNext').onclick = () => selectModule(MODS[idx + 1].id);
@@ -119,12 +119,13 @@ function selectModule(id) {
   $('#bGoQ').textContent = `去做「${SHORT[id]}」闯关题 →`;
   renderMap();   // 实验卡数量校正后再统一刷新，地图和清单保持一致
   if (window.renderVideo) renderVideo(id);
+  renderClips(id);
   renderGuide(id);
   paintCards(id);
 }
 /* 给本模块页里的每张卡片分配不同的色相：相邻两张差 53°，一眼能分开 */
 function paintCards(id) {
-  const base = HUE[id] || 210, list = [$('#modHead'), $('#lesson'), ...$$('#videoBox .videocard'), ...$$('#guideBox .guidecard'), ...$$('#labStack > .card, #labStack > details'), $('#principle'), $('#v-lab .gotoq')].filter(Boolean);
+  const base = HUE[id] || 210, list = [$('#modHead'), $('#lesson'), ...$$('#videoBox .videocard'), ...$$('#clipBox .videocard'), ...$$('#guideBox .guidecard'), ...$$('#labStack > .card, #labStack > details'), $('#principle'), $('#v-lab .gotoq')].filter(Boolean);
   [...new Set(list.filter(Boolean))].forEach((el, i) => { el.classList.add('pc'); el.style.setProperty('--ch', (base + i * 53) % 360); });
 }
 const NARROW = matchMedia('(max-width:1060px)');

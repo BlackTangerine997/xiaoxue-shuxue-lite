@@ -84,8 +84,7 @@ details:not([open])>.card-h{margin-bottom:-7px}
 .modhead h2{margin:0;font-size:20px}
 .modhead .units{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .modhead .units i{font-style:normal;font-size:12px;padding:2px 9px;border-radius:999px;background:rgb(var(--k40));color:rgb(var(--k41))}
-.modhead .why{flex-basis:100%;margin:0;font-size:13.5px;color:var(--muted);padding:8px 12px;border-radius:10px;background:rgba(var(--k10),.06);border:1px solid rgba(var(--k10),.2)}
-.modhead .why b{color:rgb(var(--k37))}
+
 .modnav{display:flex;gap:8px}
 /* ---------- 课程讲解 ---------- */
 .lesson{margin-bottom:18px;padding:0}
@@ -135,8 +134,11 @@ input[type=range]{display:block;width:100%;accent-color:rgb(var(--k8));margin:0;
 .kv b{text-align:right;font-weight:600}
 .law{border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:8px 0;background:rgba(var(--k16),.015)}
 .law .t{font-size:12.5px;color:var(--muted)}
-.law .eg{margin-top:6px;padding:4px 9px;border-radius:8px;background:rgba(var(--k10),.12);font-size:13.5px;line-height:1.8;color:var(--text)}
-.law .eg::before{content:"例　";font-weight:700;color:var(--gold)}
+.law .eg{margin-top:8px;padding:7px 10px;border-radius:8px;background:rgba(var(--k10),.12);font-size:15px;line-height:1.7;color:var(--text)}
+.law .eg>b::before{content:"例";margin-right:8px;color:var(--gold)}
+.law .eg p{margin:5px 0 0;padding-left:10px;border-left:3px solid rgba(var(--k10),.45)}
+.law .eg small{display:block;font-size:13px;line-height:1.55;color:var(--muted)}
+.law .eg mark{background:rgba(255,196,60,.38);color:inherit;border-radius:4px;padding:0 3px;font-weight:700}
 .law .f{font-size:14.5px;font-weight:600;margin-top:2px;line-height:1.75}
 .law .f em{font-style:normal;color:var(--cyan)}
 .warn{margin-top:10px;font-size:12.8px;color:rgb(var(--k37));background:rgba(var(--k10),.07);border:1px solid rgba(var(--k10),.2);border-radius:10px;padding:8px 10px}
@@ -265,8 +267,6 @@ html[data-theme="dark"] #v-lab .pc{--mc:hsl(var(--ch) 72% 72%);--mt:hsl(var(--ch
 #v-lab .modhead,#v-lab .lesson,#v-lab .labcard,#v-lab #principle,#v-lab .gotoq{background:var(--mt);border:1px solid var(--mb);border-left:7px solid var(--mc)}
 #v-lab .modhead h2,#v-lab .labcard h3,#v-lab .lesson-tt b,#v-lab #principle h3{color:var(--mc)}
 #v-lab .modhead .units i{background:var(--mb);color:var(--mc);font-weight:700}
-#v-lab .modhead .why{background:var(--panel);border-color:var(--mb)}
-#v-lab .modhead .why b{color:var(--mc)}
 #v-lab .sec{background:var(--panel);border-color:var(--mb)}
 #v-lab .sec>summary .no{background:var(--mb);color:var(--mc)}
 #v-lab .lesson[open] .lesson-h{border-bottom-color:var(--mb)}
@@ -284,8 +284,6 @@ html[data-theme="dark"] #v-lab .pc{--mc:hsl(var(--ch) 72% 72%);--mt:hsl(var(--ch
 .foldcard[open]>summary.card-h{margin-bottom:8px}
 .foldcard>summary h3{font-size:16px}
 .labbody{min-width:0}
-.modhead details.why>summary{font-weight:700;font-size:13.5px}
-.modhead details.why>div{margin-top:6px;line-height:1.8}
 .foldhint{display:block;margin:0 0 12px;padding:8px 12px;border-radius:10px;background:var(--mt);border:1px dashed var(--mc);font-size:13.5px;line-height:1.7}
 @media (max-width:1060px){.foldhint{display:block}.lab{gap:10px}.stack,.side{gap:10px}}
 .txtin{width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);min-height:40px}
@@ -642,6 +640,46 @@ html[data-theme="dark"] .guidecard .ganswer{background:#123522;color:#b8f2cc;bor
   .guidecard .gpick .btn{font-size:13px;padding:6px 8px}
 }
 
+/* 巧克力动画：视频卡 */
+#clipBox:empty{display:none}
+#videoBox:not(:empty)+#clipBox:not(:empty),#clipBox:not(:empty)+#guideBox:not(:empty){margin-top:14px}
+.cliptabs{display:flex;gap:10px;margin:2px 0 12px}
+.cliptab{flex:1;min-width:0;white-space:nowrap;min-height:56px;display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 8px;border:2px solid #d9dde6;border-radius:14px;background:#fff;color:#2b2f3a;font:inherit;font-size:17px;cursor:pointer}
+.cliptab.cur{border-color:#8a4b22;background:#fff3e2;color:#6b3410}
+@media (max-width:480px){
+  .cliptabs[data-count="3"]{gap:6px}
+  .cliptabs[data-count="3"] .cliptab{gap:4px;padding-inline:2px;font-size:clamp(14px,3.85vw,17px)}
+  .cliptabs[data-count="3"] .fr{margin:0}
+}
+.cliptab:focus-visible{outline:3px solid #8a4b22;outline-offset:2px}
+.clipv{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#a5713f}
+.cliptip{font-size:16px}
+.calc{max-width:760px;margin:16px auto 0;scroll-margin-top:110px}
+.calc h3{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:18px;margin:0 0 10px}
+.calc-q{white-space:nowrap;font-size:24px}
+.calc .fr{align-items:stretch;white-space:nowrap}
+.calc ol{margin:0;padding:8px 10px 8px 2em;background:#24503f;color:#f4f1de;border:6px solid #9a6a3c;border-radius:12px;box-shadow:inset 0 0 18px rgba(0,0,0,.28);font:18px/1.55 "KaiTi","STKaiti","Kaiti SC","楷体",serif}
+.calc ol:empty::before{content:'先在纸上试一试。';display:block;margin-left:-1.4em;color:#d4e4d7;padding:8px 0}
+.calc li{position:relative;padding:7px 8px 7px 6em;border-radius:6px}
+.calc li::marker,.calc li b{color:#ffe08a;font-weight:bold}
+.calc li b{position:absolute;left:8px}
+.calc li:last-child{background:rgba(255,224,138,.14)}
+.calc small{display:block;color:#dcebdd;font-size:15px;margin-top:3px}
+.calc-eq{display:flex;flex-wrap:wrap;align-items:center;row-gap:6px;font-size:20px}
+.calc-eq>span{white-space:nowrap}
+.calc-eq+.calc-eq{margin-top:8px}
+.calc-ask{font-size:16px;margin:12px 0 10px}
+.calc button{min-height:44px;font-size:15px;transition:none;scroll-margin-bottom:12px}
+.calc button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){
+  .calc li:last-child{animation:gchalk .3s ease-out}
+}
+@media (max-width:600px){
+  .calc ol{padding:6px 6px 6px 1.65em;border-width:5px}
+  .calc li{padding:4px 6px;line-height:1.45}
+  .calc li b{position:static;display:block;margin-bottom:4px}
+  .calc-ask{font-size:15px}
+}
 /* ====== 手机端精简：少一点装饰、一次只看一件事 ====== */
 .qpager{position:sticky;bottom:0;display:flex;align-items:center;gap:8px;padding:8px 10px;margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 -4px 14px rgba(0,0,0,.08);z-index:6}
 .qpager[hidden]{display:none}
@@ -668,7 +706,6 @@ body.qone #qList .q:not(.qcur){display:none}
   .modhead .units i{white-space:nowrap;font-size:11.5px}
   .modnav{width:auto}
   .modnav .btn{padding:5px 10px;font-size:13px;min-height:32px}
-  .modhead .why{padding:6px 10px}
   .foldhint{border:none;background:none;padding:0 4px;margin:0;font-size:12.5px;color:var(--muted)}
   .labcard,.sidebox,#principle{padding:9px 12px}
   .foldcard>summary h3,#principle>summary h3{font-size:14.5px}
@@ -753,6 +790,7 @@ body.qone #qList .q:not(.qcur){display:none}
     <div class="lesson-body" id="lessonBody"></div>
   </details>
   <div id="videoBox"></div>
+  <div id="clipBox"></div>
   <div id="guideBox"></div>
   <p class="foldhint">👇 点卡片标题就展开，用完再点收起</p>
   <div class="lab">

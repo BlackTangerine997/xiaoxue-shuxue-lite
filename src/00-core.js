@@ -21,6 +21,11 @@ document.documentElement.dataset.theme = themeName;
 const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
 const lcm = (a, b) => a / gcd(a, b) * b;
 const fr = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+// 公式卡例子：eg(题目, '算式|为什么', …)；[a/b] 是分数，{x} 标出这一步变了哪里
+const eg = (q, ...steps) => {
+  const f = s => s.replace(/\{(.+?)\}/g, '<mark>$1</mark>').replace(/\[([^\]/]+)\/([^\]]+)\]/g, (_, a, b) => fr(a, b));
+  return `<div class="eg"><b>${f(q)}</b>${steps.map(s => { const [a, why] = s.split('|'); return `<p>${f(a)}${why ? `<small>${f(why)}</small>` : ''}</p>`; }).join('')}</div>`;
+};
 const mx = (w, a, b) => `${w}${fr(a, b)}`;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const fmt = (x, n = 4) => { const s = (+x).toFixed(n); return s.indexOf('.') < 0 ? s : s.replace(/0+$/, '').replace(/\.$/, ''); };
